@@ -1,0 +1,13 @@
+# Built files
+bin/
+obj/
+*.dll
+*.pdb
+
+# Local backups
+*.bak
+
+# Editor files
+.vs/
+.vscode/
+*.user
