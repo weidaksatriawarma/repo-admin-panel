@@ -23,6 +23,31 @@ public static class HealLock
 	// Set while riding upright.
 	public static bool Curled;
 
+	private const string SavedSpeed = "MyFirstMod.HealSpeed";
+
+	// Above 5 the healer starts losing health before the other side reports it is full.
+	public static int Speed = Mathf.Clamp(PlayerPrefs.GetInt(SavedSpeed, 3), 1, 5);
+
+	public static void SetSpeed(int speed)
+	{
+		if (speed != Speed)
+		{
+			Speed = speed;
+			PlayerPrefs.SetInt(SavedSpeed, speed);
+		}
+	}
+
+	// The host times every heal (10 health a second), so only the host can make it faster.
+	[HarmonyPrefix]
+	[HarmonyPatch(typeof(PlayerHealthGrab), "Update")]
+	private static void HealFaster(PlayerHealthGrab __instance)
+	{
+		if (Speed > 1 && SemiFunc.IsMasterClientOrSingleplayer() && (bool)__instance.staticGrabObject && __instance.staticGrabObject.playerGrabbing.Count > 0)
+		{
+			__instance.grabbingTimer += Time.deltaTime * (Speed - 1);
+		}
+	}
+
 	// The game only lets you crouch on the ground, so in the air you would look like you are
 	// standing and floating. Keep the crawl pose while riding.
 	[HarmonyPostfix]

@@ -53,5 +53,8 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="logo.png" LogicalName="MyFirstMod.logo.png" />
+    <EmbeddedResource Include="icons\*.png" LogicalName="MyFirstMod.icon.%(Filename).png" />
+    <EmbeddedResource Include="qr.png" LogicalName="MyFirstMod.qr.png" />
+    <EmbeddedResource Include="qr-personal.png" LogicalName="MyFirstMod.qr-personal.png" />
   </ItemGroup>
 </Project>

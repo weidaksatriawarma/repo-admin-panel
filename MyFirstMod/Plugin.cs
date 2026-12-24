@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MyFirstMod;
 
-[BepInPlugin("MyFirstMod", "My first plugin", "1.0.0")]
+[BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
 public class Plugin : BaseUnityPlugin
 {
 	internal new static ManualLogSource Logger;

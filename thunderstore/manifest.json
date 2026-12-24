@@ -1,0 +1,9 @@
+{
+    "name": "REPO_Admin_Panel",
+    "version_number": "1.1.0",
+    "website_url": "https://github.com/weidaksatriawarma/repo-admin-panel",
+    "description": "F8 panel: follow or backpack-ride a friend, watch mode, daylight, faster healing, plus host tools and cheats (god mode and infinite stamina start ON).",
+    "dependencies": [
+        "BepInEx-BepInExPack-5.4.2305"
+    ]
+}
