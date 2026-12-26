@@ -9,13 +9,21 @@ using UnityEngine.InputSystem;
 
 namespace MyFirstMod;
 
-public class AdminPanel : MonoBehaviour
+public partial class AdminPanel : MonoBehaviour
 {
 	private bool open;
 
-	private bool god = true;
+	private static bool god
+	{
+		get => Settings.God.Value;
+		set => Settings.God.Value = value;
+	}
 
-	private bool stamina = true;
+	private static bool stamina
+	{
+		get => Settings.Stamina.Value;
+		set => Settings.Stamina.Value = value;
+	}
 
 	private int tab;
 
@@ -122,8 +130,10 @@ public class AdminPanel : MonoBehaviour
 	// Everyone gets this one; its button sits under the others.
 	private const int AboutTab = 8;
 
+	private const int LearnTab = 9;
+
 	// One for each tab, About last.
-	private static readonly string[] TabIcons = { "person", "move", "people", "eye", "shield", "box", "globe", "crosshair", "info" };
+	private static readonly string[] TabIcons = { "person", "move", "people", "eye", "shield", "box", "globe", "crosshair", "info", "book" };
 
 	private const string Source = "https://github.com/weidaksatriawarma/repo-admin-panel";
 
@@ -224,6 +234,8 @@ public class AdminPanel : MonoBehaviour
 	{
 		NoKnockback.Load();
 		HealLock.Load();
+		Pinyin.Load();
+		LoadItemNames();
 		Daylight.Load();
 		AlwaysWings.Load();
 		Recall();
@@ -241,6 +253,11 @@ public class AdminPanel : MonoBehaviour
 		RestoreMovement();
 		NoKnockback.Remove();
 		HealLock.Remove();
+		Pinyin.Remove();
+		RemoveAksara();
+		RemoveItemNames();
+		RemoveMenuCredit();
+		RestorePauseMenu();
 		Daylight.Remove();
 		AlwaysWings.Remove(Me);
 		if (god && (bool)Me)
@@ -251,6 +268,10 @@ public class AdminPanel : MonoBehaviour
 
 	private void Update()
 	{
+		// Only the panel needs Unity's layout pass, which costs memory every frame.
+		useGUILayout = open;
+		Pinyin.Tick();
+		UpdateMenuCredit();
 		HealLock.Hanging = hanging;
 		HealLock.Curled = riding && backpack && StayUpright && (buddyId != null || closest) && Ready && !Me.deadSet;
 		RideView();
@@ -279,6 +300,13 @@ public class AdminPanel : MonoBehaviour
 		{
 			open = !open;
 			Plugin.Logger.LogInfo($"F8 pressed, panel open: {open}");
+		}
+		WidenPauseMenu();
+		UpdateItemName();
+		UpdateCards();
+		if (Keyboard.current != null && Keyboard.current.f6Key.wasPressedThisFrame)
+		{
+			Settings.StatusBoxes.Value = !Settings.StatusBoxes.Value;
 		}
 		if (Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame)
 		{
@@ -332,7 +360,7 @@ public class AdminPanel : MonoBehaviour
 	private void LateUpdate()
 	{
 		PinToBack();
-		if (open)
+		if (open || cardsOpen)
 		{
 			Cursor.visible = true;
 		}
@@ -341,6 +369,10 @@ public class AdminPanel : MonoBehaviour
 	private void OnGUI()
 	{
 		DrawStatus();
+		DrawWord();
+		DrawCards();
+		DrawItemName();
+		DrawMenuCredit();
 		if (open)
 		{
 			GUISkin gUISkin = GUI.skin;
@@ -365,7 +397,7 @@ public class AdminPanel : MonoBehaviour
 		}
 		else
 		{
-			if (!IsHost && tab >= HostTabs && tab != AboutTab)
+			if (!IsHost && tab >= HostTabs && tab != AboutTab && tab != LearnTab)
 			{
 				tab = 0;
 			}
@@ -378,12 +410,9 @@ public class AdminPanel : MonoBehaviour
 				}
 				TabIcon(i, 62 + i * 38);
 			}
-			if (GUI.Button(new Rect(12f, 62 + (IsHost ? Tabs.Length : HostTabs) * 38, 116f, 34f), Lang.T("About"), (tab == AboutTab) ? tabOn : tabOff))
-			{
-				tab = AboutTab;
-				scroll = Vector2.zero;
-			}
-			TabIcon(AboutTab, 62 + (IsHost ? Tabs.Length : HostTabs) * 38);
+			int shown = IsHost ? Tabs.Length : HostTabs;
+			ExtraTab(LearnTab, "Learn", 62 + shown * 38);
+			ExtraTab(AboutTab, "About", 62 + (shown + 1) * 38);
 			GUILayout.BeginArea(new Rect(142f, 64f, window.width - 156f, window.height - 112f));
 			scroll = GUILayout.BeginScrollView(scroll);
 			try
@@ -398,6 +427,7 @@ public class AdminPanel : MonoBehaviour
 				case 5: DrawItems(); break;
 				case 6: DrawWorld(); break;
 				case AboutTab: DrawAbout(); break;
+				case LearnTab: DrawLearn(); break;
 				default: DrawGuns(); break;
 				}
 			}
@@ -472,6 +502,17 @@ public class AdminPanel : MonoBehaviour
 		return Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "Arial" }, 14);
 	}
 
+	// The tabs everyone has, under the others.
+	private void ExtraTab(int index, string name, float top)
+	{
+		if (GUI.Button(new Rect(12f, top, 116f, 34f), Lang.T(name), (tab == index) ? tabOn : tabOff))
+		{
+			tab = index;
+			scroll = Vector2.zero;
+		}
+		TabIcon(index, top);
+	}
+
 	private void DrawNavbar()
 	{
 		Box(new Rect(0f, 0f, window.width, 52f), Header, 12f);
@@ -484,7 +525,7 @@ public class AdminPanel : MonoBehaviour
 			GUI.DrawTextureWithTexCoords(new Rect(x, 13f, width, 26f), logo, new Rect(0f, 0f, part, 1f));
 			x += width + 12f;
 		}
-		GUI.Label(new Rect(x, 0f, 200f, 52f), Lang.T("ADMIN PANEL"), title);
+		GUI.Label(new Rect(x, 0f, 200f, 52f), "LINGO", title);
 		DrawLanguages(window.width - 374f);
 		if (Ready)
 		{
@@ -580,7 +621,8 @@ public class AdminPanel : MonoBehaviour
 		{
 			hideFlags = HideFlags.HideAndDontSave
 		};
-		texture.LoadImage(bytes.ToArray());
+		// No second copy in RAM: the mod only draws its pictures, never reads them back.
+		texture.LoadImage(bytes.ToArray(), markNonReadable: true);
 		return texture;
 	}
 
@@ -611,10 +653,15 @@ public class AdminPanel : MonoBehaviour
 			Rect area = GUILayoutUtility.GetRect(full - 24f, 40f);
 			GUI.DrawTexture(area, logo, ScaleMode.ScaleToFit);
 		}
-		GUILayout.Label(Lang.F("REPO Admin Panel  ·  version {0}", MyPluginInfo.PLUGIN_VERSION), middleBold);
+		GUILayout.Label(Lang.F("Dewata Lingo  ·  version {0}", MyPluginInfo.PLUGIN_VERSION), middleBold);
 		GUILayout.Label(Lang.T("Made by Weida at PT DEWATA ARTIFICIAL INTELLIGENCE, Bali, Indonesia"), middle);
 		GUILayout.Label(Lang.T("Coded with an AI code assistant, Claude Code"), middle);
 		GUILayout.Space(4f);
+		GUILayout.EndVertical();
+
+		Section("Why this mod", "code");
+		GUILayout.BeginVertical(card, GUILayout.Width(full));
+		GUILayout.Label(Lang.T("I made this mod to help myself learn languages. You are welcome to use it and improve it: the code is on GitHub."), middle);
 		GUILayout.EndVertical();
 
 		Section("Visit us", "globe");
@@ -625,7 +672,7 @@ public class AdminPanel : MonoBehaviour
 
 		Section("Keyboard shortcuts", "keyboard");
 		GUILayout.BeginVertical(card, GUILayout.Width(full));
-		string[,] keys = { { "F8", "Open or close panel" }, { "F4", "Fly" }, { "F7", "Change view" }, { "F9", "Watch mode" }, { "F10", "Stop following" } };
+		string[,] keys = { { "F8", "Open or close panel" }, { "F4", "Fly" }, { "F6", "Show or hide status boxes" }, { "F7", "Change view" }, { "F2", "Flashcards" }, { "F1", "Say the card" }, { "F9", "Watch mode" }, { "F10", "Stop following" } };
 		for (int k = 0; k < keys.GetLength(0); k += 2)
 		{
 			GUILayout.BeginHorizontal();
@@ -804,6 +851,7 @@ public class AdminPanel : MonoBehaviour
 	private void DrawView()
 	{
 		Section("Daylight");
+		Settings.StatusBoxes.Value = Switch("Show status boxes (F6)", Settings.StatusBoxes.Value);
 		bool day = Switch("Bright like morning, no fog", Daylight.On);
 		GUILayout.Label(Lang.F("Brightness: {0:0.0}", Daylight.Brightness), muted);
 		float level = GUILayout.HorizontalSlider(Daylight.Brightness, 0.4f, 2f);
@@ -1007,7 +1055,9 @@ public class AdminPanel : MonoBehaviour
 
 	private void DrawStatus()
 	{
-		if ((buddyId == null && !closest && !WatchMode.On) || !Ready)
+		// Out of the way while one of the game's menus is open.
+		bool inMenu = MenuManager.instance && (bool)MenuManager.instance.currentMenuPage;
+		if ((buddyId == null && !closest && !WatchMode.On) || !Ready || inMenu || !Settings.StatusBoxes.Value)
 		{
 			return;
 		}
@@ -1017,16 +1067,16 @@ public class AdminPanel : MonoBehaviour
 		// Never smaller than three quarters size, so it stays readable in the watch window.
 		float scale = Mathf.Max(0.75f, (float)Screen.height / 1080f);
 		GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
-		Rect box = new Rect(12f, (float)Screen.height / scale * 0.42f, 250f, 92f);
+		Rect box = new Rect(12f, (float)Screen.height / scale * 0.42f, 250f, 108f);
 		Box(box, new Color(Back.r, Back.g, Back.b, 0.85f), 10f);
 		string name = buddy ? buddy.playerName : Lang.T("Waiting for friend");
 		string health = !buddy ? "" : (buddy.deadSet ? Lang.T("Dead") : $"{buddy.playerHealth.health} / {buddy.playerHealth.maxHealth} HP");
 		string distance = (!buddy || Me.deadSet) ? "" : $"{Vector3.Distance(Me.transform.position, buddy.transform.position):0} m";
 		string state = Lang.T(Me.deadSet ? "You are dead" : (!buddy || buddy.deadSet) ? "Waiting" : !backpack ? "Following" : (!StayUpright && !Me.tumble.isTumbling) ? "Attaching" : Spots[hangSpot]);
 		GUI.Label(new Rect(box.x + 12f, box.y + 6f, 230f, 24f), name, rowText);
-		GUI.Label(new Rect(box.x + 12f, box.y + 34f, 230f, 20f), $"{health}   {distance}", muted);
-		GUI.Label(new Rect(box.x + 12f, box.y + 52f, 230f, 20f), Lang.F("{0}   You: {1} HP", state, Me.playerHealth.health), muted);
-		GUI.Label(new Rect(box.x + 12f, box.y + 70f, 230f, 20f), Lang.T("F10 to stop"), muted);
+		GUI.Label(new Rect(box.x + 12f, box.y + 34f, 230f, 24f), $"{health}   {distance}", muted);
+		GUI.Label(new Rect(box.x + 12f, box.y + 58f, 230f, 24f), Lang.F("{0}   You: {1} HP", state, Me.playerHealth.health), muted);
+		GUI.Label(new Rect(box.x + 12f, box.y + 82f, 230f, 24f), Lang.T("F10 to stop · F6 to hide"), muted);
 		DrawProgress(box.x, box.yMax + 8f);
 		GUI.matrix = old;
 	}
@@ -1036,18 +1086,18 @@ public class AdminPanel : MonoBehaviour
 	{
 		RoundDirector round = RoundDirector.instance;
 		List<PlayerAvatar> team = SemiFunc.PlayerGetList().Where(p => p && p != Me).ToList();
-		Rect box = new Rect(x, y, 250f, 58f + team.Count * 18f);
+		Rect box = new Rect(x, y, 250f, 64f + team.Count * 24f);
 		Box(box, new Color(Back.r, Back.g, Back.b, 0.85f), 10f);
 		string level = RunManager.instance ? Lang.F("Level {0}", RunManager.instance.levelsCompleted + 1) : "";
 		GUI.Label(new Rect(x + 12f, y + 6f, 230f, 24f), SemiFunc.RunIsShop() ? Lang.T("In the shop") : level, rowText);
 		if (round && !SemiFunc.RunIsShop())
 		{
-			GUI.Label(new Rect(x + 12f, y + 32f, 230f, 20f), Lang.F("Extraction {0} / {1}   ${2:N0} / ${3:N0}", round.extractionPointsCompleted, round.extractionPoints, round.currentHaul, round.extractionHaulGoal), muted);
+			GUI.Label(new Rect(x + 12f, y + 32f, 230f, 24f), Lang.F("Extraction {0} / {1}   ${2:N0} / ${3:N0}", round.extractionPointsCompleted, round.extractionPoints, round.currentHaul, round.extractionHaulGoal), muted);
 		}
 		for (int i = 0; i < team.Count; i++)
 		{
 			PlayerAvatar player = team[i];
-			GUI.Label(new Rect(x + 12f, y + 52f + i * 18f, 230f, 18f), player.playerName + ": " + (player.deadSet ? Lang.T("Dead") : Lang.F("{0} HP", player.playerHealth.health)), muted);
+			GUI.Label(new Rect(x + 12f, y + 58f + i * 24f, 230f, 24f), player.playerName + ": " + (player.deadSet ? Lang.T("Dead") : Lang.F("{0} HP", player.playerHealth.health)), muted);
 		}
 	}
 
@@ -1798,7 +1848,7 @@ public class AdminPanel : MonoBehaviour
 		Transform transform = Me.transform;
 		Vector3 normalized = Vector3.ProjectOnPlane(Camera.main.transform.forward, Vector3.up).normalized;
 		Vector3 vector = Vector3.Cross(Vector3.up, normalized);
-		ItemAttributes[] array = (from i in UnityEngine.Object.FindObjectsOfType<ItemAttributes>()
+		ItemAttributes[] array = (from i in UnityEngine.Object.FindObjectsByType<ItemAttributes>(FindObjectsSortMode.None)
 			where i.shopItem
 			select i).ToArray();
 		for (int num = 0; num < array.Length; num++)

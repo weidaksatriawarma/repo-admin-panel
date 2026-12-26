@@ -23,18 +23,12 @@ public static class HealLock
 	// Set while riding upright.
 	public static bool Curled;
 
-	private const string SavedSpeed = "MyFirstMod.HealSpeed";
-
 	// Above 5 the healer starts losing health before the other side reports it is full.
-	public static int Speed = Mathf.Clamp(PlayerPrefs.GetInt(SavedSpeed, 3), 1, 5);
+	public static int Speed => Settings.HealSpeed.Value;
 
 	public static void SetSpeed(int speed)
 	{
-		if (speed != Speed)
-		{
-			Speed = speed;
-			PlayerPrefs.SetInt(SavedSpeed, speed);
-		}
+		Settings.HealSpeed.Value = speed;
 	}
 
 	// The host times every heal (10 health a second), so only the host can make it faster.

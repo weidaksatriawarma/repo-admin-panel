@@ -9,29 +9,21 @@ public static class Lang
 {
 	public static readonly string[] Names = { "EN", "ID", "中文" };
 
-	private const string Saved = "MyFirstMod.Language";
-
-	private static int current = Mathf.Clamp(PlayerPrefs.GetInt(Saved, SystemDefault()), 0, 2);
-
 	public static int Current
 	{
-		get => current;
-		set
-		{
-			current = value;
-			PlayerPrefs.SetInt(Saved, value);
-		}
+		get => Settings.Language.Value;
+		set => Settings.Language.Value = value;
 	}
 
-	public static bool Chinese => current == 2;
+	public static bool Chinese => Current == 2;
 
 	public static string T(string english)
 	{
-		if (current == 0 || english == null || !Table.TryGetValue(english, out var other))
+		if (Current == 0 || english == null || !Table.TryGetValue(english, out var other))
 		{
 			return english;
 		}
-		return current == 1 ? other.id : other.zh;
+		return Current == 1 ? other.id : other.zh;
 	}
 
 	// For text with values in it: the key holds {0}, {1} and so on.
@@ -40,7 +32,7 @@ public static class Lang
 		return string.Format(T(english), values);
 	}
 
-	private static int SystemDefault()
+	public static int SystemDefault()
 	{
 		switch (Application.systemLanguage)
 		{
@@ -73,10 +65,13 @@ public static class Lang
 		{ "Guns", ("Senjata", "枪械") },
 		{ "Opening {0} in your browser.", ("Membuka {0} di browser.", "正在浏览器中打开 {0}。") },
 		{ "Made in Bali, Indonesia  ·  PT DEWATA ARTIFICIAL INTELLIGENCE", ("Dibuat di Bali, Indonesia  ·  PT DEWATA ARTIFICIAL INTELLIGENCE", "印度尼西亚巴厘岛制作  ·  PT DEWATA ARTIFICIAL INTELLIGENCE") },
+		{ "Made in Bali, Indonesia", ("Dibuat di Bali, Indonesia", "印度尼西亚巴厘岛制造") },
 		{ "Mod made by Weida", ("Mod buatan Weida", "模组作者 Weida") },
-		{ "REPO Admin Panel  ·  version {0}", ("REPO Admin Panel  ·  versi {0}", "REPO 管理面板  ·  版本 {0}") },
+		{ "Dewata Lingo  ·  version {0}", ("Dewata Lingo  ·  versi {0}", "Dewata Lingo  ·  版本 {0}") },
 		{ "Made by Weida at PT DEWATA ARTIFICIAL INTELLIGENCE, Bali, Indonesia", ("Dibuat oleh Weida di PT DEWATA ARTIFICIAL INTELLIGENCE, Bali, Indonesia", "由印度尼西亚巴厘岛 PT DEWATA ARTIFICIAL INTELLIGENCE 的 Weida 制作") },
 		{ "Coded with an AI code assistant, Claude Code", ("Dikodekan dengan AI assistant code, Claude Code", "借助 AI 编程助手 Claude Code 编写") },
+		{ "Why this mod", ("Kenapa mod ini", "开发初衷") },
+		{ "I made this mod to help myself learn languages. You are welcome to use it and improve it: the code is on GitHub.", ("Saya membuat mod ini supaya saya sendiri bisa belajar bahasa. Siapa saja boleh memakai dan mengembangkannya: kodenya ada di GitHub.", "我做这个模组是为了自己学习语言。欢迎大家使用和改进：代码在 GitHub 上。") },
 		{ "Visit us", ("Kunjungi kami", "访问我们") },
 		{ "Company", ("Perusahaan", "公司") },
 		{ "Keyboard shortcuts", ("Tombol pintas", "快捷键") },
@@ -231,5 +226,60 @@ public static class Lang
 		{ "Third person.", ("Orang ketiga.", "第三人称。") },
 		{ "Looking at their face.", ("Melihat wajahnya.", "正在看对方的脸。") },
 		{ "First person.", ("Orang pertama.", "第一人称。") },
+		{ "Learn", ("Belajar", "学习") },
+		{ "Learn Chinese and English", ("Belajar Mandarin dan Inggris", "学中文和英语") },
+		{ "Hide meanings (quiz)", ("Sembunyikan arti (kuis)", "隐藏释义（测验）") },
+		{ "Show a word on screen", ("Tampilkan kata di layar", "在屏幕上显示词语") },
+		{ "Click a card to see the meaning.", ("Klik kartu untuk melihat artinya.", "点击卡片查看释义。") },
+		{ "Playing together", ("Main bareng", "一起游戏") },
+		{ "In the game", ("Di dalam game", "游戏词汇") },
+		{ "Everyday", ("Sehari-hari", "日常用语") },
+		{ "Panel words", ("Kata di panel", "面板词汇") },
+		{ "Pinyin in the game", ("Pinyin di dalam game", "游戏内拼音") },
+		{ "Off", ("Mati", "关闭") },
+		{ "Pinyin and hanzi", ("Pinyin dan hanzi", "拼音和汉字") },
+		{ "Pinyin only", ("Pinyin saja", "仅拼音") },
+		{ "Now: {0}", ("Sekarang: {0}", "当前：{0}") },
+		{ "Set the game language to Chinese: game Settings, Language, 简体中文.", ("Ubah bahasa game ke Mandarin: Settings game, Language, 简体中文.", "将游戏语言设为中文：游戏设置 → 语言 → 简体中文。") },
+		{ "Game in Chinese", ("Game bahasa Mandarin", "游戏用中文") },
+		{ "Game in English", ("Game bahasa Inggris", "游戏用英语") },
+		{ "That language is not available in this game.", ("Bahasa itu tidak ada di game ini.", "本游戏没有该语言。") },
+		{ "Show the English too", ("Tampilkan juga bahasa Inggris", "同时显示英文") },
+		{ "Made by Weida · PT DEWATA ARTIFICIAL INTELLIGENCE", ("Dibuat oleh Weida · PT DEWATA ARTIFICIAL INTELLIGENCE", "Weida 制作 · PT DEWATA ARTIFICIAL INTELLIGENCE") },
+		{ "F10 to stop · F6 to hide", ("F10 berhenti · F6 sembunyikan", "F10 停止 · F6 隐藏") },
+		{ "Show or hide status boxes", ("Tampilkan atau sembunyikan kotak status", "显示或隐藏状态框") },
+		{ "Show status boxes (F6)", ("Tampilkan kotak status (F6)", "显示状态框 (F6)") },
+		{ "Learn English", ("Belajar Inggris", "学英语") },
+		{ "Loot and carrying", ("Barang dan angkut", "搬运物品") },
+		{ "Monsters and danger", ("Monster dan bahaya", "怪物和危险") },
+		{ "Reactions", ("Reaksi", "反应") },
+		{ "Greetings", ("Salam", "问候") },
+		{ "About me", ("Tentang aku", "自我介绍") },
+		{ "Feelings", ("Perasaan", "感受") },
+		{ "Food and drink", ("Makan dan minum", "饮食") },
+		{ "Time and numbers", ("Waktu dan angka", "时间和数字") },
+		{ "Places and travel", ("Tempat dan jalan-jalan", "地点和出行") },
+		{ "Work and study", ("Kerja dan sekolah", "工作和学习") },
+		{ "Chatting online", ("Ngobrol online", "网上聊天") },
+		{ "Flashcards", ("Kartu kata", "单词卡") },
+		{ "Say the card", ("Ucapkan kartu", "说出卡片") },
+		{ "Hold F2 while playing for the word wheel.", ("Tahan F2 saat bermain untuk roda kata.", "游戏中按住 F2 打开单词转盘。") },
+		{ "Hold F2 · point at a topic · click a word to say it · F5 language", ("Tahan F2 · arahkan ke topik · klik kata untuk mengucapkan · F5 bahasa", "按住 F2 · 指向主题 · 点击词语发送 · F5 语言") },
+		{ "I am learning", ("Saya sedang belajar", "我在学") },
+		{ "Chinese", ("Mandarin", "中文") },
+		{ "English", ("Inggris", "英语") },
+		{ "Indonesian", ("Indonesia", "印尼语") },
+		{ "Balinese", ("Bali", "巴厘语") },
+		{ "Aksara Bali", ("Aksara Bali", "巴厘文") },
+		{ "In the game's menus", ("Di menu game", "游戏菜单") },
+		{ "English first", ("Inggris di depan", "英语在前") },
+		{ "Indonesian first", ("Indonesia di depan", "印尼语在前") },
+		{ "MOD BY WEIDA", ("MOD BUATAN WEIDA", "模组作者：WEIDA") },
+		{ "SCAN: COMPANY", ("PINDAI: PERUSAHAAN", "扫码：公司") },
+		{ "SCAN: PROFILE", ("PINDAI: PROFIL", "扫码：个人") },
+		{ "COMPANY:", ("PERUSAHAAN:", "公司：") },
+		{ "PROFILE:", ("PROFIL:", "个人：") },
+		{ "Learn languages while you play · F8", ("Belajar bahasa sambil main · F8", "边玩边学语言 · F8") },
+		{ "Show item names", ("Tampilkan nama barang", "显示物品名称") },
 	};
 }

@@ -1,0 +1,110 @@
+books row	书	shū	book	buku
+book	书	shū	book	buku
+bookshelf	书架	shū jià	bookshelf	rak buku
+shelf	架子	jià zi	shelf	rak
+dinner table	餐桌	cān zhuō	dining table	meja makan
+table	桌子	zhuō zi	table	meja
+desk	书桌	shū zhuō	desk	meja tulis
+chair	椅子	yǐ zi	chair	kursi
+sofa	沙发	shā fā	sofa	sofa
+couch	沙发	shā fā	sofa	sofa
+armchair	扶手椅	fú shǒu yǐ	armchair	kursi berlengan
+bench	长椅	zhǎng yǐ	bench	bangku
+mattress	床垫	chuáng diàn	mattress	kasur
+pillow	枕头	zhěn tou	pillow	bantal
+bed	床	chuáng	bed	tempat tidur
+door	门	mén	door	pintu
+curtain	窗帘	chuāng lián	curtain	gorden
+window	窗户	chuāng hù	window	jendela
+stair	楼梯	lóu tī	stairs	tangga
+ladder	梯子	tī zi	ladder	tangga lipat
+railing	栏杆	lán gān	railing	pagar tangga
+fence	栅栏	zhà lán	fence	pagar
+painting	画	huà	painting	lukisan
+mirror	镜子	jìng zi	mirror	cermin
+clock	钟	zhōng	clock	jam
+statue	雕像	diāo xiàng	statue	patung
+vase	花瓶	huā píng	vase	vas bunga
+candle	蜡烛	là zhú	candle	lilin
+chandelier	吊灯	diào dēng	chandelier	lampu gantung
+lamp	灯	dēng	lamp	lampu
+light	灯	dēng	light	lampu
+fireplace	壁炉	bì lú	fireplace	perapian
+cabinet	柜子	guì zi	cabinet	lemari
+cupboard	橱柜	chú guì	cupboard	lemari dapur
+wardrobe	衣柜	yī guì	wardrobe	lemari baju
+drawer	抽屉	chōu tì	drawer	laci
+counter	柜台	guì tái	counter	meja kasir
+piano	钢琴	gāng qín	piano	piano
+rug	地毯	dì tǎn	rug	karpet
+carpet	地毯	dì tǎn	carpet	karpet
+sink	洗手池	xǐ shǒu chí	sink	wastafel
+toilet	马桶	mǎ tǒng	toilet	kloset
+bathtub	浴缸	yù gāng	bathtub	bak mandi
+stove	炉灶	lú zào	stove	kompor
+oven	烤箱	kǎo xiāng	oven	oven
+fridge	冰箱	bīng xiāng	fridge	kulkas
+barrel	木桶	mù tǒng	barrel	tong
+crate	木箱	mù xiāng	crate	peti
+box	箱子	xiāng zi	box	kotak
+fountain	喷泉	pēn quán	fountain	air mancur
+pillar	柱子	zhù zi	pillar	pilar
+beam	木梁	mù liáng	beam	balok kayu
+podium	展台	zhǎn tái	display stand	podium
+boiler	锅炉	guō lú	boiler	ketel uap
+pipe	管子	guǎn zi	pipe	pipa
+vent	通风口	tōng fēng kǒu	air vent	ventilasi
+machine	机器	jī qì	machine	mesin
+computer	电脑	diàn nǎo	computer	komputer
+screen	屏幕	píng mù	screen	layar
+locker	储物柜	chǔ wù guì	locker	loker
+tank	大罐子	dà guàn zi	tank	tangki
+tree	树	shù	tree	pohon
+bush	灌木	guàn mù	bush	semak
+tv broken	坏电视	huài diàn shì	broken TV	TV rusak
+tv	电视	diàn shì	TV	TV
+flower pot	花盆	huā pén	flower pot	pot bunga
+plant	植物	zhí wù	plant	tanaman
+rock	石头	shí tou	rock	batu
+grave	坟墓	fén mù	grave	kuburan
+trashpile	垃圾堆	lā jī duī	trash pile	tumpukan sampah
+trash	垃圾	lā jī	trash	sampah
+cart	推车	tuī chē	cart	troli
+truck	卡车	kǎ chē	truck	truk
+safe	保险箱	bǎo xiǎn xiāng	safe	brankas
+wall	墙	qiáng	wall	tembok
+floor	地板	dì bǎn	floor	lantai
+ceiling	天花板	tiān huā bǎn	ceiling	plafon
+button	按钮	àn niǔ	button	tombol
+extraction tube	提取管	tí qǔ guǎn	extraction tube	tabung ekstraksi
+tombstone	墓碑	mù bēi	tombstone	batu nisan
+chest	宝箱	bǎo xiāng	chest	peti harta
+beer bottle	啤酒瓶	pí jiǔ píng	beer bottle	botol bir
+bottle	瓶子	píng zi	bottle	botol
+plate stack	一摞盘子	yí luò pán zi	stack of plates	tumpukan piring
+plate	盘子	pán zi	plate	piring
+tall metal cup	金属杯	jīn shǔ bēi	metal cup	gelas logam
+cup	杯子	bēi zi	cup	cangkir
+candlestick	烛台	zhú tái	candlestick	tempat lilin
+wooden detail	木饰	mù shì	wood trim	hiasan kayu
+broken mirror	破镜子	pò jìng zi	broken mirror	cermin pecah
+suitcase	行李箱	xíng li xiāng	suitcase	koper
+wooden bucket	木桶	mù tǒng	wooden bucket	ember kayu
+bucket	水桶	shuǐ tǒng	bucket	ember
+mixing bowl	搅拌碗	jiǎo bàn wǎn	mixing bowl	mangkuk adonan
+bowl	碗	wǎn	bowl	mangkuk
+ladle	汤勺	tāng sháo	ladle	sendok sayur
+spiderweb	蜘蛛网	zhī zhū wǎng	spider web	sarang laba-laba
+plank	木板	mù bǎn	plank	papan kayu
+paper	纸	zhǐ	paper	kertas
+bulb	灯泡	dēng pào	light bulb	bohlam
+radiator	暖气片	nuǎn qì piàn	radiator	radiator
+stool	凳子	dèng zi	stool	bangku
+picture	图画	tú huà	picture	gambar
+roof	屋顶	wū dǐng	roof	atap
+vine	藤蔓	téng màn	vine	tanaman rambat
+pumpkin	南瓜	nán guā	pumpkin	labu
+pickaxe	镐	gǎo	pickaxe	beliung
+spotlight	聚光灯	jù guāng dēng	spotlight	lampu sorot
+fan	风扇	fēng shàn	fan	kipas
+cauldron	大锅	dà guō	cauldron	kuali

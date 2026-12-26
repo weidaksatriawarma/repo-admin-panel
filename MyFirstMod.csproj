@@ -9,7 +9,12 @@
     <DebugType>embedded</DebugType>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
   </PropertyGroup>
-  <PropertyGroup />
+  <!-- The released file: optimised, with no debug data or local paths. The everyday build keeps
+       its symbols because ScriptEngine needs them. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Package'">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
   </ItemGroup>
@@ -38,6 +43,21 @@
     <Reference Include="UnityEngine.TextRenderingModule">
       <HintPath>..\..\..\REPO_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
     </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>..\..\..\REPO_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>..\..\..\REPO_Data\Managed\UnityEngine.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>..\..\..\REPO_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Localization">
+      <HintPath>..\..\..\REPO_Data\Managed\Unity.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.ResourceManager">
+      <HintPath>..\..\..\REPO_Data\Managed\Unity.ResourceManager.dll</HintPath>
+    </Reference>
     <Reference Include="Unity.InputSystem">
       <HintPath>..\..\..\REPO_Data\Managed\Unity.InputSystem.dll</HintPath>
     </Reference>
@@ -53,6 +73,11 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="logo.png" LogicalName="MyFirstMod.logo.png" />
+    <EmbeddedResource Include="balinese.txt" LogicalName="MyFirstMod.balinese.txt" />
+    <EmbeddedResource Include="aksara\*.png" LogicalName="MyFirstMod.aksara.%(Filename).png" />
+    <EmbeddedResource Include="pinyin.txt" LogicalName="MyFirstMod.pinyin.txt" />
+    <EmbeddedResource Include="items.txt" LogicalName="MyFirstMod.items.txt" />
+    <EmbeddedResource Include="things.txt" LogicalName="MyFirstMod.things.txt" />
     <EmbeddedResource Include="icons\*.png" LogicalName="MyFirstMod.icon.%(Filename).png" />
     <EmbeddedResource Include="qr.png" LogicalName="MyFirstMod.qr.png" />
     <EmbeddedResource Include="qr-personal.png" LogicalName="MyFirstMod.qr-personal.png" />

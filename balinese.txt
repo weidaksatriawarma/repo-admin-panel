@@ -1,0 +1,181 @@
+Help me!	Tulungin tiang!
+Follow me.	Tutug tiang.
+Wait a moment.	Antosang malu.
+Run!	Malaib!
+Be careful!	Yatnain!
+Where are you?	Ragane dija?
+I am here.	Tiang dini.
+Be quiet!	Da uyut!
+Well done!	Luung pesan!
+Let's go!	Mai majalan!
+Come quickly!	Enggalin mai!
+Don't go!	Da magedi!
+You go first.	Ragane malunan.
+I'm coming.	Tiang teka.
+I need help.	Tiang perlu tulungina.
+Don't break it!	Da uugange!
+Give it to me.	Baang tiang.
+Hide!	Mengkeb!
+So scary.	Jejeh pesan.
+Great!	Luung!
+No problem.	Sing kenapa.
+Okay.	Nah.
+good morning	rahajeng semeng
+good afternoon	rahajeng sanja
+good night	rahajeng wengi
+How are you?	Kenken kabare?
+I'm fine.	Tiang becik-becik.
+See you tomorrow.	Kacunduk buin mani.
+What's your name?	Sira wastan ragane?
+My name is Weida.	Adan tiange Weida.
+Where are you from?	Ragane uli dija?
+I live in Bali.	Tiang nongos di Bali.
+I'm happy.	Tiang demen.
+I'm tired.	Tiang kenyel.
+I'm hungry.	Tiang seduk.
+I'm thirsty.	Tiang bedak.
+I'm sleepy.	Tiang kiap.
+Have you eaten?	Suba madaar?
+rice	nasi
+water	yeh
+coffee	kopi
+chicken	siap
+Delicious!	Jaen!
+today	dinane jani
+tomorrow	buin mani
+yesterday	ibi
+one two three	besik dua telu
+four five six	papat lima nenem
+seven eight nine ten	pitu kutus sia dasa
+one hundred	satus
+one thousand	siu
+left side	sisi kiwa
+right side	sisi tengen
+in front	di arep
+behind	di duri
+beach	pasih
+How much is it?	Aji kuda niki?
+Too expensive.	Mael pesan.
+friend	timpal
+thank you	matur suksma
+sorry	ampura
+I don't know.	Tiang sing nawang.
+money	pipis
+door	jelanan
+book	buku
+bookshelf	rak buku
+shelf	rak
+dining table	meja madaar
+table	meja
+desk	meja
+chair	korsi
+armchair	korsi
+sofa	sofa
+bench	bangku
+mattress	kasur
+pillow	galeng
+curtain	langse
+window	jendela
+stairs	undag
+ladder	jan
+fence	pagehan
+painting	lukisan
+mirror	meka
+broken mirror	meka belah
+clock	jam
+statue	togog
+candle	lilin
+lamp	lampu
+light	lampu
+cupboard	lemari
+wardrobe	lemari
+wall	tembok
+floor	lantai
+ceiling	lelangit
+tree	punyan kayu
+rock	batu
+trash	luu
+flower pot	pot bunga
+bottle	botol
+beer bottle	botol bir
+plate	piring
+bowl	mangkok
+cup	cangkir
+bucket	ember
+wooden bucket	ember kayu
+paper	kertas
+plank	papan
+box	kotak
+chest	peti
+suitcase	koper
+money bag	kantong pipis
+roof	raab
+Private Game	Plalian Pribadi
+Public Game	Plalian Umum
+Join Friend	Milu Timpal
+Singleplayer	Maplalian Padidi
+Tutorial	Paplajahan
+Customize	Uah Rupa
+Settings	Pangatur
+Quit Game	Pesu Uli Plalian
+Host a Game	Gae Plalian
+Main Menu	Menu Utama
+Continue	Lanturang
+Back	Mawali
+Yes	Inggih
+No	Nenten
+Confirm	Pastiang
+Warning	Pakeling
+I understand	Tiang ngerti
+Regions	Wewidangan
+Search	Rereh
+Create New	Gae Anyar
+Password	Kruna Sandi
+Gameplay	Plalian
+Language	Basa
+On	Idup
+Off	Mati
+Very Low	Endep Pesan
+Low	Endep
+Medium	Madia
+High	Tegeh
+Very High	Tegeh Pesan
+None	Sing Ada
+Movement	Laku
+Move Forward	Majalan ka Arep
+Move Back	Majalan ka Duri
+Move Left	Ka Kiwa
+Move Right	Ka Tengen
+Jump	Makecos
+Crouch	Nyongkok
+Sprint	Malaib
+Grabbing	Nyemak
+Push	Tulak
+Pull	Kedeng
+Map	Peta
+Chat	Mabaos
+Other	Ane Lenan
+Health	Kasehatan
+Strength	Kawanenan
+Shop	Warung
+Loading	Antosang
+Game Over	Plalian Usan
+Start Game	Kawitin Plalian
+Invite	Undang
+Leave	Megedi
+Skip	Liwatin
+Are you sure?	Saja keto?
+New Game	Plalian Anyar
+Delete	Apus
+Head	Sirah
+Arms	Lengen
+Body	Awak
+Legs	Batis
+Hat	Topi
+Select Color	Pilih Warna
+Change Color	Genti Warna
+Ready	Sayaga
+Completed	Suud
+Locked	Makunci
+Full Moon	Purnama
+Gun	Bedil

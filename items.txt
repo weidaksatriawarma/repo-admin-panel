@@ -1,0 +1,267 @@
+Valuable Arctic 3D Printer	3D打印机	dǎ yìn jī	3D printer	printer 3D
+Valuable Arctic Barrel	油桶	yóu tǒng	barrel	drum
+Valuable Arctic Big Sample	大样本	dà yàng běn	big sample	sampel besar
+Valuable Arctic Bonsai	盆景	pén jǐng	bonsai	bonsai
+Valuable Arctic Calculator	计算器	jì suàn qì	calculator	kalkulator
+Valuable Arctic Camera	相机	xiàng jī	camera	kamera
+Valuable Arctic Centrifuge	离心机	lí xīn jī	centrifuge	mesin sentrifugal
+Valuable Arctic Coffee Cup	咖啡杯	kā fēi bēi	coffee cup	cangkir kopi
+Valuable Arctic Computer	电脑	diàn nǎo	computer	komputer
+Valuable Arctic Creature Leg	怪物的腿	guài wù de tuǐ	creature leg	kaki makhluk
+Valuable Arctic Cryo Pod	冷冻舱	lěng dòng cāng	cryo pod	tabung beku
+Valuable Arctic Eraser	橡皮	xiàng pí	eraser	penghapus
+Valuable Arctic Fan	风扇	fēng shàn	fan	kipas angin
+Valuable Arctic Fire Extinguisher	灭火器	miè huǒ qì	fire extinguisher	alat pemadam api
+Valuable Arctic Flamethrower	喷火器	pēn huǒ qì	flamethrower	penyembur api
+Valuable Arctic Flashlight	手电筒	shǒu diàn tǒng	flashlight	senter
+Valuable Arctic Guitar	吉他	jí tā	guitar	gitar
+Valuable Arctic HDD	硬盘	yìng pán	hard disk	hard disk
+Valuable Arctic Heavy Water	重水	zhòng shuǐ	heavy water	air berat
+Valuable Arctic Ice Block	冰块	bīng kuài	ice block	balok es
+Valuable Arctic Ice Saw	冰锯	bīng jù	ice saw	gergaji es
+Valuable Arctic Icepick	冰镐	bīng gǎo	ice pick	kapak es
+Valuable Arctic Jackhammer	电钻	diàn zuàn	jackhammer	bor jalan
+Valuable Arctic Keycard	门禁卡	mén jìn kǎ	key card	kartu akses
+Valuable Arctic Laptop	笔记本电脑	bǐ jì běn diàn nǎo	laptop	laptop
+Valuable Arctic Phone	电话	diàn huà	phone	telepon
+Valuable Arctic Pills	药丸	yào wán	pills	pil obat
+Valuable Arctic Propane Tank	煤气罐	méi qì guàn	gas tank	tabung gas
+Valuable Arctic Sample	样本	yàng běn	sample	sampel
+Valuable Arctic Sample Cooler	样本冷藏箱	yàng běn lěng cáng xiāng	sample cooler	kotak pendingin sampel
+Valuable Arctic Sample Cooler Wide	大冷藏箱	dà lěng cáng xiāng	large cooler	kotak pendingin besar
+Valuable Arctic Sample Six Pack	六瓶样本	liù píng yàng běn	six samples	enam sampel
+Valuable Arctic Scale	秤	chèng	scale	timbangan
+Valuable Arctic Science Station	实验台	shí yàn tái	lab station	meja percobaan
+Valuable Arctic Server Rack	服务器机柜	fú wù qì jī guì	server rack	rak server
+Valuable Arctic Smartwatch	智能手表	zhì néng shǒu biǎo	smartwatch	jam tangan pintar
+Valuable Arctic Snow Bike	雪地摩托	xuě dì mó tuō	snowmobile	motor salju
+Valuable Arctic Stapler	订书机	dìng shū jī	stapler	stapler
+Valuable Arctic Uranium Petri Dish	铀培养皿	yóu péi yǎng mǐn	uranium dish	cawan uranium
+Valuable Arctic Usb stick	优盘	yōu pán	USB stick	flashdisk
+Valuable Arctic VHS	录像带	lù xiàng dài	video tape	kaset video
+Valuable Desert Backpack	背包	bēi bāo	backpack	ransel
+Valuable Desert Banjo	班卓琴	bān zhuó qín	banjo	banjo
+Valuable Desert Bird Cage	鸟笼	niǎo lóng	bird cage	sangkar burung
+Valuable Desert Cowboy action figure	牛仔玩偶	niú zǎi wán ǒu	cowboy figure	boneka koboi
+Valuable Desert Cowboy boot trophy	牛仔靴奖杯	niú zǎi xuē jiǎng bēi	boot trophy	piala sepatu koboi
+Valuable Desert Distillery	蒸馏器	zhēng liú qì	distiller	alat suling
+Valuable Desert Energy Crystal Chunk	能量水晶	néng liàng shuǐ jīng	energy crystal	kristal energi
+Valuable Desert Explosive Tower	炸药塔	zhà yào tǎ	explosive tower	menara peledak
+Valuable Desert Fluffy Buddy	毛绒玩具	máo róng wán jù	plush toy	boneka bulu
+Valuable Desert Fossil	化石	huà shí	fossil	fosil
+Valuable Desert Gold Bar	金条	jīn tiáo	gold bar	emas batangan
+Valuable Desert Golden Coin	金币	jīn bì	gold coin	koin emas
+Valuable Desert Golden Horse Shoe	金马蹄铁	jīn mǎ tí tiě	golden horseshoe	tapal kuda emas
+Valuable Desert Golden lock	金锁	jīn suǒ	golden lock	gembok emas
+Valuable Desert Golden Shovel	金铲子	jīn chǎn zi	golden shovel	sekop emas
+Valuable Desert Golden Wheel	金轮子	jīn lún zi	golden wheel	roda emas
+Valuable Desert Golfcart	高尔夫球车	gāo ěr fū qiú chē	golf cart	mobil golf
+Valuable Desert Harmonica	口琴	kǒu qín	harmonica	harmonika
+Valuable Desert Horse on wheels	木马	mù mǎ	toy horse	kuda mainan
+Valuable Desert Lighter	打火机	dǎ huǒ jī	lighter	korek api
+Valuable Desert Lunch box	饭盒	fàn hé	lunch box	kotak bekal
+Valuable Desert Magnet	磁铁	cí tiě	magnet	magnet
+Valuable Desert Mineral case	矿石箱	kuàng shí xiāng	mineral case	kotak mineral
+Valuable Desert Mouth Harp	口弦	kǒu xián	jaw harp	genggong
+Valuable Desert Pan Flute	排箫	pái xiāo	pan flute	seruling pan
+Valuable Desert Popcorn stand	爆米花摊	bào mǐ huā tān	popcorn stand	gerobak popcorn
+Valuable Desert Post card	明信片	míng xìn piàn	postcard	kartu pos
+Valuable Desert Rattlesnake	响尾蛇	xiǎng wěi shé	rattlesnake	ular derik
+Valuable Desert Rocking Chair	摇椅	yáo yǐ	rocking chair	kursi goyang
+Valuable Desert Shooting Cowboy	开枪的牛仔	kāi qiāng de niú zǎi	shooting cowboy	koboi menembak
+Valuable Desert Sippy cup	吸管杯	xī guǎn bēi	sippy cup	gelas sedot
+Valuable Desert Snake in a can	罐中蛇	guàn zhōng shé	snake in a can	ular dalam kaleng
+Valuable Desert Snow globe	水晶雪球	shuǐ jīng xuě qiú	snow globe	bola salju kaca
+Valuable Desert Suitcase	行李箱	xíng lǐ xiāng	suitcase	koper
+Valuable Desert Zero Grav crystal	失重水晶	shī zhòng shuǐ jīng	zero gravity crystal	kristal anti gravitasi
+Valuable Manor Animal Crate	动物笼	dòng wù lóng	animal crate	kandang hewan
+Valuable Manor Bottle	酒瓶	jiǔ píng	bottle	botol
+Valuable Manor Clown	小丑	xiǎo chǒu	clown	badut
+Valuable Manor Coffin	棺材	guān cái	coffin	peti mati
+Valuable Manor Diamond Display	钻石展示柜	zuàn shí zhǎn shì guì	diamond display	etalase berlian
+Valuable Manor Dinosaur	恐龙	kǒng lóng	dinosaur	dinosaurus
+Valuable Manor Doll	娃娃	wá wá	doll	boneka
+Valuable Manor Emerald Bracelet	翡翠手镯	fěi cuì shǒu zhuó	emerald bracelet	gelang zamrud
+Valuable Manor Frog	青蛙	qīng wā	frog	katak
+Valuable Manor Globe	地球仪	dì qiú yí	globe	bola dunia
+Valuable Manor Goblet	高脚杯	gāo jiǎo bēi	goblet	piala minum
+Valuable Manor Golden Statue	金雕像	jīn diāo xiàng	golden statue	patung emas
+Valuable Manor Gramophone	留声机	liú shēng jī	gramophone	gramofon
+Valuable Manor Grandfather Clock	落地钟	luò dì zhōng	grandfather clock	jam lemari
+Valuable Manor Harp	竖琴	shù qín	harp	harpa
+Valuable Manor Instrument	乐器	yuè qì	instrument	alat musik
+Valuable Manor Kettle	水壶	shuǐ hú	kettle	teko
+Valuable Manor Magnifying Glass	放大镜	fàng dà jìng	magnifying glass	kaca pembesar
+Valuable Manor Map	地图	dì tú	map	peta
+Valuable Manor Money	钱	qián	money	uang
+Valuable Manor Music Box	音乐盒	yīn yuè hé	music box	kotak musik
+Valuable Manor Ocarina	陶笛	táo dí	ocarina	okarina
+Valuable Manor Old Camera	老相机	lǎo xiāng jī	old camera	kamera tua
+Valuable Manor Painting	油画	yóu huà	painting	lukisan
+Valuable Manor Piano	钢琴	gāng qín	piano	piano
+Valuable Manor Pocket Watch	怀表	huái biǎo	pocket watch	jam saku
+Valuable Manor Radio	收音机	shōu yīn jī	radio	radio
+Valuable Manor Scream Doll	尖叫娃娃	jiān jiào wá wá	screaming doll	boneka menjerit
+Valuable Manor Ship in a bottle	瓶中船	píng zhōng chuán	ship in a bottle	kapal dalam botol
+Valuable Manor Telescope	望远镜	wàng yuǎn jìng	telescope	teleskop
+Valuable Manor Television	电视	diàn shì	television	televisi
+Valuable Manor Toy Monkey	玩具猴子	wán jù hóu zi	toy monkey	monyet mainan
+Valuable Manor Trophy	奖杯	jiǎng bēi	trophy	piala
+Valuable Manor Uranium Mug	铀杯子	yóu bēi zi	uranium mug	cangkir uranium
+Valuable Manor Uranium Plate	铀盘子	yóu pán zi	uranium plate	piring uranium
+Valuable Manor Vase	花瓶	huā píng	vase	vas bunga
+Valuable Manor Vase Big	大花瓶	dà huā píng	big vase	vas besar
+Valuable Manor Vase Chunky	胖花瓶	pàng huā píng	chunky vase	vas gemuk
+Valuable Manor Vase Small	小花瓶	xiǎo huā píng	small vase	vas kecil
+Valuable Museum Baby Head	婴儿头	yīng ér tóu	baby head	kepala bayi
+Valuable Museum Banana Bow	香蕉弓	xiāng jiāo gōng	banana bow	busur pisang
+Valuable Museum Blender	搅拌机	jiǎo bàn jī	blender	blender
+Valuable Museum Boombox	手提音响	shǒu tí yīn xiǎng	boombox	radio tape
+Valuable Museum Car	汽车	qì chē	car	mobil
+Valuable Museum Cocktail	鸡尾酒	jī wěi jiǔ	cocktail	koktail
+Valuable Museum Cool brain	大脑	dà nǎo	brain	otak
+Valuable Museum Cube ball	方球	fāng qiú	cube ball	bola kubus
+Valuable Museum Cubic Sculpture	方块雕塑	fāng kuài diāo sù	cube sculpture	patung kubus
+Valuable Museum Cubic Tower	方块塔	fāng kuài tǎ	cube tower	menara kubus
+Valuable Museum duck man	鸭子人	yā zi rén	duck man	manusia bebek
+Valuable Museum Egg	蛋	dàn	egg	telur
+Valuable Museum Fish	鱼	yú	fish	ikan
+Valuable Museum Flesh Blob	肉团	ròu tuán	flesh blob	gumpalan daging
+Valuable Museum Gem Burger	宝石汉堡	bǎo shí hàn bǎo	gem burger	burger permata
+Valuable Museum Golden Swirl	金色旋涡	jīn sè xuán wō	golden swirl	pusaran emas
+Valuable Museum GoldFish	金鱼	jīn yú	goldfish	ikan mas
+Valuable Museum GoldTooth	金牙	jīn yá	gold tooth	gigi emas
+Valuable Museum Gumball	口香糖球	kǒu xiāng táng qiú	gumball	permen karet bulat
+Valuable Museum Handface	手脸雕像	shǒu liǎn diāo xiàng	hand face	wajah tangan
+Valuable Museum Horse	马	mǎ	horse	kuda
+Valuable Museum ladybug	瓢虫	piáo chóng	ladybug	kumbang koksi
+Valuable Museum Milk	牛奶	niú nǎi	milk	susu
+Valuable Museum MonkeyBox	猴子盒子	hóu zi hé zi	monkey box	kotak monyet
+Valuable Museum Pacifier	奶嘴	nǎi zuǐ	pacifier	empeng
+Valuable Museum PimpleGuy	痘痘人	dòu dòu rén	pimple guy	orang jerawatan
+Valuable Museum Plane	飞机	fēi jī	plane	pesawat
+Valuable Museum RubenDoll	人偶	rén ǒu	doll figure	boneka orang
+Valuable Museum SilverFish	银鱼	yín yú	silver fish	ikan perak
+Valuable Museum Tall Guy	高个子	gāo gè zi	tall guy	orang jangkung
+Valuable Museum Teeth Bot	牙齿机器人	yá chǐ jī qì rén	teeth robot	robot gigi
+Valuable Museum Toast	吐司	tǔ sī	toast	roti panggang
+Valuable Museum Tooth	牙齿	yá chǐ	tooth	gigi
+Valuable Museum Traffic Light	红绿灯	hóng lǜ dēng	traffic light	lampu lalu lintas
+Valuable Museum Tray	托盘	tuō pán	tray	nampan
+Valuable Museum Uranium Mug Deluxe	豪华铀杯子	háo huá yóu bēi zi	deluxe uranium mug	cangkir uranium mewah
+Valuable Museum Vinyl	黑胶唱片	hēi jiāo chàng piàn	vinyl record	piringan hitam
+Valuable Museum Wire Figure	铁丝人	tiě sī rén	wire figure	patung kawat
+Valuable Museum Worm	虫子	chóng zi	worm	cacing
+Valuable Wizard Alchemy Station	炼金台	liàn jīn tái	alchemy table	meja alkimia
+Valuable Wizard Bird Skull	鸟头骨	niǎo tóu gǔ	bird skull	tengkorak burung
+Valuable Wizard Broom	扫帚	sào zhǒu	broom	sapu
+Valuable Wizard Bug	虫子	chóng zi	bug	serangga
+Valuable Wizard Cauldron Box	大锅	dà guō	cauldron	kuali
+Valuable Wizard Chomp Book	咬人书	yǎo rén shū	biting book	buku penggigit
+Valuable Wizard Crown	王冠	wáng guān	crown	mahkota
+Valuable Wizard Crystal	水晶	shuǐ jīng	crystal	kristal
+Valuable Wizard Crystal Ball	水晶球	shuǐ jīng qiú	crystal ball	bola kristal
+Valuable Wizard Cube of Knowledge	知识方块	zhī shí fāng kuài	knowledge cube	kubus pengetahuan
+Valuable Wizard Diamond	钻石	zuàn shí	diamond	berlian
+Valuable Wizard Dragon Skull	龙头骨	lóng tóu gǔ	dragon skull	tengkorak naga
+Valuable Wizard Dumgolfs Staff	法杖	fǎ zhàng	magic staff	tongkat sihir
+Valuable Wizard Eye Ball	眼球	yǎn qiú	eyeball	bola mata
+Valuable Wizard Eye of Orpigox	魔眼	mó yǎn	magic eye	mata sihir
+Valuable Wizard Forever Candle	蜡烛	là zhú	candle	lilin
+Valuable Wizard Fortune Card	占卜牌	zhān bǔ pái	fortune card	kartu ramalan
+Valuable Wizard Gem Box	宝石盒	bǎo shí hé	gem box	kotak permata
+Valuable Wizard Glowing Jar	发光罐子	fā guāng guàn zi	glowing jar	toples bercahaya
+Valuable Wizard Goblin Arm	哥布林手臂	gē bù lín shǒu bì	goblin arm	lengan goblin
+Valuable Wizard Goblin Head	哥布林头	gē bù lín tóu	goblin head	kepala goblin
+Valuable Wizard Griffin Statue	狮鹫雕像	shī jiù diāo xiàng	griffin statue	patung griffin
+Valuable Wizard Levitation Potion	漂浮药水	piāo fú yào shuǐ	floating potion	ramuan melayang
+Valuable Wizard Love Potion	爱情药水	ài qíng yào shuǐ	love potion	ramuan cinta
+Valuable Wizard Master Potion	大师药水	dà shī yào shuǐ	master potion	ramuan utama
+Valuable Wizard Pendant	吊坠	diào zhuì	pendant	liontin
+Valuable Wizard Poison Chalice	毒酒杯	dú jiǔ bēi	poison cup	piala racun
+Valuable Wizard Power Crystal	能量水晶	néng liàng shuǐ jīng	power crystal	kristal tenaga
+Valuable Wizard Red Mushroom	红蘑菇	hóng mó gū	red mushroom	jamur merah
+Valuable Wizard Small Gem	小宝石	xiǎo bǎo shí	small gem	permata kecil
+Valuable Wizard Small Potion	小药水	xiǎo yào shuǐ	small potion	ramuan kecil
+Valuable Wizard Spider Potion	蜘蛛药水	zhī zhū yào shuǐ	spider potion	ramuan laba-laba
+Valuable Wizard Star Wand	星星魔杖	xīng xīng mó zhàng	star wand	tongkat bintang
+Valuable Wizard Sword	剑	jiàn	sword	pedang
+Valuable Wizard Tentacle	触手	chù shǒu	tentacle	tentakel
+Valuable Wizard Time Glass	沙漏	shā lòu	hourglass	jam pasir
+Valuable Wizard Troll Finger	巨魔手指	jù mó shǒu zhǐ	troll finger	jari troll
+Valuable Wizard Unicorn Horn	独角兽的角	dú jiǎo shòu de jiǎo	unicorn horn	tanduk unicorn
+Enemy Valuable - Small	小怪物球	xiǎo guài wù qiú	small monster orb	bola monster kecil
+Enemy Valuable - Medium	怪物球	guài wù qiú	monster orb	bola monster
+Enemy Valuable - Big	大怪物球	dà guài wù qiú	big monster orb	bola monster besar
+Surplus Valuable - Small	钱袋	qián dài	money bag	kantong uang
+Surplus Valuable - Medium	钱袋	qián dài	money bag	kantong uang
+Surplus Valuable - Big	钱袋	qián dài	money bag	kantong uang
+Item Cart Cannon	手推车大炮	shǒu tuī chē dà pào	cart cannon	meriam troli
+Item Cart Laser	手推车激光炮	shǒu tuī chē jī guāng pào	cart laser	laser troli
+Item Cart Medium	手推车	shǒu tuī chē	cart	troli
+Item Cart Small	小推车	xiǎo tuī chē	pocket cart	troli kecil
+Item Drone Battery	充电无人机	chōng diàn wú rén jī	recharge drone	drone pengisi daya
+Item Drone Feather	羽毛无人机	yǔ máo wú rén jī	feather drone	drone bulu
+Item Drone Heal	治疗无人机	zhì liáo wú rén jī	healer drone	drone penyembuh
+Item Drone Indestructible	无敌无人机	wú dí wú rén jī	indestructible drone	drone kebal
+Item Drone Torque	旋转无人机	xuán zhuǎn wú rén jī	roll drone	drone pemutar
+Item Drone Zero Gravity	零重力无人机	líng zhòng lì wú rén jī	zero gravity drone	drone tanpa gravitasi
+Item Duck Bucket	鸭子桶	yā zi tǒng	duck bucket	ember bebek
+Item Extraction Tracker	提取点追踪器	tí qǔ diǎn zhuī zōng qì	extraction tracker	pelacak titik angkut
+Item Grenade Duct Taped	胶带手榴弹	jiāo dài shǒu liú dàn	taped grenades	granat lakban
+Item Grenade Explosive	手榴弹	shǒu liú dàn	grenade	granat
+Item Grenade Human	人类手榴弹	rén lèi shǒu liú dàn	human grenade	granat manusia
+Item Grenade Shockwave	冲击波手榴弹	chōng jī bō shǒu liú dàn	shockwave grenade	granat kejut
+Item Grenade Stun	眩晕手榴弹	xuàn yūn shǒu liú dàn	stun grenade	granat bius
+Item Gun Handgun	手枪	shǒu qiāng	handgun	pistol
+Item Gun Laser	光子枪	guāng zǐ qiāng	photon blaster	senapan foton
+Item Gun Revolver	左轮手枪	zuǒ lún shǒu qiāng	revolver	pistol revolver
+Item Gun Shockwave	脉冲手枪	mài chōng shǒu qiāng	pulse pistol	pistol denyut
+Item Gun Shotgun	霰弹枪	xiàn dàn qiāng	shotgun	senapan tabur
+Item Gun Stun	电击枪	diàn jī qiāng	stun gun	pistol setrum
+Item Gun Tranq	麻醉枪	má zuì qiāng	tranquilizer gun	senapan bius
+Item Health Pack Large	大医疗包	dà yī liáo bāo	large health pack	kotak obat besar
+Item Health Pack Medium	中医疗包	zhōng yī liáo bāo	medium health pack	kotak obat sedang
+Item Health Pack Small	小医疗包	xiǎo yī liáo bāo	small health pack	kotak obat kecil
+Item Leaf Blower	吹叶机	chuī yè jī	leaf blower	peniup daun
+Item Melee Baseball Bat	棒球棍	bàng qiú gùn	baseball bat	pemukul bisbol
+Item Melee Frying Pan	平底锅	píng dǐ guō	frying pan	wajan
+Item Melee Inflatable Hammer	充气锤	chōng qì chuí	inflatable hammer	palu tiup
+Item Melee Sledge Hammer	大锤	dà chuí	sledge hammer	palu godam
+Item Melee Stun Baton	电棍	diàn gùn	stun baton	tongkat setrum
+Item Melee Sword	剑	jiàn	sword	pedang
+Item Melee Whip	鞭子	biān zi	whip	cambuk
+Item Mine Explosive	爆炸地雷	bào zhà dì léi	explosive mine	ranjau ledak
+Item Mine Shockwave	冲击波地雷	chōng jī bō dì léi	shockwave mine	ranjau kejut
+Item Mine Stun	眩晕地雷	xuàn yūn dì léi	stun mine	ranjau bius
+Item Orb Battery	充电球	chōng diàn qiú	recharge orb	bola pengisi daya
+Item Orb Feather	羽毛球体	yǔ máo qiú tǐ	feather orb	bola bulu
+Item Orb Heal	治疗球	zhì liáo qiú	healer orb	bola penyembuh
+Item Orb Indestructible	无敌球	wú dí qiú	indestructible orb	bola kebal
+Item Orb Magnet	磁力球	cí lì qiú	magnet orb	bola magnet
+Item Orb Torque	旋转球	xuán zhuǎn qiú	roll orb	bola pemutar
+Item Orb Zero Gravity	零重力球	líng zhòng lì qiú	zero gravity orb	bola tanpa gravitasi
+Item Phase Bridge	相位桥	xiàng wèi qiáo	phase bridge	jembatan fase
+Item Power Crystal	能量水晶	néng liàng shuǐ jīng	energy crystal	kristal energi
+Item ReviveItem	除颤器	chú chàn qì	defibrillator	alat kejut jantung
+Item Rubber Duck	橡皮鸭	xiàng pí yā	rubber duck	bebek karet
+Item Staff Torque	旋转法杖	xuán zhuǎn fǎ zhàng	roll staff	tongkat sihir pemutar
+Item Staff Void	虚空法杖	xū kōng fǎ zhàng	void staff	tongkat sihir hampa
+Item Staff Zero Gravity	零重力法杖	líng zhòng lì fǎ zhàng	zero gravity staff	tongkat sihir tanpa gravitasi
+Item Upgrade Death Head Battery	头颅电池升级	tóu lú diàn chí shēng jí	death head battery upgrade	peningkatan baterai kepala
+Item Upgrade Map Player Count	地图人数升级	dì tú rén shù shēng jí	map player count upgrade	peningkatan jumlah pemain di peta
+Item Upgrade Player Crouch Rest	蹲下休息升级	dūn xià xiū xi shēng jí	crouch rest upgrade	peningkatan istirahat jongkok
+Item Upgrade Player Energy	耐力升级	nài lì shēng jí	stamina upgrade	peningkatan stamina
+Item Upgrade Player Extra Jump	跳跃升级	tiào yuè shēng jí	extra jump upgrade	peningkatan lompatan
+Item Upgrade Player Grab Range	抓取距离升级	zhuā qǔ jù lí shēng jí	range upgrade	peningkatan jangkauan
+Item Upgrade Player Grab Strength	力量升级	lì liàng shēng jí	strength upgrade	peningkatan kekuatan
+Item Upgrade Player Health	生命值升级	shēng mìng zhí shēng jí	health upgrade	peningkatan kesehatan
+Item Upgrade Player Sprint Speed	冲刺速度升级	chōng cì sù dù shēng jí	sprint speed upgrade	peningkatan kecepatan lari
+Item Upgrade Player Tumble Climb	翻滚攀爬升级	fān gǔn pān pá shēng jí	tumble climb upgrade	peningkatan panjat guling
+Item Upgrade Player Tumble Launch	翻滚弹射升级	fān gǔn tán shè shēng jí	tumble launch upgrade	peningkatan lontar guling
+Item Upgrade Player Tumble Wings	翻滚翅膀升级	fān gǔn chì bǎng shēng jí	tumble wings upgrade	peningkatan sayap guling
+Item Valuable Tracker	宝物追踪器	bǎo wù zhuī zōng qì	valuable tracker	pelacak barang berharga
+Item Vehicle Semiscooter	运货车	yùn huò chē	hauler	kendaraan angkut
+Item Vehicle Semiscooter Small	小摩托	xiǎo mó tuō	scout scooter	skuter kecil
+Item WalkieTalkie	对讲机	duì jiǎng jī	walkie talkie	radio panggil
+Item WalkieTalkieBox	对讲机盒	duì jiǎng jī hé	walkie talkie box	kotak radio panggil

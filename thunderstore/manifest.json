@@ -1,8 +1,8 @@
 {
-    "name": "REPO_Admin_Panel",
-    "version_number": "1.1.0",
+    "name": "Dewata_Lingo",
+    "version_number": "1.2.0",
     "website_url": "https://github.com/weidaksatriawarma/repo-admin-panel",
-    "description": "F8 panel: follow or backpack-ride a friend, watch mode, daylight, faster healing, plus host tools and cheats (god mode and infinite stamina start ON).",
+    "description": "Learn Chinese, English, Indonesian and Balinese while you play: pinyin in menus, item names, word wheel (hold F2). Play with me: you teach Mandarin, I teach Indonesian. F8 panel with cheats (god mode and infinite stamina start ON).",
     "dependencies": [
         "BepInEx-BepInExPack-5.4.2305"
     ]

@@ -7,11 +7,9 @@ namespace MyFirstMod;
 // back straight after, so the game's own lighting and fog settings are never overwritten.
 public static class Daylight
 {
-	private const string Saved = "MyFirstMod.Daylight", SavedLevel = "MyFirstMod.DaylightLevel";
+	public static bool On => Settings.Daylight.Value;
 
-	public static bool On = PlayerPrefs.GetInt(Saved, 1) == 1;
-
-	public static float Brightness = PlayerPrefs.GetFloat(SavedLevel, 1f);
+	public static float Brightness => Settings.Brightness.Value;
 
 	private static GameObject suns;
 
@@ -27,14 +25,8 @@ public static class Daylight
 
 	public static void Set(bool on, float brightness)
 	{
-		if (on == On && Mathf.Approximately(brightness, Brightness))
-		{
-			return;
-		}
-		On = on;
-		Brightness = brightness;
-		PlayerPrefs.SetInt(Saved, on ? 1 : 0);
-		PlayerPrefs.SetFloat(SavedLevel, brightness);
+		Settings.Daylight.Value = on;
+		Settings.Brightness.Value = brightness;
 	}
 
 	public static void Load()

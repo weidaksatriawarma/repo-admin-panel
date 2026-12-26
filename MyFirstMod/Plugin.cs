@@ -12,6 +12,7 @@ public class Plugin : BaseUnityPlugin
 	private void Awake()
 	{
 		Logger = base.Logger;
+		Settings.Bind(Config, Lang.SystemDefault());
 		GameObject[] array = Resources.FindObjectsOfTypeAll<GameObject>();
 		foreach (GameObject gameObject in array)
 		{
@@ -26,6 +27,6 @@ public class Plugin : BaseUnityPlugin
 		};
 		Object.DontDestroyOnLoad(gameObject2);
 		gameObject2.AddComponent<AdminPanel>();
-		Logger.LogInfo("Admin panel loaded. Press F8 in game. Made in Bali, Indonesia by PT DEWATA ARTIFICIAL INTELLIGENCE.");
+		Logger.LogInfo("Dewata Lingo loaded. Press F8 in game. Made in Bali, Indonesia by PT DEWATA ARTIFICIAL INTELLIGENCE.");
 	}
 }
