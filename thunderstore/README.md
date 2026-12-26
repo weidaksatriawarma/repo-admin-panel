@@ -23,6 +23,8 @@ welcome to: the code is open source (MIT) on
 **[Join Dewata Lingo on Discord](https://discord.gg/6n8pZJzQEd)**, tell me your goal, and we pick a time.
 China and Bali share the same clock (UTC+8).
 
+💬 **Prefer WhatsApp?** Chat me directly: [+62 851-7975-5016](https://wa.me/6285179755016)
+
 [Play with me](https://www.agungweida.com/en/play-english) · [Main bareng](https://www.agungweida.com/id/play-english) · [和我一起玩](https://www.agungweida.com/zh/play-english) · [Steam](https://steamcommunity.com/id/dewatatech/)
 
 Squad rules: 18+ only, be kind, speak the language you came to learn, no money or investment requests,
