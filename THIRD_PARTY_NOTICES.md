@@ -32,3 +32,23 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 The aksara Bali pictures in `aksara/` were drawn with Noto Sans Balinese, copyright the Noto Project
 Authors, licensed under the SIL Open Font License 1.1. The font itself is not included.
+
+## CC-CEDICT
+
+`dicts/cedict-en.gz` is made from CC-CEDICT (https://www.mdbg.net/chinese/dictionary?page=cc-cedict),
+published by MDBG, licensed under Creative Commons Attribution-ShareAlike 4.0 International
+(https://creativecommons.org/licenses/by-sa/4.0/). Changes: only simplified words of up to 8 characters,
+one entry per word, the first two meanings shortened, and tone marks in place of numbers. The changed
+file is shared under the same licence.
+
+## CFDICT
+
+`dicts/dict-fr.gz` is made from CFDICT by Chine Informations (https://chine.in/mandarin/dictionnaire/CFDICT/),
+licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Changes and licence as for CC-CEDICT above.
+
+## FreeDict + WikDict
+
+`dicts/dict-id.gz` (edition 2024.10.10, CC BY-SA 3.0) and `dicts/dict-ru.gz` (edition 2026.12.07, CC BY-SA 4.0)
+are made from the FreeDict (https://freedict.org) dictionaries by Karl Bartel, WikDict (https://www.wikdict.com),
+with data from Wiktionary contributors. Changes: converted to simplified characters, pronunciation and notes removed,
+meanings shortened. The changed files are shared under the same licences.

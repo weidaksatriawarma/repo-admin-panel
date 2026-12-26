@@ -42,7 +42,11 @@ public static class Pinyin
 	// The game writes some text every frame; convert each one only once.
 	private static readonly Dictionary<(string, int, TMP_FontAsset), string> made = new Dictionary<(string, int, TMP_FontAsset), string>();
 
-	private static float nextSweep;
+	private static float nextSweep, settled;
+
+	private static MenuPage sweptPage;
+
+	private static readonly List<TMP_Text> pageTexts = new List<TMP_Text>();
 
 	private sealed class Change
 	{
@@ -69,27 +73,74 @@ public static class Pinyin
 		nextSweep = 0f;
 	}
 
+	// Page titles that were kept to one line, and how each one was set before.
+	private static readonly Dictionary<TMP_Text, (float size, bool auto, float min, float max, TextWrappingModes wrap)> fitted =
+		new Dictionary<TMP_Text, (float, bool, float, float, TextWrappingModes)>();
+
+	private static float nextTitleLook;
+
+	// A title that wraps lands on the card under it, or off the top of the screen if it is
+	// moved up, so it is made small enough for one line instead.
+	private static void FitTitle()
+	{
+		MenuManager menu = MenuManager.instance;
+		MenuPage page = menu ? menu.currentMenuPage : null;
+		if (!page || Settings.GamePinyin.Value == Off || Time.unscaledTime < nextTitleLook)
+		{
+			return;
+		}
+		nextTitleLook = Time.unscaledTime + 0.5f;
+		// The same list is filled each time, so looking leaves nothing behind.
+		page.GetComponentsInChildren(pageTexts);
+		foreach (TMP_Text text in pageTexts)
+		{
+			// Big text that wrapped by itself; list rows and buttons are smaller.
+			if (text.fontSize >= 30f && text.textInfo != null && text.textInfo.lineCount > 1 && !text.text.Contains("\n") && !fitted.ContainsKey(text))
+			{
+				fitted[text] = (text.fontSize, text.enableAutoSizing, text.fontSizeMin, text.fontSizeMax, text.textWrappingMode);
+				text.textWrappingMode = TextWrappingModes.NoWrap;
+				text.fontSizeMin = 12f;
+				text.fontSizeMax = text.fontSize;
+				text.enableAutoSizing = true;
+			}
+		}
+	}
+
 	// Catches text that was already on screen, such as the first menu when the game starts.
 	public static void Tick()
 	{
+		if (harmony != null)
+		{
+			FitTitle();
+		}
 		if (harmony == null || Settings.GamePinyin.Value == Off || Time.unscaledTime < nextSweep)
 		{
 			return;
 		}
-		nextSweep = Time.unscaledTime + 1.5f;
+		// Looking through every text costs time and memory, so it is done often only just after
+		// a page or level changes, which is when unwritten text appears.
+		MenuManager menu = MenuManager.instance;
+		MenuPage page = menu ? menu.currentMenuPage : null;
+		if (page != sweptPage)
+		{
+			sweptPage = page;
+			settled = Time.unscaledTime + 5f;
+		}
+		nextSweep = Time.unscaledTime + (Time.unscaledTime < settled ? 1.5f : 6f);
+		// Nothing below is needed, and the game's text tables are not loaded, unless it is in Chinese.
+		if (!GameInChinese())
+		{
+			return;
+		}
 		if ((Settings.GameEnglish.Value || Settings.GamePinyin.Value >= EnglishFirst) && English.Load())
 		{
 			// Do what is on screen again, now with English.
 			Refresh();
 		}
-		if (!GameInChinese())
-		{
-			return;
-		}
 		foreach (TMP_Text text in UnityEngine.Object.FindObjectsByType<TMP_Text>(FindObjectsSortMode.None))
 		{
 			string value = text.text;
-			if (!string.IsNullOrEmpty(value) && value.Any(IsHanzi) && !Done(value) && !Measure.IsMatch(value) && !AdminPanel.IsCredit(text))
+			if (!string.IsNullOrEmpty(value) && (value.Any(IsHanzi) || Untranslated(value)) && !Done(value) && !Measure.IsMatch(value) && !AdminPanel.IsCredit(text) && !Written(text, value))
 			{
 				// Writing it again sends it through Annotate.
 				text.text = value + "\u200b";
@@ -118,6 +169,15 @@ public static class Pinyin
 			}
 		}
 		Settings.GamePinyin.Value = mode;
+		foreach (var title in fitted)
+		{
+			TMP_Text text = title.Key;
+			if (text)
+			{
+				(text.fontSize, text.enableAutoSizing, text.fontSizeMin, text.fontSizeMax, text.textWrappingMode) = title.Value;
+			}
+		}
+		fitted.Clear();
 	}
 
 	private static bool GameInChinese()
@@ -153,16 +213,54 @@ public static class Pinyin
 		string painted = string.Concat(__result.Select(c => IsHanzi(c) ? Paint(c.ToString(), colours[count++]) : c.ToString()).ToArray());
 		if (mode >= EnglishFirst)
 		{
-			__result = meaning == null ? __result : meaning + Mark + painted + "</size>";
+			__result = meaning == null ? __result : OneRow(meaning + Mark + painted + "</size>", null);
 			return;
 		}
-		string after = Read(__result, colours);
-		if (meaning != null && (mode == Only || Settings.GameEnglish.Value))
-		{
-			after += " · " + meaning;
-		}
-		__result = (mode == Only ? "" : painted) + Mark + after + "</size>";
+		string reading = (mode == Only ? "" : painted) + Mark + Read(__result, colours);
+		bool translated = meaning != null && (mode == Only || Settings.GameEnglish.Value);
+		__result = translated ? OneRow(reading + " · " + meaning + "</size>", reading + "</size>") : OneRow(reading + "</size>", null);
 	}
+
+	private static readonly Dictionary<(string, float), string> rows = new Dictionary<(string, float), string>();
+
+	// An upgrade that wraps pushes the list down over the goal and away from its numbers, so
+	// it is made smaller, and loses its translation if that is still not enough.
+	private static string OneRow(string full, string shorter)
+	{
+		TMP_Text list = StatsUI.instance ? StatsUI.instance.GetComponent<TMP_Text>() : null;
+		float room = list ? list.rectTransform.rect.width - list.margin.x - list.margin.z : 0f;
+		if (room <= 0f)
+		{
+			return full;
+		}
+		if (rows.TryGetValue((full, room), out string row))
+		{
+			return row;
+		}
+		string text = full;
+		float fit = room / list.GetPreferredValues(text).x;
+		if (fit < 0.7f && shorter != null)
+		{
+			text = shorter;
+			fit = room / list.GetPreferredValues(text).x;
+		}
+		// The space at full size keeps every row as tall as the numbers beside it.
+		row = fit >= 1f ? text : "<nobr>\u00a0<size=" + (int)(Mathf.Max(0.55f, fit * 0.95f) * 100f) + "%>" + text.Replace("<size=74%>", "<size=" + (int)(Mathf.Max(0.55f, fit * 0.95f) * 74f) + "%>") + "</size></nobr>";
+		// It must still carry the mark, or the whole list would be annotated again.
+		if (!row.Contains(Mark))
+		{
+			row += Mark + "</size>";
+		}
+		if (rows.Count > 500)
+		{
+			rows.Clear();
+		}
+		return rows[(full, room)] = row;
+	}
+
+	private static bool Untranslated(string value) => string.Equals(value, "Gamepad", StringComparison.OrdinalIgnoreCase);
+
+	private static float waitedSince = -1f;
 
 	[HarmonyPrefix]
 	[HarmonyPatch(typeof(TMP_Text), nameof(TMP_Text.text), MethodType.Setter)]
@@ -174,7 +272,31 @@ public static class Pinyin
 		{
 			value = value.Replace("\u200b", "");
 		}
+		// The game leaves this one button in English, so it gets its Chinese here.
+		if (mode != Off && Untranslated(value) && GameInChinese())
+		{
+			value = "手柄";
+		}
 		if (mode == Off || string.IsNullOrEmpty(value) || !value.Any(IsHanzi) || Done(value) || Measure.IsMatch(value) || AdminPanel.IsCredit(__instance))
+		{
+			return;
+		}
+		// A player's name is left as they wrote it, with its meaning after it.
+		if (PlayerNames.Is(__instance, value))
+		{
+			if (GameInChinese())
+			{
+				string named = PlayerNames.Show(__instance, value);
+				changes.Remove(__instance);
+				// Kept with the brackets swapped too, as formatting stays on if this is undone.
+				changes.Add(__instance, new Change { Original = value.Replace('<', '\u2039'), Shown = named });
+				value = named;
+			}
+			return;
+		}
+		// Without formatting the result carries no mark, so it has to be remembered, or
+		// pinyin is added to it again and again until the memory is full.
+		if (Written(__instance, value))
 		{
 			return;
 		}
@@ -186,6 +308,23 @@ public static class Pinyin
 		if (!GameInChinese())
 		{
 			return;
+		}
+		// The saved game panel has no room for a second writing beside its numbers and icons, or
+		// beside the hint in its title, so those stay as the game wrote them.
+		if ((value.Contains("<sprite") || value.Contains("重命名")) &&
+			((bool)__instance.GetComponentInParent<MenuPageSaves>() || (bool)__instance.GetComponentInParent<MenuElementSaveFile>()))
+		{
+			return;
+		}
+		// Written before the game's English has loaded, a line would be marked as done without it.
+		// The sweep comes back to it. If it never loads, give up waiting and do without.
+		if ((Settings.GameEnglish.Value || mode >= EnglishFirst) && !English.Ready)
+		{
+			waitedSince = waitedSince < 0f ? Time.unscaledTime : waitedSince;
+			if (Time.unscaledTime - waitedSince < 30f)
+			{
+				return;
+			}
 		}
 		var key = (value, mode, __instance.font);
 		if (!made.TryGetValue(key, out string shown) && mode >= EnglishFirst)
@@ -200,6 +339,10 @@ public static class Pinyin
 			{
 				return;
 			}
+			if (made.Count > 2000)
+			{
+				made.Clear();
+			}
 			shown = made[key] = WithEnglishFirst(value, meaning);
 		}
 		else if (shown == null)
@@ -212,6 +355,11 @@ public static class Pinyin
 			string said = Settings.GameEnglish.Value ? English.Find(value) : null;
 			if (said != null)
 			{
+				// The game's own two texts, noted so missing colour matches can be added to Glossary.
+				// Left out of the released package.
+#if !PACKAGE
+				Plugin.Logger.LogInfo($"Menu text: {value.Replace('\n', ' ')} = {said.Replace('\n', ' ')}");
+#endif
 				string gap = value.Contains("\n") ? "\n" : " ";
 				shown += gap + (rich ? "<size=65%><color=#C9CEDA>" + (mode == Beside ? Glossary.Highlight(said, found, Glossary.Colour(hanzi, new List<(int, string[])>())) : said) + "</color></size>" : "(" + said + ")");
 			}
@@ -221,15 +369,100 @@ public static class Pinyin
 			}
 			made[key] = shown;
 		}
+		// A back button sits beside the page's title: one arrow is enough, and smaller letters.
+		if (__instance.richText && value.StartsWith("< ", StringComparison.Ordinal))
+		{
+			shown = Small + "< " + shown.Replace("< ", "") + "</size>";
+		}
 		// List rows and pause menu buttons have little room, so they need to be narrower.
 		if (__instance.richText && ((bool)__instance.GetComponentInParent<MenuElementRegion>() || (bool)__instance.GetComponentInParent<MenuElementServer>() ||
 			((bool)__instance.GetComponentInParent<MenuPageEsc>() && (bool)__instance.GetComponentInParent<MenuButton>())))
 		{
 			shown = Small + shown.Replace("<size=74%>", "<size=50%>").Replace("<size=65%>", "<size=45%>") + "</size>";
+			if ((bool)__instance.GetComponentInParent<MenuElementRegion>())
+			{
+				shown = OneLine(__instance, shown);
+			}
 		}
 		changes.Remove(__instance);
 		changes.Add(__instance, new Change { Original = value, Shown = shown });
 		value = shown;
+	}
+
+	// A row too long for the list gets its last part on a second line, spaced so the two
+	// never touch. Only a line that is still too long after that is made smaller.
+	private static string OneLine(TMP_Text text, string shown)
+	{
+		// The region list's visible width. The game resizes the row to fit its text, so
+		// the row's own width says nothing. Rows are 32 apart in the same units.
+		const float room = 250f;
+		if (shown.Contains("\n") || text.GetPreferredValues(shown).x <= room)
+		{
+			return shown;
+		}
+		// The translation is last; without one, the hanzi are.
+		int cut = shown.LastIndexOf(" <size=45%>", StringComparison.Ordinal);
+		if (cut < 0)
+		{
+			cut = shown.LastIndexOf(" <size=50%>", StringComparison.Ordinal);
+		}
+		if (cut >= 0)
+		{
+			// It must still start with Small, which is how finished text is recognised.
+			shown = Spaced(text, shown.Substring(Small.Length, cut - Small.Length), shown.Substring(cut + 1));
+		}
+		float need = text.GetPreferredValues(shown).x;
+		if (need <= room)
+		{
+			return shown;
+		}
+		float fit = room / need * 0.97f;
+		string Size(int percent) => "<size=" + (int)(percent * fit) + "%>";
+		return Small + Size(68) + shown.Substring(Small.Length).Replace("<size=50%>", Size(50)).Replace("<size=45%>", Size(45));
+	}
+
+	// Two lines a fixed distance apart. The game's own line spacing is negative and would
+	// stack them, so the height they really take is measured and then corrected.
+	public static string Spaced(TMP_Text text, string top, string bottom)
+	{
+		float em = text.fontSize * 0.68f;
+		float height = 1f;
+		string Build() => Small + "<line-height=" + height.ToString("0.00", CultureInfo.InvariantCulture) + "em>" + top + "\n" + bottom;
+		float one = text.GetPreferredValues(Small + top).y;
+		float gap = text.GetPreferredValues(Build()).y - one;
+		height += (0.8f * em - gap) / em;
+		return Build();
+	}
+
+	// Pop-ups turn formatting off only after their text is written, which leaves the pinyin's
+	// colour tags on screen. This runs right after that.
+	[HarmonyPostfix]
+	[HarmonyPatch(typeof(MenuPagePopUp), "Start")]
+	private static void PopUpText(MenuPagePopUp __instance)
+	{
+		KeepFormatting(__instance.bodyTextMesh);
+	}
+
+	[HarmonyPostfix]
+	[HarmonyPatch(typeof(MenuPageTwoOptions), "Start")]
+	private static void TwoOptionsText(MenuPageTwoOptions __instance)
+	{
+		KeepFormatting(__instance.bodyTextMesh);
+	}
+
+	private static void KeepFormatting(TMP_Text body)
+	{
+		if (!body || body.richText || !changes.TryGetValue(body, out Change change) || body.text != change.Shown)
+		{
+			return;
+		}
+		body.richText = true;
+		// The game turns formatting off because the text can hold other people's words, such
+		// as a server's name. Their angle brackets are swapped so they cannot act as tags.
+		if (change.Original.IndexOf('<') >= 0)
+		{
+			body.text = change.Original.Replace('<', '\u2039');
+		}
 	}
 
 	// For Chinese speakers: the English or Indonesian large, the Chinese small beneath the same colours, no pinyin.
@@ -242,6 +475,11 @@ public static class Pinyin
 		string painted = string.Concat(chinese.Select(c => IsHanzi(c) ? Paint(c.ToString(), colours[count++]) : c.ToString()).ToArray());
 		string gap = chinese.Contains("\n") ? "\n" : "";
 		return Glossary.Highlight(meaning, found, colours) + gap + Mark + painted + "</size>";
+	}
+
+	private static bool Written(TMP_Text text, string value)
+	{
+		return changes.TryGetValue(text, out Change change) && change.Shown == value;
 	}
 
 	private static bool Done(string value)
@@ -289,6 +527,16 @@ public static class Pinyin
 
 	public static string Paint(string text, int index)
 	{
+		int how = Settings.Colouring.Value;
+		if (how == Settings.NoColour)
+		{
+			return text;
+		}
+		// Told apart by what they are: hanzi in the first colour, pinyin in the second.
+		if (how == Settings.ByPart)
+		{
+			index = text.Any(IsHanzi) ? 0 : 1;
+		}
 		return "<color=" + Colours[index % Colours.Length] + ">" + text + "</color>";
 	}
 

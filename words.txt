@@ -1,0 +1,1090 @@
+Playing together	Game	一起上！	yì qǐ shàng!	Go together!	Maju bareng!
+Playing together	Game	听我的	tīng wǒ de	Follow my lead	Ikutin kata gw
+Playing together	Game	你走前面	nǐ zǒu qián miàn	You take the front	Lu di depan
+Playing together	Game	我走后面	wǒ zǒu hòu miàn	I'll take the back	Gw di belakang
+Playing together	Game	我掩护你	wǒ yǎn hù nǐ	I'll cover you	Gw lindungin lu
+Playing together	Game	别丢下我	bié diū xià wǒ	Don't leave me behind	Jgn tinggalin gw
+Playing together	Game	等等我	děng deng wǒ	Wait for me	Tungguin gw
+Playing together	Game	准备好了	zhǔn bèi hǎo le	I'm ready	Gw ready
+Playing together	Game	数到三	shǔ dào sān	On the count of three	Hitungan ketiga
+Playing together	Game	三，二，一，走！	sān, èr, yī, zǒu!	Three, two, one, go!	Tiga, dua, satu, jalan!
+Playing together	Game	往左走	wǎng zuǒ zǒu	Go left	Ke kiri
+Playing together	Game	往右走	wǎng yòu zǒu	Go right	Ke kanan
+Playing together	Game	往回走	wǎng huí zǒu	Go back	Balik arah
+Playing together	Game	在这集合	zài zhè jí hé	Regroup here	Kumpul di sini
+Playing together	Game	谢啦	xiè la	Thanks	Makasih ya
+Playing together	Game	交给我	jiāo gěi wǒ	Leave it to me	Serahin ke gw
+Playing together	Game	你来还是我来？	nǐ lái hái shi wǒ lái?	You or me?	Lu apa gw?
+Playing together	Game	配合得真好	pèi hé de zhēn hǎo	Great teamwork	Kerja sama kita mantap
+Playing together	Game	差点就成了	chà diǎn jiù chéng le	We almost had it	Dikit lagi berhasil
+Playing together	Game	再试一次	zài shì yí cì	Try again	Coba lagi
+Loot and carrying	Game	又碰碎了！	yòu pèng suì le!	Broke it again!	Pecah lagi woy!
+Loot and carrying	Game	谁摔的？自己站出来	shéi shuāi de? zì jǐ zhàn chū lái	Who dropped it? Confess	Siapa yg jatohin? Ngaku
+Loot and carrying	Game	钱没了，心碎了	qián méi le, xīn suì le	Money's gone, so is my heart	Duitnya ilang, hati gw juga
+Loot and carrying	Game	轻点轻点，这个很贵	qīng diǎn qīng diǎn, zhè ge hěn guì	Easy, this one's pricey	Pelan2, ini mahal
+Loot and carrying	Game	你是来拆家的吧	nǐ shì lái chāi jiā de ba	Here to demolish the place?	Lu dateng buat ngancurin rumah ya
+Loot and carrying	Game	这把赔光了	zhè bǎ péi guāng le	Lost everything this round	Ronde ini rugi total
+Loot and carrying	Game	车翻了哈哈哈	chē fān le hā hā hā	Cart flipped lol	Cart-nya kebalik wkwk
+Loot and carrying	Game	你推车太下饭了	nǐ tuī chē tài xià fàn le	Your cart driving is comedy	Cara lu dorong cart kocak bgt
+Loot and carrying	Game	差一点就达标了	chà yì diǎn jiù dá biāo le	So close to quota	Dikit lagi target
+Loot and carrying	Game	稳了稳了	wěn le wěn le	We're safe	Aman, udah pasti
+Loot and carrying	Game	这波发财了	zhè bō fā cái le	We got rich this round	Cuan ronde ini
+Loot and carrying	Game	这个值多少钱？	zhè ge zhí duō shao qián?	How much is this worth?	Ini harganya brp?
+Loot and carrying	Game	这个超值钱	zhè ge chāo zhí qián	This is worth a ton	Ini mahal bgt
+Loot and carrying	Game	小心门框！	xiǎo xīn mén kuàng!	Watch the door frame!	Awas kusen pintu!
+Loot and carrying	Game	又撞墙了	yòu zhuàng qiáng le	Hit the wall again	Nabrak tembok lagi
+Loot and carrying	Game	掉价了掉价了	diào jià le diào jià le	It's losing value	Harganya turun turun
+Loot and carrying	Game	这花瓶比我命还贵	zhè huā píng bǐ wǒ mìng hái guì	This vase is worth more than my life	Vas ini lebih mahal dari nyawa gw
+Loot and carrying	Game	你搬东西像在打架	nǐ bān dōng xi xiàng zài dǎ jià	You carry stuff like you're fighting it	Lu angkat barang kayak lagi berantem
+Loot and carrying	Game	放车里，别拿手上	fàng chē lǐ, bié ná shǒu shàng	Put it in the cart, not your hands	Taro di cart, jgn dipegang
+Loot and carrying	Game	钱够了没？	qián gòu le méi?	Do we have enough?	Duitnya udah cukup blm?
+Loot and carrying	Game	还差多少？	hái chà duō shao?	How much more do we need?	Kurang brp lagi?
+Loot and carrying	Game	我一个人扛了全队	wǒ yí ge rén káng le quán duì	I carried the whole team solo	Gw sendirian nge-carry satu tim
+Loot and carrying	Game	慢点推	màn diǎn tuī	Push slowly	Dorong pelan2
+Loot and carrying	Game	抬高一点	tái gāo yì diǎn	Lift it higher	Angkat lebih tinggi
+Loot and carrying	Game	往下放	wǎng xià fàng	Lower it down	Turunin
+Loot and carrying	Game	转一下	zhuàn yí xià	Rotate it	Puter dikit
+Loot and carrying	Game	卡住了	kǎ zhù le	It's stuck	Nyangkut
+Loot and carrying	Game	小心台阶	xiǎo xīn tái jiē	Watch the stairs	Awas tangga
+Loot and carrying	Game	车满了	chē mǎn le	The cart's full	Cart-nya penuh
+Loot and carrying	Game	推车给我	tuī chē gěi wǒ	Give me the cart	Cart-nya buat gw
+Loot and carrying	Game	谁来推车？	shéi lái tuī chē?	Who's pushing the cart?	Siapa yg dorong cart?
+Loot and carrying	Game	先拿小的	xiān ná xiǎo de	Grab the small ones first	Ambil yg kecil dulu
+Loot and carrying	Game	大的要两个人	dà de yào liǎng ge rén	The big one needs two people	Yg gede butuh dua orang
+Loot and carrying	Game	这个不值钱	zhè ge bù zhí qián	This is worthless	Ini ga ada harganya
+Loot and carrying	Game	这个会炸！	zhè ge huì zhà!	This one explodes!	Ini bisa meledak!
+Loot and carrying	Game	送到提取点	sòng dào tí qǔ diǎn	Take it to extraction	Bawa ke titik extraction
+Loot and carrying	Game	提取点在哪？	tí qǔ diǎn zài nǎ?	Where's the extraction point?	Titik extraction di mana?
+Loot and carrying	Game	够了，走吧	gòu le, zǒu ba	That's enough, let's go	Udah cukup, cabut
+Monsters and danger	Game	别说话，它听得到	bié shuō huà, tā tīng de dào	Shh, it can hear us	Diem, dia bisa denger
+Monsters and danger	Game	你叫那么大声干嘛	nǐ jiào nà me dà shēng gàn má	Why'd you scream so loud	Ngapain lu teriak kenceng gitu
+Monsters and danger	Game	你把怪引过来了！	nǐ bǎ guài yǐn guò lái le!	You pulled the monster here!	Lu bawa monsternya ke sini!
+Monsters and danger	Game	各自保重	gè zì bǎo zhòng	Every man for himself	Selametin diri masing2
+Monsters and danger	Game	我跑了，你们保重	wǒ pǎo le, nǐ men bǎo zhòng	I'm out, good luck	Gw kabur, semoga selamat ya
+Monsters and danger	Game	我又挂了	wǒ yòu guà le	Died again	Gw mati lagi
+Monsters and danger	Game	死得好离谱	sǐ de hǎo lí pǔ	Most absurd death	Matinya ga ngotak
+Monsters and danger	Game	这个怪好抽象	zhè ge guài hǎo chōu xiàng	This monster is so unhinged	Monster ini random parah
+Monsters and danger	Game	你们听到那个声音没？	nǐ men tīng dào nà ge shēng yīn méi?	You hear that?	Denger suara itu ga?
+Monsters and danger	Game	我不去，你去	wǒ bú qù, nǐ qù	Nope, you go	Gw ga mau, lu aja
+Monsters and danger	Game	它在我后面吗？	tā zài wǒ hòu miàn ma?	Is it behind me?	Dia di belakang gw?
+Monsters and danger	Game	别回头！	bié huí tóu!	Don't look back!	Jgn nengok!
+Monsters and danger	Game	我被抓了	wǒ bèi zhuā le	I got caught	Gw ketangkep
+Monsters and danger	Game	它怎么还跟着我	tā zěn me hái gēn zhe wǒ	Why is it still following me	Kok dia masih ngikutin gw
+Monsters and danger	Game	你别过来啊！	nǐ bié guò lái a!	Don't come over here!	Jgn ke sini woy!
+Monsters and danger	Game	我被秒了	wǒ bèi miǎo le	I got one-shot	Gw mati instan
+Monsters and danger	Game	这怪长得好丑	zhè guài zhǎng de hǎo chǒu	This monster is so ugly	Monster ini jelek bgt
+Monsters and danger	Game	你把我卖了	nǐ bǎ wǒ mài le	You sold me out	Lu ngorbanin gw
+Monsters and danger	Game	我心脏受不了	wǒ xīn zàng shòu bu liǎo	My heart can't take this	Jantung gw ga kuat
+Monsters and danger	Game	我就看了一眼就死了	wǒ jiù kàn le yì yǎn jiù sǐ le	One look and I died	Gw cuma liat sekali langsung mati
+Monsters and danger	Game	有怪！	yǒu guài!	Monster!	Ada monster!
+Monsters and danger	Game	它走了	tā zǒu le	It's gone	Dia udah pergi
+Monsters and danger	Game	关灯	guān dēng	Lights off	Matiin senter
+Monsters and danger	Game	躲桌子底下	duǒ zhuō zi dǐ xià	Hide under the table	Ngumpet di bawah meja
+Monsters and danger	Game	它看到你了	tā kàn dào nǐ le	It sees you	Dia liat lu
+Monsters and danger	Game	它在追我！	tā zài zhuī wǒ!	It's chasing me!	Dia ngejar gw!
+Monsters and danger	Game	别看它	bié kàn tā	Don't look at it	Jgn liat dia
+Monsters and danger	Game	打得过吗？	dǎ de guò ma?	Can we take it?	Bisa kita lawan ga?
+Monsters and danger	Game	打不过，跑！	dǎ bu guò, pǎo!	Can't win, run!	Ga bakal menang, kabur!
+Monsters and danger	Game	里面安全吗？	lǐ miàn ān quán ma?	Is it safe inside?	Di dalem aman ga?
+Monsters and danger	Game	这边安全	zhè biān ān quán	It's safe here	Sini aman
+Monsters and danger	Game	左边有一个	zuǒ biān yǒu yí ge	One on the left	Kiri ada satu
+Monsters and danger	Game	右边有一个	yòu biān yǒu yí ge	One on the right	Kanan ada satu
+Monsters and danger	Game	两个怪！	liǎng ge guài!	Two monsters!	Monsternya dua!
+Reactions	Game	哈哈哈哈哈	hā hā hā hā hā	Hahaha	Wkwkwk
+Reactions	Game	笑死	xiào sǐ	LMAO	Ngakak
+Reactions	Game	绷不住了	bēng bu zhù le	I can't, I'm crying	Ga kuat, pecah
+Reactions	Game	真的假的？	zhēn de jiǎ de?	For real?	Seriusan?
+Reactions	Game	不是吧	bú shì ba	No way	Hah, masa sih
+Reactions	Game	好家伙	hǎo jiā huo	Whoa	Buset
+Reactions	Game	离谱	lí pǔ	Ridiculous	Ga ngotak
+Reactions	Game	抽象	chōu xiàng	Unhinged / so random	Random parah, absurd
+Reactions	Game	吓死	xià sǐ	Scared me	Jantungan gw
+Reactions	Game	有点东西	yǒu diǎn dōng xi	Kinda cracked	Boleh juga nih
+Reactions	Game	666	liù liù liù	Nice / sick	Jago, mantul
+Reactions	Game	啊对对对	à duì duì duì	Yeah sure (sarcastic)	Iyaa iyaa (nyindir)
+Reactions	Game	无语	wú yǔ	Bruh	Speechless
+Reactions	Game	绝了	jué le	Insane	Gila sih
+Reactions	Game	蒜鸟蒜鸟	suàn niǎo suàn niǎo	Let it go	Udah udah, biarin
+Reactions	Game	如何呢，又能怎	rú hé ne, yòu néng zěn	So what, can't help it	Ya terus? Mau gimana lagi
+Reactions	Game	没事没事	méi shì méi shì	All good	Santai santai
+Reactions	Game	牛啊	niú a	Goated	Keren parah
+Reactions	Game	救命	jiù mìng	Help (I'm dying)	Tolong (ngakak/panik)
+Reactions	Game	我人傻了	wǒ rén shǎ le	I'm stunned	Gw bengong
+Reactions	Game	啊这	à zhè	Uh... well	Eh... gimana ya
+Reactions	Game	破防了	pò fáng le	That hit hard	Mental kena
+Reactions	Game	好耶！	hǎo yē!	Yay!	Yeay!
+Reactions	Game	可以可以	kě yǐ kě yǐ	Nice, nice	Boleh boleh, oke
+Reactions	Game	太强了	tài qiáng le	So strong	Kuat bgt
+Reactions	Game	不愧是你	bú kuì shì nǐ	Classic you	Emang lu banget
+In the game	Game	这里好黑	zhè lǐ hǎo hēi	It's so dark here	Gelap bgt di sini
+In the game	Game	我迷路了	wǒ mí lù le	I'm lost	Gw nyasar
+In the game	Game	这地图好大	zhè dì tú hǎo dà	This map is huge	Map-nya gede bgt
+In the game	Game	那边有好东西	nà biān yǒu hǎo dōng xi	Good loot over there	Di sana ada barang bagus
+In the game	Game	这个房间搜过了	zhè ge fáng jiān sōu guo le	Already searched this room	Ruangan ini udah dicek
+In the game	Game	别都挤一起	bié dōu jǐ yì qǐ	Don't all bunch up	Jgn ngumpul semua
+In the game	Game	我去楼上看看	wǒ qù lóu shàng kàn kan	I'll check upstairs	Gw cek lantai atas
+In the game	Game	这门打不开	zhè mén dǎ bu kāi	This door won't open	Pintu ini ga bisa dibuka
+In the game	Game	你们在哪？	nǐ men zài nǎ?	Where are you guys?	Kalian di mana?
+In the game	Game	我找到一个大的	wǒ zhǎo dào yí ge dà de	Found a big one	Gw nemu yg gede
+In the game	Game	这东西好重啊	zhè dōng xi hǎo zhòng a	This thing is so heavy	Berat bgt barang ini
+In the game	Game	来帮我抬一下	lái bāng wǒ tái yí xià	Help me lift this	Bantuin angkat dong
+In the game	Game	时间快到了	shí jiān kuài dào le	Time's almost up	Waktunya mau abis
+In the game	Game	赶紧撤	gǎn jǐn chè	Get out now	Buruan cabut
+In the game	Game	这关好难	zhè guān hǎo nán	This level is tough	Level ini susah bgt
+In the game	Game	我卡了	wǒ kǎ le	I'm lagging	Gw lag
+In the game	Game	网好卡	wǎng hǎo kǎ	Connection's so laggy	Internet lemot bgt
+In the game	Game	我掉线了	wǒ diào xiàn le	I disconnected	Gw DC
+In the game	Game	重连一下	chóng lián yí xià	Reconnecting	Reconnect bentar
+In the game	Game	你延迟多少？	nǐ yán chí duō shao?	What's your ping?	Ping lu brp?
+In the game	Game	服务器炸了	fú wù qì zhà le	Server's dead	Server down
+In the game	Game	游戏闪退了	yóu xì shǎn tuì le	Game crashed	Game force close
+In the game	Game	等我更新一下	děng wǒ gēng xīn yí xià	Wait, I'm updating	Tunggu gw update
+In the game	Game	房间号多少？	fáng jiān hào duō shao?	What's the room code?	Kode room brp?
+In the game	Game	我来建房	wǒ lái jiàn fáng	I'll host	Gw yg bikin room
+In the game	Game	你是房主	nǐ shì fáng zhǔ	You're the host	Lu host-nya
+In the game	Game	准备好了没？	zhǔn bèi hǎo le méi?	Ready?	Udah ready blm?
+In the game	Game	开始了开始了	kāi shǐ le kāi shǐ le	It's starting	Mulai mulai
+In the game	Game	我静音一下	wǒ jìng yīn yí xià	Muting for a sec	Gw mute dulu
+In the game	Game	你开着麦吃东西	nǐ kāi zhe mài chī dōng xi	You're eating on mic	Lu makan sambil mic nyala
+In the game	Game	有回音	yǒu huí yīn	There's an echo	Ada echo
+In the game	Game	你卡成PPT了	nǐ kǎ chéng PPT le	You're lagging like a slideshow	Lu patah2 kayak slide
+In the game	Game	再来一把！	zài lái yì bǎ!	One more!	Sekali lagi!
+In the game	Game	这把稳了	zhè bǎ wěn le	We've got this one	Ronde ini aman
+In the game	Game	这把寄了	zhè bǎ jì le	We're cooked this round	Ronde ini tamat
+In the game	Game	团灭了	tuán miè le	Team wipe	Satu tim mati semua
+In the game	Game	复活我	fù huó wǒ	Revive me	Revive gw
+In the game	Game	跟紧我	gēn jǐn wǒ	Stick with me	Ikutin gw
+In the game	Game	分头行动	fēn tóu xíng dòng	Split up	Kita mencar
+In the game	Game	别乱跑	bié luàn pǎo	Don't run off	Jgn lari2 sembarangan
+In the game	Game	这边走	zhè biān zǒu	This way	Lewat sini
+In the game	Game	死路	sǐ lù	Dead end	Jalan buntu
+In the game	Game	门在这	mén zài zhè	The door's here	Pintunya di sini
+In the game	Game	看地图	kàn dì tú	Check the map	Liat map
+In the game	Game	还有别的房间	hái yǒu bié de fáng jiān	There are more rooms	Masih ada ruangan lain
+In the game	Game	我没体力了	wǒ méi tǐ lì le	I'm out of stamina	Stamina gw abis
+In the game	Game	我没血了	wǒ méi xuè le	I'm out of health	Darah gw abis
+In the game	Game	回卡车	huí kǎ chē	Back to the truck	Balik ke truk
+In the game	Game	都上车了吗？	dōu shàng chē le ma?	Is everyone in the truck?	Udah naik semua?
+In the game	Game	还差一个	hái chà yí ge	One still missing	Kurang satu
+Shop and quota	Game	钱怎么分？	qián zěn me fēn?	How do we split the money?	Duitnya dibagi gimana?
+Shop and quota	Game	我要买体力升级	wǒ yào mǎi tǐ lì shēng jí	I want the stamina upgrade	Gw mau upgrade stamina
+Shop and quota	Game	别乱花钱！	bié luàn huā qián!	Stop wasting money!	Jgn boros woy!
+Shop and quota	Game	谁把钱全花了？	shéi bǎ qián quán huā le?	Who spent all the money?	Siapa yg ngabisin duit?
+Shop and quota	Game	先买血包	xiān mǎi xuè bāo	Get health packs first	Beli health pack dulu
+Shop and quota	Game	这把绝对是你背锅	zhè bǎ jué duì shì nǐ bēi guō	This round's 100% on you	Ronde ini pasti salah lu
+Shop and quota	Game	又活过一关	yòu huó guò yì guān	Survived another level	Lolos satu level lagi
+Shop and quota	Game	咱们赢麻了	zán men yíng má le	We're winning so hard	Kita menang mulu
+Shop and quota	Game	再来一关，就一关	zài lái yì guān, jiù yì guān	One more level, just one	Satu level lagi, satu aja
+Shop and quota	Game	这个升级有用吗？	zhè ge shēng jí yǒu yòng ma?	Is this upgrade useful?	Upgrade ini guna ga?
+Shop and quota	Game	给我留点钱	gěi wǒ liú diǎn qián	Save some money for me	Sisain duit buat gw
+Shop and quota	Game	我要买武器	wǒ yào mǎi wǔ qì	I want to buy a weapon	Gw mau beli senjata
+Shop and quota	Game	你买的啥？	nǐ mǎi de shá?	What'd you buy?	Lu beli apa?
+Shop and quota	Game	我是全队最穷的	wǒ shì quán duì zuì qióng de	I'm the brokest on the team	Gw paling miskin di tim
+Shop and quota	Game	今天第几关了？	jīn tiān dì jǐ guān le?	What level are we on?	Udah level brp?
+Shop and quota	Game	破纪录了！	pò jì lù le!	New record!	Pecah rekor!
+Shop and quota	Game	这次走得最远	zhè cì zǒu de zuì yuǎn	Furthest we've gone	Paling jauh kali ini
+Shop and quota	Game	重开吧	chóng kāi ba	Let's restart	Ulang dari awal aja
+Shop and quota	Game	下一关我要好好表现	xià yì guān wǒ yào hǎo hǎo biǎo xiàn	I'll do better next level	Level depan gw mau serius
+Shop and quota	Game	这关要多少？	zhè guān yào duō shao?	What's the quota this level?	Target level ini brp?
+Shop and quota	Game	快够了	kuài gòu le	Almost enough	Bentar lagi cukup
+Shop and quota	Game	买不起	mǎi bu qǐ	Can't afford it	Ga kebeli
+Shop and quota	Game	买推车	mǎi tuī chē	Buy a cart	Beli cart
+Shop and quota	Game	买力量升级	mǎi lì liàng shēng jí	Buy the strength upgrade	Beli upgrade strength
+Shop and quota	Game	买血量升级	mǎi xuè liàng shēng jí	Buy the health upgrade	Beli upgrade health
+Shop and quota	Game	这个给你用	zhè ge gěi nǐ yòng	You take this one	Ini buat lu aja
+Shop and quota	Game	轮到你升级	lún dào nǐ shēng jí	Your turn to upgrade	Giliran lu upgrade
+Shop and quota	Game	先存着	xiān cún zhe	Save it for now	Simpen dulu
+Shop and quota	Game	没电了	méi diàn le	It's out of battery	Baterainya abis
+Heads and revive	Game	放我下来！	fàng wǒ xià lái!	Put me down!	Turunin gw!
+Heads and revive	Game	别拿我当武器	bié ná wǒ dāng wǔ qì	Don't use me as a weapon	Jgn jadiin gw senjata
+Heads and revive	Game	你是故意把我扔下去的	nǐ shì gù yì bǎ wǒ rēng xià qù de	You threw me on purpose	Lu sengaja lempar gw
+Heads and revive	Game	我的头在这，带我回去	wǒ de tóu zài zhè, dài wǒ huí qù	My head's here, bring me back	Kepala gw di sini, bawa balik
+Heads and revive	Game	别把我头当球踢	bié bǎ wǒ tóu dāng qiú tī	Stop kicking my head	Kepala gw bukan bola
+Heads and revive	Game	救我一下嘛，求求了	jiù wǒ yí xià ma, qiú qiu le	Revive me, pleaseee	Revive gw dong, plis
+Heads and revive	Game	你怎么软趴趴的哈哈哈	nǐ zěn me ruǎn pā pā de hā hā hā	You're so floppy lol	Badan lu lembek bgt wkwk
+Heads and revive	Game	这物理引擎绝了	zhè wù lǐ yǐn qíng jué le	This physics is insane	Fisika game ini gila sih
+Heads and revive	Game	我们是来打工的还是来搞笑的	wǒ men shì lái dǎ gōng de hái shi lái gǎo xiào de	Here to work or do comedy?	Kita kerja apa ngelawak
+Heads and revive	Game	别抱着我转圈	bié bào zhe wǒ zhuàn quān	Stop spinning me around	Jgn gendong gw muter2
+Heads and revive	Game	我飞出去了哈哈哈	wǒ fēi chū qù le hā hā hā	I got launched lol	Gw kelempar wkwk
+Heads and revive	Game	你把我卡墙里了	nǐ bǎ wǒ kǎ qiáng lǐ le	You got me stuck in the wall	Lu bikin gw nyangkut di tembok
+Heads and revive	Game	我只剩一个头了	wǒ zhǐ shèng yí ge tóu le	I'm just a head now	Tinggal kepala gw doang
+Heads and revive	Game	谁捡一下我的头	shéi jiǎn yí xià wǒ de tóu	Someone grab my head	Ada yg mau mungut kepala gw
+Heads and revive	Game	你拿我的头干嘛？	nǐ ná wǒ de tóu gàn má?	What are you doing with my head?	Kepala gw mau lu apain?
+Heads and revive	Game	我复活了！	wǒ fù huó le!	I'm back alive!	Gw idup lagi!
+Heads and revive	Game	小机器人好可爱	xiǎo jī qì rén hǎo kě ài	The little robots are so cute	Robotnya imut bgt
+Heads and revive	Game	你走路好搞笑	nǐ zǒu lù hǎo gǎo xiào	Your walk is so funny	Cara lu jalan lucu bgt
+Heads and revive	Game	我们俩一起抬	wǒ men liǎ yì qǐ tái	Let's lift it together	Kita berdua angkat bareng
+Heads and revive	Game	你松手！	nǐ sōng shǒu!	Let go!	Lepasin!
+Heads and revive	Game	谁死了？	shéi sǐ le?	Who died?	Siapa yg mati?
+Heads and revive	Game	你死哪了？	nǐ sǐ nǎ le?	Where did you die?	Lu mati di mana?
+Heads and revive	Game	我来救你	wǒ lái jiù nǐ	I'm coming to save you	Gw selametin lu
+Heads and revive	Game	头在车里	tóu zài chē lǐ	The head's in the cart	Kepalanya di cart
+Heads and revive	Game	别忘了我的头	bié wàng le wǒ de tóu	Don't forget my head	Jgn lupa kepala gw
+Heads and revive	Game	把头送过去	bǎ tóu sòng guò qù	Take the head over there	Bawa kepalanya ke sana
+Heads and revive	Game	只剩你了	zhǐ shèng nǐ le	You're the last one	Tinggal lu doang
+Heads and revive	Game	靠你了	kào nǐ le	We're counting on you	Ngandelin lu nih
+Heads and revive	Game	加油，你可以的	jiā yóu, nǐ kě yǐ de	Come on, you got this	Semangat, lu bisa
+Jokes and slang	Game	又是你！	yòu shì nǐ!	You again!	Elu lagi elu lagi!
+Jokes and slang	Game	人机吧你	rén jī ba nǐ	Are you a bot?	Lu bot ya?
+Jokes and slang	Game	你红温了	nǐ hóng wēn le	You're tilted	Panas ya lu, emosi
+Jokes and slang	Game	急了急了	jí le jí le	Someone's mad	Ciee kesel
+Jokes and slang	Game	带我飞	dài wǒ fēi	Carry me	Carry gw dong
+Jokes and slang	Game	躺赢	tǎng yíng	Free win, got carried	Menang modal rebahan
+Jokes and slang	Game	赢麻了	yíng má le	Winning so hard (often ironic)	Menang mulu (sering nyindir)
+Jokes and slang	Game	都怪你	dōu guài nǐ	Your fault	Salah lu semua
+Jokes and slang	Game	我的锅	wǒ de guō	My bad	Salah gw
+Jokes and slang	Game	你背锅	nǐ bēi guō	You take the L	Lu yg tanggung
+Jokes and slang	Game	别装了	bié zhuāng le	Stop capping	Ga usah sok
+Jokes and slang	Game	开玩笑的，狗头	kāi wán xiào de, gǒu tóu	JK, don't hit me	Bcanda ya, jgn baper
+Jokes and slang	Game	下次一定	xià cì yí dìng	Next time fr (never)	Lain kali (padahal ngeles)
+Jokes and slang	Game	你故意的吧	nǐ gù yì de ba	You did that on purpose	Lu sengaja ya
+Jokes and slang	Game	不是我！	bú shì wǒ!	Wasn't me!	Bukan gw!
+Jokes and slang	Game	你是来搞笑的吧	nǐ shì lái gǎo xiào de ba	Here to do comedy?	Lu ke sini buat ngelawak ya
+Jokes and slang	Game	你在演我？	nǐ zài yǎn wǒ?	Are you trolling me?	Lu nge-prank gw?
+Jokes and slang	Game	我信你个鬼	wǒ xìn nǐ ge guǐ	Yeah right, I don't buy it	Percaya sama lu? Ogah
+Jokes and slang	Game	你能不能靠谱点	nǐ néng bu néng kào pǔ diǎn	Can you be reliable for once	Bisa serius dikit ga
+Jokes and slang	Game	我宣布你是MVP	wǒ xuān bù nǐ shì MVP	I declare you MVP	Gw nobatkan lu MVP
+Jokes and slang	Game	你这操作我看不懂	nǐ zhè cāo zuò wǒ kàn bu dǒng	I can't understand that play	Gerakan lu ga ngerti gw
+Jokes and slang	Game	别甩锅	bié shuǎi guō	Don't shift the blame	Jgn lempar kesalahan
+Jokes and slang	Game	牛	niú	Goated	Keren parah
+Jokes and slang	Game	红温	hóng wēn	Tilted, raging	Emosi, panas
+Jokes and slang	Game	搭子	dā zi	Buddy (for X)	Partner kegiatan
+Jokes and slang	Game	牛马	niú mǎ	Work drone	Budak korporat
+Jokes and slang	Game	摆烂	bǎi làn	Giving up	Pasrah, udah bodo amat
+Jokes and slang	Game	躺平	tǎng píng	Lying flat	Rebahan, ga ambis
+Jokes and slang	Game	大佬	dà lǎo	Pro / big shot	Suhu, master
+Jokes and slang	Game	小白	xiǎo bái	Total beginner	Pemula
+Jokes and slang	Game	社死	shè sǐ	Social death	Malu parah di depan orang
+Jokes and slang	Game	上头	shàng tóu	Hooked / tilted	Ketagihan, kebawa emosi
+Jokes and slang	Game	下头	xià tóu	Turn-off	Ilfeel
+Jokes and slang	Game	内卷	nèi juǎn	Rat race	Persaingan ga sehat
+Jokes and slang	Game	emo了	emo le	Feeling down	Lagi galau
+Jokes and slang	Game	摸鱼	mō yú	Slacking off	Kerja santai, nyolong waktu
+Jokes and slang	Game	干饭人	gàn fàn rén	Food lover	Tukang makan
+Jokes and slang	Game	打工人	dǎ gōng rén	Wage worker	Pekerja, kaum gajian
+Jokes and slang	Game	吃瓜	chī guā	Watching the drama	Nonton drama orang
+I don't understand	Game	啊？	á?	Huh?	Hah?
+I don't understand	Game	没听懂	méi tīng dǒng	Didn't catch that	Ga nangkep
+I don't understand	Game	再说一遍？	zài shuō yí biàn?	Say again?	Ulang dong?
+I don't understand	Game	慢点说	màn diǎn shuō	Slow down	Pelan2 dong
+I don't understand	Game	啥意思？	shá yì si?	Meaning?	Maksudnya?
+I don't understand	Game	这个中文咋说？	zhè ge Zhōng wén zǎ shuō?	How do you say this in Chinese?	Ini Mandarinnya apa?
+I don't understand	Game	打字发群里	dǎ zì fā qún lǐ	Type it in the group	Ketik di grup aja
+I don't understand	Game	我说得对不？	wǒ shuō de duì bù?	Did I say it right?	Bener ga gw ngomongnya?
+I don't understand	Game	帮我纠正下	bāng wǒ jiū zhèng xià	Correct me	Koreksi gw dong
+I don't understand	Game	懂了懂了	dǒng le dǒng le	Got it got it	Oh ngerti ngerti
+I don't understand	Game	我中文还是小白	wǒ Zhōng wén hái shi xiǎo bái	My Chinese is still noob	Mandarin gw masih nubi
+I don't understand	Game	能说英文不？	néng shuō Yīng wén bù?	English ok?	Boleh pake English ga?
+I don't understand	Game	你刚说啥？	nǐ gāng shuō shá?	What did you just say?	Lu barusan ngomong apa?
+I don't understand	Game	这个字怎么读？	zhè ge zì zěn me dú?	How do you read this character?	Huruf ini dibacanya gimana?
+I don't understand	Game	用简单点的说	yòng jiǎn dān diǎn de shuō	Say it simpler	Pake kata yg gampang dong
+I don't understand	Game	这是什么梗？	zhè shì shén me gěng?	What's this meme?	Ini meme apa?
+I don't understand	Game	我查一下	wǒ chá yí xià	Let me look it up	Gw cek dulu
+I don't understand	Game	你说方言我听不懂	nǐ shuō fāng yán wǒ tīng bu dǒng	I can't understand your dialect	Lu pake bahasa daerah, gw ga ngerti
+I don't understand	Game	我的发音怎么样？	wǒ de fā yīn zěn me yàng?	How's my pronunciation?	Pelafalan gw gimana?
+I don't understand	Game	我又学到了	wǒ yòu xué dào le	Learned something new	Dapet ilmu baru lagi
+Greetings	Life	哈喽哈喽	hā lou hā lou	Heyy	Haloo
+Greetings	Life	来了来了	lái le lái le	Coming, coming	Dateng nih, otw
+Greetings	Life	在吗？	zài ma?	You there?	P, on ga?
+Greetings	Life	吃了没？	chī le méi?	Eaten yet?	Udah makan blm?
+Greetings	Life	干嘛呢？	gàn má ne?	Whatcha doing?	Lg ngapain?
+Greetings	Life	今天谁在？	jīn tiān shéi zài?	Who's on today?	Siapa yg on hari ini?
+Greetings	Life	人齐没？	rén qí méi?	Everyone here?	Udah lengkap blm?
+Greetings	Life	等我一下下	děng wǒ yí xià xià	One sec	Bntr bntr
+Greetings	Life	听得到不？	tīng de dào bù?	Can you hear me?	Kedengeran ga?
+Greetings	Life	我麦炸了	wǒ mài zhà le	My mic is busted	Mic gw error
+Greetings	Life	开黑不？	kāi hēi bù?	Squad up?	Mabar ga?
+Greetings	Life	整一把	zhěng yì bǎ	Let's run one	Sikat satu ronde
+Greetings	Life	冲！	chōng!	Let's gooo!	Gasss!
+Greetings	Life	晚上好呀	wǎn shang hǎo ya	Evening all	Malem semua
+Greetings	Life	你终于上线了	nǐ zhōng yú shàng xiàn le	You're finally online	Akhirnya lu on juga
+Greetings	Life	我回来了	wǒ huí lái le	I'm back	Gw balik nih
+Greetings	Life	今天状态怎么样？	jīn tiān zhuàng tài zěn me yàng?	How you feeling today?	Gimana kondisi lu hari ini?
+Greetings	Life	来来来，开了开了	lái lái lái, kāi le kāi le	Come on, we're starting	Ayo ayo, mulai nih
+Greetings	Life	你声音好小	nǐ shēng yīn hǎo xiǎo	You're so quiet	Suara lu kecil bgt
+Greetings	Life	你那边好吵	nǐ nà biān hǎo chǎo	It's so noisy on your end	Tempat lu berisik bgt
+Greetings	Life	我先开个麦	wǒ xiān kāi ge mài	Turning my mic on	Gw nyalain mic dulu
+Greetings	Life	今天玩啥？	jīn tiān wán shá?	What are we playing today?	Hari ini main apa?
+Greetings	Life	还差一个人	hái chà yí ge rén	We're one short	Kurang satu orang
+Greetings	Life	谁拉我一下	shéi lā wǒ yí xià	Someone invite me	Ada yg invite gw ga
+Greetings	Life	最后一把！	zuì hòu yì bǎ!	Last one!	Last game!
+Greetings	Life	溜了溜了	liū le liū le	I'm out	Cabut dulu ah
+Greetings	Life	我先下了	wǒ xiān xià le	Logging off first	Gw off duluan
+Greetings	Life	困死了，睡了	kùn sǐ le, shuì le	Dead tired, sleeping	Ngantuk parah, tidur dulu
+Greetings	Life	今天玩得好爽	jīn tiān wán de hǎo shuǎng	That was so fun	Seru parah hari ini
+Greetings	Life	感谢大佬带飞	gǎn xiè dà lǎo dài fēi	Thanks for the carry	Makasih suhu udah nge-carry
+Greetings	Life	明天还开黑不？	míng tiān hái kāi hēi bù?	Run it back tomorrow?	Besok mabar lagi ga?
+Greetings	Life	周末约	zhōu mò yuē	Weekend?	Weekend gas lagi
+Greetings	Life	下次叫我	xià cì jiào wǒ	Hit me up next time	Ntar ajak gw ya
+Greetings	Life	拜拜	bái bái	Bye bye	Dadah
+Greetings	Life	安安	ān ān	Nighty night	Gn (imut)
+Greetings	Life	我妈叫我了	wǒ mā jiào wǒ le	My mom's calling	Dipanggil emak
+Greetings	Life	我去洗澡了	wǒ qù xǐ zǎo le	Going to shower	Mandi dulu
+Greetings	Life	再来最后一把，真的最后	zài lái zuì hòu yì bǎ, zhēn de zuì hòu	One more, really the last	Satu lagi, beneran terakhir
+Greetings	Life	明天还要上班	míng tiān hái yào shàng bān	Work tomorrow	Besok masih kerja
+Greetings	Life	今天就到这吧	jīn tiān jiù dào zhè ba	Let's call it a day	Udahan dulu hari ini
+Greetings	Life	有空再约	yǒu kòng zài yuē	Let's play when free	Kalo sempet main lagi
+Greetings	Life	我挂了	wǒ guà le	I'm hanging up	Gw cabut (tutup call)
+Greetings	Life	睡了睡了，晚安各位	shuì le shuì le, wǎn ān gè wèi	Bed time, night all	Tidur tidur, gn semua
+About me	Life	你哪儿的？	nǐ nǎ r de?	Where you from?	Lu orang mana?
+About me	Life	我印尼的，在巴厘岛	wǒ Yìn ní de, zài Bā lí dǎo	Indo, living in Bali	Gw dari Indo, di Bali
+About me	Life	你做啥的？	nǐ zuò shá de?	What do you do?	Kerja apa lu?
+About me	Life	我搞网站和AI的	wǒ gǎo wǎng zhàn hé AI de	I do websites and AI	Gw ngurus website sama AI
+About me	Life	还在上学不？	hái zài shàng xué bù?	Still in school?	Masih kuliah?
+About me	Life	平时玩啥？	píng shí wán shá?	What do you usually play?	Biasanya main apa?
+About me	Life	这游戏玩多久了？	zhè yóu xì wán duō jiǔ le?	Played this long?	Udah lama main ini?
+About me	Life	我在学中文，说错别笑我	wǒ zài xué Zhōng wén, shuō cuò bié xiào wǒ	Learning Chinese, don't laugh if I mess up	Lg belajar Mandarin, salah ngomong jgn diketawain
+About me	Life	来过印尼没？	lái guo Yìn ní méi?	Been to Indo?	Pernah ke Indo?
+About me	Life	来巴厘岛找我玩	lái Bā lí dǎo zhǎo wǒ wán	Come to Bali, I'll show you around	Main ke Bali, ntar gw ajak jalan
+About me	Life	你那儿有啥好吃的？	nǐ nà r yǒu shá hǎo chī de?	Good food where you are?	Di tempat lu ada makanan enak apa?
+About me	Life	以后就是游戏搭子了	yǐ hòu jiù shì yóu xì dā zi le	Gaming buddies from now on	Mulai skrg partner mabar ya
+About me	Life	你叫啥？	nǐ jiào shá?	What's your name?	Nama lu siapa?
+About me	Life	叫我Weida就行	jiào wǒ Weida jiù xíng	Just call me Weida	Panggil gw Weida aja
+About me	Life	你多大了？	nǐ duō dà le?	How old are you?	Umur lu brp?
+About me	Life	我们同龄啊	wǒ men tóng líng a	We're the same age	Kita seumuran dong
+About me	Life	你住哪个城市？	nǐ zhù nǎ ge chéng shì?	Which city do you live in?	Tinggal di kota mana?
+About me	Life	你是南方人还是北方人？	nǐ shì nán fāng rén hái shi běi fāng rén?	Southern or northern?	Lu orang selatan apa utara?
+About me	Life	你会说英文吗？	nǐ huì shuō Yīng wén ma?	Do you speak English?	Bisa English ga?
+About me	Life	你游戏ID是啥？	nǐ yóu xì ID shì shá?	What's your game ID?	ID game lu apa?
+About me	Life	加个微信？	jiā ge Wēi xìn?	Add on WeChat?	Add WeChat?
+About me	Life	你喜欢什么音乐？	nǐ xǐ huan shén me yīn yuè?	What music do you like?	Suka musik apa?
+About me	Life	你养宠物吗？	nǐ yǎng chǒng wù ma?	Got any pets?	Punya peliharaan?
+About me	Life	我家有只猫	wǒ jiā yǒu zhī māo	I've got a cat	Gw punya kucing
+About me	Life	印尼菜你吃过没？	Yìn ní cài nǐ chī guo méi?	Ever tried Indonesian food?	Pernah nyobain makanan Indo?
+About me	Life	下次教我说方言	xià cì jiāo wǒ shuō fāng yán	Teach me your dialect next time	Lain kali ajarin gw bahasa daerah lu
+Feelings	Life	我好开心	wǒ hǎo kāi xīn	I'm so happy	Seneng bgt gw
+Feelings	Life	好紧张	hǎo jǐn zhāng	So nervous	Deg-degan
+Feelings	Life	我好怕	wǒ hǎo pà	I'm scared	Takut gw
+Feelings	Life	别怕	bié pà	Don't be scared	Jgn takut
+Feelings	Life	气死我了	qì sǐ wǒ le	So annoying, I'm mad	Kesel bgt gw
+Feelings	Life	好尴尬	hǎo gān gà	So awkward	Awkward bgt
+Feelings	Life	好烦啊	hǎo fán a	So annoying	Nyebelin bgt
+Feelings	Life	心情不错	xīn qíng bú cuò	I'm in a good mood	Mood lagi bagus
+Feelings	Life	今天有点emo	jīn tiān yǒu diǎn emo	Feeling a bit down today	Hari ini agak galau
+Feelings	Life	压力好大	yā lì hǎo dà	So much pressure	Stres bgt
+Feelings	Life	好累啊	hǎo lèi a	So tired	Capek bgt
+Feelings	Life	好困	hǎo kùn	So sleepy	Ngantuk bgt
+Feelings	Life	好感动	hǎo gǎn dòng	I'm touched	Terharu gw
+Feelings	Life	太爽了	tài shuǎng le	That felt amazing	Puas bgt
+Feelings	Life	有点失望	yǒu diǎn shī wàng	A bit disappointed	Agak kecewa
+Feelings	Life	想家了	xiǎng jiā le	I miss home	Kangen rumah
+Feelings	Life	别难过	bié nán guò	Don't be sad	Jgn sedih
+Feelings	Life	你还好吗？	nǐ hái hǎo ma?	Are you okay?	Lu gapapa?
+Feelings	Life	我没事	wǒ méi shì	I'm fine	Gw gapapa
+Feelings	Life	好期待	hǎo qī dài	Can't wait	Ga sabar
+Food and drink	Life	你吃了什么？	nǐ chī le shén me?	What did you eat?	Lu makan apa?
+Food and drink	Life	我好饿	wǒ hǎo è	I'm so hungry	Laper bgt
+Food and drink	Life	吃饱了	chī bǎo le	I'm full	Kenyang
+Food and drink	Life	看起来好好吃	kàn qǐ lái hǎo hǎo chī	That looks so good	Keliatannya enak bgt
+Food and drink	Life	太辣了	tài là le	Too spicy	Pedes bgt
+Food and drink	Life	我能吃辣	wǒ néng chī là	I can handle spicy	Gw kuat pedes
+Food and drink	Life	我不吃猪肉	wǒ bù chī zhū ròu	I don't eat pork	Gw ga makan babi
+Food and drink	Life	想吃火锅	xiǎng chī huǒ guō	I want hotpot	Pengen hotpot
+Food and drink	Life	想喝奶茶	xiǎng hē nǎi chá	I want milk tea	Pengen milk tea
+Food and drink	Life	我去倒杯水	wǒ qù dào bēi shuǐ	Getting some water	Ambil minum dulu
+Food and drink	Life	吃夜宵吗？	chī yè xiāo ma?	Late night snack?	Makan malem2 ga?
+Food and drink	Life	点外卖吧	diǎn wài mài ba	Let's order delivery	Pesen delivery aja
+Food and drink	Life	我请客	wǒ qǐng kè	My treat	Gw traktir
+Food and drink	Life	少冰，少糖	shǎo bīng, shǎo táng	Less ice, less sugar	Es dikit, gula dikit
+Food and drink	Life	印尼炒饭很好吃	Yìn ní chǎo fàn hěn hǎo chī	Nasi goreng is really good	Nasi goreng enak bgt
+Food and drink	Life	你会做饭吗？	nǐ huì zuò fàn ma?	Can you cook?	Lu bisa masak ga?
+Food and drink	Life	推荐个中国菜	tuī jiàn ge Zhōng guó cài	Recommend a Chinese dish	Rekomendasiin makanan China dong
+Food and drink	Life	边吃边玩	biān chī biān wán	Eating while playing	Makan sambil main
+Food and drink	Life	等我吃完	děng wǒ chī wán	Wait till I finish eating	Tunggu gw kelar makan
+Time and numbers	Life	还有多久？	hái yǒu duō jiǔ?	How much longer?	Berapa lama lagi?
+Time and numbers	Life	五分钟	wǔ fēn zhōng	Five minutes	Lima menit
+Time and numbers	Life	半小时	bàn xiǎo shí	Half an hour	Setengah jam
+Time and numbers	Life	一个小时	yí ge xiǎo shí	One hour	Satu jam
+Time and numbers	Life	马上	mǎ shàng	Right away	Bentar lagi
+Time and numbers	Life	等会儿	děng huì r	In a bit	Ntar
+Time and numbers	Life	今晚	jīn wǎn	Tonight	Malem ini
+Time and numbers	Life	周末	zhōu mò	Weekend	Weekend
+Time and numbers	Life	下周	xià zhōu	Next week	Minggu depan
+Time and numbers	Life	每天	měi tiān	Every day	Tiap hari
+Time and numbers	Life	一个	yí ge	One (of something)	Satu
+Time and numbers	Life	两个	liǎng ge	Two (of something)	Dua
+Time and numbers	Life	三个	sān ge	Three (of something)	Tiga
+Time and numbers	Life	一万	yí wàn	Ten thousand	Sepuluh ribu
+Time and numbers	Life	十万	shí wàn	One hundred thousand	Seratus ribu
+Time and numbers	Life	一百万	yì bǎi wàn	One million	Satu juta
+Time and numbers	Life	一个亿	yí ge yì	One hundred million	Seratus juta
+Time and numbers	Life	太晚了	tài wǎn le	It's too late	Kemaleman
+Time and numbers	Life	几点结束？	jǐ diǎn jié shù?	What time do we finish?	Kelar jam brp?
+Places and travel	Life	这里海很漂亮	zhè lǐ hǎi hěn piào liang	The sea here is beautiful	Laut di sini cakep
+Places and travel	Life	我想去中国	wǒ xiǎng qù Zhōng guó	I want to go to China	Gw pengen ke China
+Places and travel	Life	上海好玩吗？	Shàng hǎi hǎo wán ma?	Is Shanghai fun?	Shanghai seru ga?
+Places and travel	Life	哪个城市最好玩？	nǎ ge chéng shì zuì hǎo wán?	Which city is the most fun?	Kota mana paling seru?
+Places and travel	Life	什么时候来玩？	shén me shí hou lái wán?	When are you visiting?	Kapan main ke sini?
+Places and travel	Life	要办签证吗？	yào bàn qiān zhèng ma?	Do I need a visa?	Perlu visa ga?
+Places and travel	Life	机票多少钱？	jī piào duō shao qián?	How much are flights?	Tiket pesawat brp?
+Places and travel	Life	飞几个小时？	fēi jǐ ge xiǎo shí?	How many hours is the flight?	Terbangnya brp jam?
+Places and travel	Life	我来接你	wǒ lái jiē nǐ	I'll pick you up	Gw jemput
+Places and travel	Life	住哪里好？	zhù nǎ lǐ hǎo?	Where's good to stay?	Bagusnya nginep di mana?
+Places and travel	Life	去海边吧	qù hǎi biān ba	Let's go to the beach	Ke pantai yuk
+Places and travel	Life	可以冲浪	kě yǐ chōng làng	You can surf	Bisa surfing
+Places and travel	Life	这里很热	zhè lǐ hěn rè	It's hot here	Di sini panas
+Places and travel	Life	你那边下雪吗？	nǐ nà biān xià xuě ma?	Does it snow there?	Di sana turun salju ga?
+Places and travel	Life	离我家很近	lí wǒ jiā hěn jìn	It's close to my place	Deket rumah gw
+Places and travel	Life	太远了	tài yuǎn le	Too far	Kejauhan
+Places and travel	Life	堵车了	dǔ chē le	Stuck in traffic	Macet
+Places and travel	Life	我在路上	wǒ zài lù shang	On my way	Otw
+Places and travel	Life	到了告诉我	dào le gào su wǒ	Tell me when you arrive	Kabarin kalo udah nyampe
+Work and study	Life	我在工作	wǒ zài gōng zuò	I'm working	Gw lagi kerja
+Work and study	Life	今天好忙	jīn tiān hǎo máng	So busy today	Hari ini sibuk bgt
+Work and study	Life	忙完了	máng wán le	Done with work	Kelar kerjaan
+Work and study	Life	我在家办公	wǒ zài jiā bàn gōng	I work from home	Gw WFH
+Work and study	Life	我还有活儿	wǒ hái yǒu huó r	I still have work to do	Gw masih ada kerjaan
+Work and study	Life	明天要开会	míng tiān yào kāi huì	I have a meeting tomorrow	Besok ada meeting
+Work and study	Life	客户在催我	kè hù zài cuī wǒ	My client is rushing me	Klien lagi nagih gw
+Work and study	Life	我在写代码	wǒ zài xiě dài mǎ	I'm coding	Lagi ngoding
+Work and study	Life	我用AI干活	wǒ yòng AI gàn huó	I use AI to work	Gw kerja pake AI
+Work and study	Life	这个模组是我做的	zhè ge mó zǔ shì wǒ zuò de	I made this mod	Mod ini gw yg bikin
+Work and study	Life	这个词怎么用？	zhè ge cí zěn me yòng?	How do you use this word?	Kata ini makenya gimana?
+Work and study	Life	给我举个例子	gěi wǒ jǔ ge lì zi	Give me an example	Kasih contoh dong
+Work and study	Life	我每天学一点	wǒ měi tiān xué yì diǎn	I study a bit every day	Gw belajar dikit tiap hari
+Work and study	Life	这个声调对吗？	zhè ge shēng diào duì ma?	Is this tone right?	Nadanya bener ga?
+Work and study	Life	中文好难	Zhōng wén hǎo nán	Chinese is so hard	Mandarin susah bgt
+Work and study	Life	你教我中文	nǐ jiāo wǒ Zhōng wén	Teach me Chinese	Ajarin gw Mandarin
+Work and study	Life	我教你英文	wǒ jiāo nǐ Yīng wén	I'll teach you English	Gw ajarin lu Inggris
+Work and study	Life	你学什么专业？	nǐ xué shén me zhuān yè?	What's your major?	Jurusan lu apa?
+Work and study	Life	考试加油	kǎo shì jiā yóu	Good luck on the exam	Semangat ujiannya
+Work and study	Life	下班了吗？	xià bān le ma?	Off work yet?	Udah pulang kerja?
+Chatting online	Life	今晚开黑不？	jīn wǎn kāi hēi bù?	Playing tonight?	Malem ini mabar ga?
+Chatting online	Life	几点上？	jǐ diǎn shàng?	What time we on?	Jam brp on?
+Chatting online	Life	八点半，不见不散	bā diǎn bàn, bú jiàn bú sàn	8:30, be there	8.30 ya, jgn ngaret
+Chatting online	Life	等我十分钟	děng wǒ shí fēn zhōng	10 mins	Tunggu 10 menit
+Chatting online	Life	我上了，拉我	wǒ shàng le, lā wǒ	I'm on, inv me	Gw udah on, invite dong
+Chatting online	Life	今天来不了，你们冲	jīn tiān lái bu liǎo, nǐ men chōng	Can't today, you guys go	Hari ini ga bisa, kalian gas aja
+Chatting online	Life	刚才那把笑死	gāng cái nà bǎ xiào sǐ	Last round was hilarious	Ronde tadi ngakak parah
+Chatting online	Life	有人录屏没？	yǒu rén lù píng méi?	Anyone clip that?	Ada yg ngerekam?
+Chatting online	Life	发下视频	fā xià shì pín	Send the clip	Kirim videonya dong
+Chatting online	Life	早	zǎo	Morning	Pagi
+Chatting online	Life	收到	shōu dào	Got it	Siap, noted
+Chatting online	Life	好嘞	hǎo lei	Sure thing	Oke siap
+Chatting online	Life	有人吗？	yǒu rén ma?	Anyone here?	Ada orang?
+Chatting online	Life	群里好安静	qún lǐ hǎo ān jìng	Group's so quiet	Grup sepi bgt
+Chatting online	Life	谁有空？	shéi yǒu kòng?	Who's free?	Siapa yg free?
+Chatting online	Life	我晚点到	wǒ wǎn diǎn dào	I'll be a bit late	Gw telat dikit
+Chatting online	Life	发个红包庆祝一下	fā ge hóng bāo qìng zhù yí xià	Drop a red packet to celebrate	Bagi angpau buat ngerayain
+Chatting online	Life	抢到了！	qiǎng dào le!	Got it (red packet)!	Dapet!
+Chatting online	Life	这个表情包好好笑	zhè ge biǎo qíng bāo hǎo hǎo xiào	This meme sticker is hilarious	Stiker ini lucu bgt
+Chatting online	Life	截图了	jié tú le	Screenshotted	Udah di-SS
+Chatting online	Life	语音还是打字？	yǔ yīn hái shi dǎ zì?	Voice or text?	Voice note apa ketik?
+Chatting online	Life	今天先不玩了	jīn tiān xiān bù wán le	Skipping today	Hari ini skip dulu
+Everyday	Life	今天累麻了	jīn tiān lèi má le	So done today	Hari ini capek parah
+Everyday	Life	刚下班，牛马收工	gāng xià bān, niú mǎ shōu gōng	Just clocked off, work drone done	Baru balik, budak korporat off dulu
+Everyday	Life	班味好重	bān wèi hǎo zhòng	Heavy office vibes	Aura capek kerjanya kerasa bgt
+Everyday	Life	你那边几点？	nǐ nà biān jǐ diǎn?	What time is it there?	Di sana jam brp?
+Everyday	Life	巴厘岛和北京没时差	Bā lí dǎo hé Běi jīng méi shí chā	Bali and Beijing, same time	Bali sama Beijing jamnya sama
+Everyday	Life	热死了	rè sǐ le	It's so hot	Panas pol
+Everyday	Life	你们那冷不？	nǐ men nà lěng bù?	Cold over there?	Di sana dingin ga?
+Everyday	Life	晚饭吃啥？	wǎn fàn chī shá?	What's for dinner?	Makan malem apa?
+Everyday	Life	饿了，先去干饭	è le, xiān qù gàn fàn	Starving, gonna eat	Laper, makan dulu ah
+Everyday	Life	周末有啥安排？	zhōu mò yǒu shá ān pái?	Weekend plans?	Weekend ada plan?
+Everyday	Life	躺平，在家摆烂	tǎng píng, zài jiā bǎi làn	Rotting at home	Rebahan aja, mager
+Everyday	Life	最近忙不？	zuì jìn máng bù?	Busy lately?	Lg sibuk ga?
+Everyday	Life	还行吧	hái xíng ba	It's alright	Ya lumayan lah
+Everyday	Life	明天早八，救命	míng tiān zǎo bā, jiù mìng	8am tomorrow, help	Besok jam 8 pagi, tolong
+Everyday	Life	我是熬夜冠军	wǒ shì áo yè guàn jūn	Night owl champ	Gw juara begadang
+Everyday	Life	今天下雨了	jīn tiān xià yǔ le	It rained today	Hari ini ujan
+Everyday	Life	我刚睡醒	wǒ gāng shuì xǐng	I just woke up	Gw baru bangun
+Everyday	Life	你几点睡？	nǐ jǐ diǎn shuì?	When do you sleep?	Lu tidur jam brp?
+Everyday	Life	我点了外卖	wǒ diǎn le wài mài	I ordered delivery	Gw pesen gofood
+Everyday	Life	奶茶续命	nǎi chá xù mìng	Milk tea keeps me alive	Hidup karena boba
+Everyday	Life	我在喝咖啡	wǒ zài hē kā fēi	Having coffee	Lg ngopi
+Everyday	Life	今天好无聊	jīn tiān hǎo wú liáo	So bored today	Hari ini gabut bgt
+Everyday	Life	最近在追什么剧？	zuì jìn zài zhuī shén me jù?	What show are you watching?	Lg nonton series apa?
+Everyday	Life	你刷抖音吗？	nǐ shuā Dǒu yīn ma?	Do you scroll Douyin?	Lu main Douyin ga?
+Everyday	Life	我刷到一个好好笑的视频	wǒ shuā dào yí ge hǎo hǎo xiào de shì pín	I saw the funniest video	Gw nemu video lucu bgt
+Everyday	Life	钱包空了	qián bāo kōng le	I'm broke	Dompet kosong
+Everyday	Life	发工资了！	fā gōng zī le!	Payday!	Gajian!
+Everyday	Life	今天上班摸鱼了	jīn tiān shàng bān mō yú le	Slacked off at work today	Hari ini kerja santai-santai doang
+Everyday	Life	老板又加班	lǎo bǎn yòu jiā bān	Boss made us do overtime again	Bos nyuruh lembur lagi
+Everyday	Life	我想放假	wǒ xiǎng fàng jià	I want a vacation	Pengen libur
+Business during a game	Business	这把利润不错	zhè bǎ lì rùn bú cuò	Nice profit this round	Profit ronde ini lumayan
+Business during a game	Business	血亏！	xuè kuī!	Huge loss!	Rugi bandar!
+Business during a game	Business	成本全没了	chéng běn quán méi le	All our capital's gone	Modalnya ilang semua
+Business during a game	Business	赚翻了	zhuàn fān le	We made a killing	Untung gede
+Business during a game	Business	风险太大，算了	fēng xiǎn tài dà, suàn le	Too risky, skip it	Risikonya kegedean, skip
+Business during a game	Business	我们分工，效率高	wǒ men fēn gōng, xiào lǜ gāo	Split the work, it's efficient	Bagi tugas biar efisien
+Business during a game	Business	我们复盘一下	wǒ men fù pán yí xià	Let's review what happened	Kita evaluasi dulu
+Business during a game	Business	这个性价比高	zhè ge xìng jià bǐ gāo	This is good value	Ini value for money
+Business during a game	Business	包在我身上	bāo zài wǒ shēn shang	Leave it to me	Serahin ke gw
+Business during a game	Business	先谈好怎么分钱	xiān tán hǎo zěn me fēn qián	Agree on the split first	Sepakatin dulu bagi duitnya
+Business during a game	Business	这是一笔大生意	zhè shì yì bǐ dà shēng yi	This is a big deal	Ini bisnis gede
+Business during a game	Business	见好就收	jiàn hǎo jiù shōu	Quit while we're ahead	Udah untung, stop
+Business during a game	Business	要不要再赌一把？	yào bu yào zài dǔ yì bǎ?	Gamble one more time?	Mau spekulasi sekali lagi?
+Business during a game	Business	投资这个升级吧	tóu zī zhè ge shēng jí ba	Let's invest in this upgrade	Investasi di upgrade ini aja
+Business during a game	Business	我们要破产了	wǒ men yào pò chǎn le	We're going bankrupt	Kita mau bangkrut
+Business during a game	Business	老板，加工资！	lǎo bǎn, jiā gōng zī!	Boss, give me a raise!	Bos, naikin gaji!
+Business during a game	Business	合作愉快	hé zuò yú kuài	Pleasure working with you	Senang kerja sama
+Business during a game	Business	我们回本了	wǒ men huí běn le	We broke even	Kita balik modal
+Business during a game	Business	止损，快撤！	zhǐ sǔn, kuài chè!	Cut losses, get out!	Cut loss, cabut!
+Business during a game	Business	你被开除了	nǐ bèi kāi chú le	You're fired	Lu dipecat
+Intro and networking	Business	我是做网站的	wǒ shì zuò wǎng zhàn de	I build websites	Gw kerjaannya bikin website
+Intro and networking	Business	我在巴厘岛做生意	wǒ zài Bā lí Dǎo zuò shēng yi	I run a business in Bali	Gw bisnis di Bali
+Intro and networking	Business	我们专门给别墅做网站	wǒ men zhuān mén gěi bié shù zuò wǎng zhàn	We specialize in websites for villas	Kita khusus bikin website buat villa
+Intro and networking	Business	我自己创业	wǒ zì jǐ chuàng yè	I started my own business	Gw bangun usaha sendiri
+Intro and networking	Business	我们团队不大，但是很灵活	wǒ men tuán duì bú dà, dàn shì hěn líng huó	Our team is small but flexible	Tim kita kecil, tapi gesit
+Intro and networking	Business	您是做哪一行的？	nín shì zuò nǎ yì háng de?	What line of business are you in?	Bapak/Ibu bergerak di bidang apa?
+Intro and networking	Business	很高兴认识您	hěn gāo xìng rèn shi nín	Pleased to meet you	Senang kenal dengan Bapak/Ibu
+Intro and networking	Business	这是我的名片	zhè shì wǒ de míng piàn	Here's my business card	Ini kartu nama saya (kasih pakai dua tangan)
+Intro and networking	Business	加个微信吧	jiā ge Wēi xìn ba	Let's add each other on WeChat	Add WeChat yuk
+Intro and networking	Business	我扫你还是你扫我？	wǒ sǎo nǐ hái shi nǐ sǎo wǒ?	Should I scan you or you scan me?	Gw scan lu atau lu scan gw?
+Intro and networking	Business	我们的客户主要在印尼	wǒ men de kè hù zhǔ yào zài Yìn ní	Our clients are mostly in Indonesia	Klien kita kebanyakan di Indonesia
+Intro and networking	Business	我们想开拓中国市场	wǒ men xiǎng kāi tuò Zhōng guó shì chǎng	We want to expand into the Chinese market	Kita mau buka market China
+Intro and networking	Business	有机会合作一下	yǒu jī huì hé zuò yí xià	Let's work together if the chance comes up	Kalau ada kesempatan, kita kerja sama
+Intro and networking	Business	以后多多合作	yǐ hòu duō duō hé zuò	Looking forward to working together more	Ke depannya sering-sering kerja sama ya
+Intro and networking	Business	请多关照	qǐng duō guān zhào	I look forward to your support	Mohon kerja samanya (basa-basi pembuka)
+Villa websites	Business	我们帮你做官网，客人可以直接预订	wǒ men bāng nǐ zuò guān wǎng, kè rén kě yǐ zhí jiē yù dìng	We build your official site so guests can book direct	Kita bikinin website resmi, tamu bisa booking langsung
+Villa websites	Business	不用给平台交那么多佣金	bú yòng gěi píng tái jiāo nà me duō yōng jīn	No need to pay platforms that much commission	Ga perlu bayar komisi segede itu ke platform (OTA)
+Villa websites	Business	旺季和淡季	wàng jì hé dàn jì	Peak season and low season	High season dan low season
+Villa websites	Business	手机端效果很好	shǒu jī duān xiào guǒ hěn hǎo	Looks great on mobile	Tampilan di HP bagus
+Villa websites	Business	网站加载很快	wǎng zhàn jiā zài hěn kuài	The site loads fast	Websitenya loading cepet
+Villa websites	Business	支持中文和英文	zhī chí Zhōng wén hé Yīng wén	Supports Chinese and English	Support bahasa Mandarin dan Inggris
+Villa websites	Business	可以用支付宝和微信支付	kě yǐ yòng Zhī fù bǎo hé Wēi xìn Zhī fù	Accepts Alipay and WeChat Pay	Bisa bayar pakai Alipay dan WeChat Pay
+Villa websites	Business	搜索引擎优化	sōu suǒ yǐn qíng yōu huà	Search engine optimization	SEO
+Villa websites	Business	我们负责后期维护	wǒ men fù zé hòu qī wéi hù	We handle ongoing maintenance	Maintenance setelahnya kita yang urus
+Villa websites	Business	交付时间大概两周	jiāo fù shí jiān dà gài liǎng zhōu	Delivery takes about two weeks	Waktu pengerjaan kira-kira dua minggu
+Villa websites	Business	先看看我们做过的案例	xiān kàn kan wǒ men zuò guo de àn lì	Take a look at our past projects first	Lihat dulu contoh project yang udah kita kerjain
+Villa websites	Business	带泳池的别墅	dài yǒng chí de bié shù	Villa with a pool	Villa dengan kolam renang
+Villa websites	Business	这套别墅一晚多少钱？	zhè tào bié shù yì wǎn duō shao qián?	How much is this villa per night?	Villa ini semalam berapa?
+Villa websites	Business	中国游客一般用携程订房	Zhōng guó yóu kè yì bān yòng Xié chéng dìng fáng	Chinese tourists usually book on Ctrip	Turis China biasanya booking lewat Ctrip (Trip.com)
+Villa websites	Business	别墅	bié shù	Villa	Villa
+Villa websites	Business	民宿	mín sù	Homestay, guesthouse	Homestay / guesthouse (istilah China utk penginapan kecil)
+Villa websites	Business	官网	guān wǎng	Official website	Website resmi
+Villa websites	Business	直接预订	zhí jiē yù dìng	Direct booking	Booking langsung (direct booking)
+Villa websites	Business	入住率	rù zhù lǜ	Occupancy rate	Tingkat okupansi
+Villa websites	Business	房价	fáng jià	Room rate	Harga kamar (room rate)
+Projects and clients	Business	需求是什么？	xū qiú shì shén me?	What are the requirements?	Kebutuhannya apa?
+Projects and clients	Business	您有什么要求？	nín yǒu shén me yāo qiú?	Do you have any requirements?	Ada permintaan khusus, Pak/Bu?
+Projects and clients	Business	有参考吗？	yǒu cān kǎo ma?	Got any references?	Ada referensi ga?
+Projects and clients	Business	我先出个方案	wǒ xiān chū ge fāng àn	I'll draft a proposal first	Gw bikin proposal dulu
+Projects and clients	Business	方案发你了	fāng àn fā nǐ le	I've sent you the proposal	Proposalnya udah gw kirim
+Projects and clients	Business	这是初稿	zhè shì chū gǎo	This is the first draft	Ini draft pertama
+Projects and clients	Business	您看一下	nín kàn yí xià	Please take a look	Silakan dilihat
+Projects and clients	Business	哪里要改？	nǎ lǐ yào gǎi?	What needs changing?	Yg mana perlu diubah?
+Projects and clients	Business	可以免费改两次	kě yǐ miǎn fèi gǎi liǎng cì	Two free revisions included	Gratis revisi dua kali
+Projects and clients	Business	这个要加钱	zhè ge yào jiā qián	This costs extra	Yg ini nambah biaya
+Projects and clients	Business	我今天改好	wǒ jīn tiān gǎi hǎo	I'll have it fixed today	Hari ini gw beresin
+Projects and clients	Business	改好了，您看看	gǎi hǎo le, nín kàn kan	It's revised, please check	Sudah direvisi, silakan dicek
+Projects and clients	Business	进度怎么样了？	jìn dù zěn me yàng le?	How's the progress?	Progresnya gimana?
+Projects and clients	Business	已经完成一半了	yǐ jīng wán chéng yí bàn le	It's half done	Udah setengah jalan
+Projects and clients	Business	下周一上线	xià zhōu yī shàng xiàn	Launching next Monday	Senin depan launching
+Projects and clients	Business	网站上线了！	wǎng zhàn shàng xiàn le!	The website is live!	Websitenya udah live!
+Projects and clients	Business	请把资料发给我	qǐng bǎ zī liào fā gěi wǒ	Please send me the materials	Tolong kirim materinya
+Projects and clients	Business	我需要照片和文案	wǒ xū yào zhào piàn hé wén àn	I need photos and copy	Gw butuh foto sama teksnya
+Projects and clients	Business	可能要晚一天	kě néng yào wǎn yì tiān	It may be one day late	Mungkin telat sehari
+Projects and clients	Business	这个做不了	zhè ge zuò bu liǎo	We can't do this one	Yg ini ga bisa
+Projects and clients	Business	这个需求很清楚	zhè ge xū qiú hěn qīng chu	The request is very clear	Permintaannya jelas
+Projects and clients	Business	还有别的问题吗？	hái yǒu bié de wèn tí ma?	Any other questions?	Ada pertanyaan lain?
+Projects and clients	Business	期待您的回复	qī dài nín de huí fù	Looking forward to your reply	Ditunggu balasannya
+Projects and clients	Business	您满意就好	nín mǎn yì jiù hǎo	Glad you're happy with it	Senang kalau Bapak/Ibu puas
+Quotes and payment	Business	您的预算大概多少？	nín de yù suàn dà gài duō shao?	What's your rough budget?	Budget Bapak/Ibu kira-kira berapa?
+Quotes and payment	Business	我发一下报价给您	wǒ fā yí xià bào jià gěi nín	I'll send you the quote	Saya kirim quotation-nya ya
+Quotes and payment	Business	先付百分之五十定金	xiān fù bǎi fēn zhī wǔ shí dìng jīn	50% deposit up front	Bayar DP 50% dulu
+Quotes and payment	Business	怎么收费？	zěn me shōu fèi?	How do you charge?	Tarifnya gimana?
+Quotes and payment	Business	一共多少钱？	yí gòng duō shao qián?	How much in total?	Totalnya brp?
+Quotes and payment	Business	价格可以谈	jià gé kě yǐ tán	The price is negotiable	Harga bisa nego
+Quotes and payment	Business	这是一次性费用	zhè shì yí cì xìng fèi yòng	It's a one-time fee	Ini biaya sekali bayar
+Quotes and payment	Business	每年要续费	měi nián yào xù fèi	It renews every year	Diperpanjang tiap tahun
+Quotes and payment	Business	包括域名和服务器	bāo kuò yù míng hé fú wù qì	Domain and hosting included	Termasuk domain dan hosting
+Quotes and payment	Business	没有隐藏费用	méi yǒu yǐn cáng fèi yòng	No hidden fees	Ga ada biaya tersembunyi
+Quotes and payment	Business	收到定金就开工	shōu dào dìng jīn jiù kāi gōng	We start once the deposit's in	DP masuk langsung dikerjain
+Quotes and payment	Business	可以分期付款	kě yǐ fēn qī fù kuǎn	You can pay in installments	Bisa dicicil
+Quotes and payment	Business	怎么付款方便？	zěn me fù kuǎn fāng biàn?	How would you like to pay?	Enaknya bayar pakai apa?
+Quotes and payment	Business	我把账号发给您	wǒ bǎ zhàng hào fā gěi nín	I'll send you the account number	Saya kirim nomor rekeningnya
+Quotes and payment	Business	钱收到了，谢谢	qián shōu dào le, xiè xie	Payment received, thanks	Udah masuk, makasih
+Quotes and payment	Business	麻烦付一下尾款	má fan fù yí xià wěi kuǎn	Please settle the balance	Mohon pelunasannya ya
+Quotes and payment	Business	款打了吗？	kuǎn dǎ le ma?	Has the payment been sent?	Udah ditransfer?
+Quotes and payment	Business	需要开发票吗？	xū yào kāi fā piào ma?	Do you need an invoice?	Perlu faktur?
+Quotes and payment	Business	汇率怎么算？	huì lǜ zěn me suàn?	What exchange rate do we use?	Kursnya hitung gimana?
+Quotes and payment	Business	手续费谁出？	shǒu xù fèi shéi chū?	Who covers the transfer fee?	Biaya admin siapa yg nanggung?
+Quotes and payment	Business	给你友情价	gěi nǐ yǒu qíng jià	Friend price for you	Harga temen deh
+Quotes and payment	Business	这个价亏本了	zhè ge jià kuī běn le	I'd lose money at that price	Harga segitu gw rugi
+Quotes and payment	Business	一分钱一分货	yì fēn qián yì fēn huò	You get what you pay for	Ada harga ada rupa
+Quotes and payment	Business	报价	bào jià	Price quote	Penawaran harga (quotation)
+Quotes and payment	Business	尾款	wěi kuǎn	Final payment	Pelunasan (sisa pembayaran)
+Quotes and payment	Business	发票	fā piào	Official invoice (fapiao)	Faktur pajak / invoice resmi (fapiao)
+Quotes and payment	Business	付款方式	fù kuǎn fāng shì	Payment method	Metode pembayaran
+Negotiation and closing	Business	能便宜一点吗？	néng pián yi yì diǎn ma?	Can you go a bit cheaper?	Bisa lebih murah dikit?
+Negotiation and closing	Business	这已经是最低价了	zhè yǐ jīng shì zuì dī jià le	This is already the lowest price	Ini udah harga paling bawah
+Negotiation and closing	Business	可以给您打九折	kě yǐ gěi nín dǎ jiǔ zhé	I can give you 10% off	Bisa saya kasih diskon 10% (九折 = bayar 90%)
+Negotiation and closing	Business	这个价格包括什么？	zhè ge jià gé bāo kuò shén me?	What does this price include?	Harga ini udah termasuk apa aja?
+Negotiation and closing	Business	我考虑一下	wǒ kǎo lǜ yí xià	Let me think about it	Saya pikir-pikir dulu (sering = penolakan halus)
+Negotiation and closing	Business	我跟老板商量一下	wǒ gēn lǎo bǎn shāng liang yí xià	Let me discuss with my boss	Saya diskusi sama bos dulu
+Negotiation and closing	Business	您觉得怎么样？	nín jué de zěn me yàng?	What do you think?	Menurut Bapak/Ibu gimana?
+Negotiation and closing	Business	我们先做一个小项目试试	wǒ men xiān zuò yí ge xiǎo xiàng mù shì shi	Let's start with a small trial project	Kita coba project kecil dulu
+Negotiation and closing	Business	那就这么定了	nà jiù zhè me dìng le	Then it's settled	Oke, deal ya
+Negotiation and closing	Business	没问题，包在我身上	méi wèn tí, bāo zài wǒ shēn shang	No problem, leave it to me	Aman, serahin ke gw
+Negotiation and closing	Business	截止日期是什么时候？	jié zhǐ rì qī shì shén me shí hou?	When's the deadline?	Deadline-nya kapan?
+Negotiation and closing	Business	我们保证按时交付	wǒ men bǎo zhèng àn shí jiāo fù	We guarantee on-time delivery	Kita jamin selesai tepat waktu
+Negotiation and closing	Business	有问题随时联系我	yǒu wèn tí suí shí lián xì wǒ	Contact me anytime if anything comes up	Ada apa-apa kabarin aja kapan pun
+Negotiation and closing	Business	回头再说	huí tóu zài shuō	Let's talk later	Nanti aja dibahas (sering = penolakan halus)
+Negotiation and closing	Business	签合同	qiān hé tong	Sign the contract	Tanda tangan kontrak
+Negotiation and closing	Business	双赢	shuāng yíng	Win-win	Win-win
+Negotiation and closing	Business	长期合作	cháng qī hé zuò	Long-term partnership	Kerja sama jangka panjang
+Meetings and calls	Business	什么时候方便？	shén me shí hou fāng biàn?	When are you free?	Kapan ada waktu?
+Meetings and calls	Business	约个时间聊聊	yuē ge shí jiān liáo liao	Let's set a time to talk	Atur waktu ngobrol yuk
+Meetings and calls	Business	我们视频聊吧	wǒ men shì pín liáo ba	Let's do a video call	Video call aja yuk
+Meetings and calls	Business	打个电话说吧	dǎ ge diàn huà shuō ba	Let's talk by phone	Telpon aja ya
+Meetings and calls	Business	明天下午可以吗？	míng tiān xià wǔ kě yǐ ma?	Does tomorrow afternoon work?	Besok siang bisa?
+Meetings and calls	Business	能改个时间吗？	néng gǎi ge shí jiān ma?	Can we reschedule?	Bisa ganti jadwal?
+Meetings and calls	Business	听得清楚吗？	tīng de qīng chu ma?	Can you hear me clearly?	Kedengeran jelas?
+Meetings and calls	Business	我共享一下屏幕	wǒ gòng xiǎng yí xià píng mù	Let me share my screen	Gw share screen ya
+Meetings and calls	Business	看得到吗？	kàn de dào ma?	Can you see it?	Keliatan ga?
+Meetings and calls	Business	我先说一下重点	wǒ xiān shuō yí xià zhòng diǎn	Key points first	Gw mulai dari poin penting
+Meetings and calls	Business	您的意思是……？	nín de yì si shì……?	So you mean...?	Maksud Bapak/Ibu...?
+Meetings and calls	Business	我补充一点	wǒ bǔ chōng yì diǎn	Let me add one thing	Gw tambahin satu hal
+Meetings and calls	Business	我同意	wǒ tóng yì	I agree	Setuju
+Meetings and calls	Business	我有不同的看法	wǒ yǒu bù tóng de kàn fǎ	I see it differently	Gw punya pandangan lain
+Meetings and calls	Business	下一步怎么做？	xià yí bù zěn me zuò?	What's the next step?	Langkah berikutnya apa?
+Meetings and calls	Business	谁来负责？	shéi lái fù zé?	Who's in charge of this?	Siapa yg pegang?
+Meetings and calls	Business	会后我发总结	huì hòu wǒ fā zǒng jié	I'll send a summary after	Abis meeting gw kirim rangkuman
+Meetings and calls	Business	先这样，保持联系	xiān zhè yàng, bǎo chí lián xì	That's it for now, keep in touch	Segitu dulu, kabar2an ya
+Meetings and calls	Business	我中文不太好，请见谅	wǒ Zhōng wén bú tài hǎo, qǐng jiàn liàng	Sorry, my Chinese isn't great	Mohon maklum, Mandarin saya belum lancar
+Meetings and calls	Business	可以说慢一点吗？	kě yǐ shuō màn yì diǎn ma?	Could you speak slower?	Bisa pelan2 ngomongnya?
+Money and profit	Business	利润率有多少？	lì rùn lǜ yǒu duō shao?	What's the profit margin?	Margin profitnya berapa?
+Money and profit	Business	成本太高了	chéng běn tài gāo le	Costs are too high	Biayanya kemahalan
+Money and profit	Business	多久能回本？	duō jiǔ néng huí běn?	How long to break even?	Berapa lama balik modal?
+Money and profit	Business	亏了	kuī le	Lost money	Rugi
+Money and profit	Business	收入	shōu rù	Income	Pendapatan / income
+Money and profit	Business	利润	lì rùn	Profit	Profit / laba
+Money and profit	Business	成本	chéng běn	Cost	Biaya / modal pokok
+Money and profit	Business	营业额	yíng yè é	Revenue, turnover	Omzet
+Money and profit	Business	净利润	jìng lì rùn	Net profit	Laba bersih
+Money and profit	Business	现金流	xiàn jīn liú	Cash flow	Cash flow
+Money and profit	Business	赚钱	zhuàn qián	Make money	Cari duit / untung
+Money and profit	Business	被动收入	bèi dòng shōu rù	Passive income	Passive income
+Money and profit	Business	副业	fù yè	Side hustle	Side hustle / usaha sampingan
+Money and profit	Business	月入过万	yuè rù guò wàn	Earning 10k+ a month	Income sebulan tembus 10 ribu RMB (frasa umum di Douyin, sering clickbait)
+Money and profit	Business	开源节流	kāi yuán jié liú	Increase income, cut spending	Tambah pemasukan, potong pengeluaran (idiom)
+Money and profit	Business	薄利多销	bó lì duō xiāo	Small margins, high volume	Untung tipis, jual banyak (idiom)
+Money and profit	Business	客单价	kè dān jià	Average order value	Rata-rata nilai transaksi per klien
+Money and profit	Business	复购率	fù gòu lǜ	Repeat purchase rate	Tingkat repeat order
+Marketing	Business	我们的优势是速度快	wǒ men de yōu shì shì sù dù kuài	Our edge is speed	Keunggulan kita: cepet
+Marketing	Business	我们复盘一下这个月的数据	wǒ men fù pán yí xià zhè ge yuè de shù jù	Let's review this month's numbers	Kita review data bulan ini yuk
+Marketing	Business	营销	yíng xiāo	Marketing	Marketing
+Marketing	Business	推广	tuī guǎng	Promotion	Promosi
+Marketing	Business	引流	yǐn liú	Drive traffic	Narik traffic (istilah wajib marketing China)
+Marketing	Business	流量	liú liàng	Traffic	Traffic
+Marketing	Business	转化率	zhuǎn huà lǜ	Conversion rate	Conversion rate
+Marketing	Business	获客成本	huò kè chéng běn	Customer acquisition cost	Biaya dapet 1 klien (CAC)
+Marketing	Business	私域流量	sī yù liú liàng	Owned audience, private traffic	Traffic milik sendiri (grup WeChat, list kontak)
+Marketing	Business	目标客户	mù biāo kè hù	Target customer	Target klien
+Marketing	Business	用户画像	yòng hù huà xiàng	Customer persona	Persona pelanggan
+Marketing	Business	痛点	tòng diǎn	Pain point	Pain point
+Marketing	Business	卖点	mài diǎn	Selling point	Selling point
+Marketing	Business	性价比高	xìng jià bǐ gāo	Great value for money	Value for money (dicari banget konsumen China)
+Marketing	Business	品牌	pǐn pái	Brand	Brand
+Marketing	Business	口碑很好	kǒu bēi hěn hǎo	Great word of mouth	Reputasinya bagus (dari mulut ke mulut)
+Marketing	Business	回头客	huí tóu kè	Repeat customer	Pelanggan balik lagi
+Marketing	Business	转介绍	zhuǎn jiè shào	Referral	Referral
+Marketing	Business	投广告	tóu guǎng gào	Run paid ads	Pasang iklan berbayar
+Marketing	Business	复盘	fù pán	Post-mortem review	Evaluasi setelah project / campaign (super umum di kantor China)
+Investing	Business	风险太大了	fēng xiǎn tài dà le	The risk is too big	Risikonya kegedean
+Investing	Business	别把鸡蛋放在一个篮子里	bié bǎ jī dàn fàng zài yí ge lán zi lǐ	Don't put all your eggs in one basket	Jangan taruh semua telur di satu keranjang
+Investing	Business	牛市和熊市	niú shì hé xióng shì	Bull and bear markets	Bull market dan bear market
+Investing	Business	又被割韭菜了	yòu bèi gē jiǔ cài le	Got fleeced again (retail investor joke)	Kena 'panen' lagi (investor ritel dikerjain bandar)
+Investing	Business	我们不融资，自己出钱做	wǒ men bù róng zī, zì jǐ chū qián zuò	We're bootstrapped, self-funded	Kita ga cari investor, modal sendiri (bootstrapped)
+Investing	Business	在巴厘岛投资别墅回报怎么样？	zài Bā lí Dǎo tóu zī bié shù huí bào zěn me yàng?	How's the return on Bali villa investments?	Return investasi villa di Bali gimana?
+Investing	Business	你买股票吗？	nǐ mǎi gǔ piào ma?	Do you buy stocks?	Lu main saham ga?
+Investing	Business	今天涨了	jīn tiān zhǎng le	It went up today	Hari ini naik
+Investing	Business	今天跌惨了	jīn tiān diē cǎn le	It crashed today	Hari ini anjlok
+Investing	Business	我被套牢了	wǒ bèi tào láo le	I'm stuck in a losing position	Gw nyangkut
+Investing	Business	该止损了	gāi zhǐ sǔn le	Time to cut losses	Waktunya cut loss
+Investing	Business	我想长期持有	wǒ xiǎng cháng qī chí yǒu	I want to hold long term	Gw mau hold jangka panjang
+Investing	Business	投多少？	tóu duō shao?	How much are you putting in?	Masuk brp?
+Investing	Business	保本吗？	bǎo běn ma?	Is the principal protected?	Modalnya dijamin ga?
+Investing	Business	有合同吗？	yǒu hé tong ma?	Is there a contract?	Ada kontraknya?
+Investing	Business	怎么退出？	zěn me tuì chū?	What's the exit plan?	Keluarnya gimana?
+Investing	Business	天上不会掉馅饼	tiān shàng bú huì diào xiàn bǐng	There's no free lunch	Ga ada makan siang gratis
+Investing	Business	这个像骗局	zhè ge xiàng piàn jú	This looks like a scam	Ini kayak penipuan
+Investing	Business	我先看看数据	wǒ xiān kàn kan shù jù	Let me see the numbers first	Gw liat datanya dulu
+Investing	Business	高风险，高回报	gāo fēng xiǎn, gāo huí bào	High risk, high return	High risk, high return
+Investing	Business	外国人能买地吗？	wài guó rén néng mǎi dì ma?	Can foreigners buy land?	Orang asing bisa beli tanah?
+Investing	Business	地段最重要	dì duàn zuì zhòng yào	Location matters most	Lokasi paling penting
+Investing	Business	租金回报率多少？	zū jīn huí bào lǜ duō shao?	What's the rental yield?	Rental yield-nya brp?
+Investing	Business	租期多少年？	zū qī duō shao nián?	How many years is the lease?	Leasehold-nya brp tahun?
+Investing	Business	股东	gǔ dōng	Shareholder	Pemegang saham
+Investing	Business	分红	fēn hóng	Dividend, profit share	Dividen / bagi hasil
+Investing	Business	本金	běn jīn	Principal	Modal pokok
+Investing	Business	产权	chǎn quán	Property rights, title	Hak milik properti
+Investing	Business	现货黄金	xiàn huò huáng jīn	Spot gold	Emas spot
+Investing	Business	美元	měi yuán	US dollar	Dolar AS
+Investing	Business	人民币	rén mín bì	Chinese yuan	Yuan / RMB
+Investing	Business	投资	tóu zī	Invest, investment	Investasi
+Investing	Business	投资人	tóu zī rén	Investor	Investor
+Investing	Business	回报率	huí bào lǜ	Rate of return	Tingkat return (ROI)
+Investing	Business	年化收益	nián huà shōu yì	Annualized return	Return per tahun (annualized)
+Investing	Business	复利	fù lì	Compound interest	Bunga majemuk / compounding
+Investing	Business	分散投资	fēn sàn tóu zī	Diversify	Diversifikasi
+Investing	Business	股票	gǔ piào	Stocks	Saham
+Investing	Business	基金	jī jīn	Fund	Reksa dana / fund
+Investing	Business	房地产	fáng dì chǎn	Real estate	Properti / real estate
+Investing	Business	炒股	chǎo gǔ	Trade stocks	Trading saham
+Investing	Business	抄底	chāo dǐ	Buy the dip	Beli pas harga di bawah (buy the dip)
+Investing	Business	追涨杀跌	zhuī zhǎng shā diē	Chase highs, panic-sell lows	Beli pas naik, jual pas turun (FOMO, pola rugi)
+Investing	Business	估值	gū zhí	Valuation	Valuasi
+Investing	Business	股份	gǔ fèn	Equity, shares	Saham kepemilikan / equity
+Investing	Business	融资	róng zī	Raise funding	Cari pendanaan (fundraising)
+Investing	Business	轻资产	qīng zī chǎn	Asset-light	Asset-light (modal aset kecil)
+Douyin and content	Business	点赞、评论、转发	diǎn zàn, píng lùn, zhuǎn fā	Like, comment, share	Like, komen, share
+Douyin and content	Business	记得点赞关注	jì de diǎn zàn guān zhù	Remember to like and follow	Jangan lupa like dan follow
+Douyin and content	Business	开头三秒很重要	kāi tóu sān miǎo hěn zhòng yào	The first 3 seconds matter	3 detik pertama itu krusial (hook)
+Douyin and content	Business	被限流了	bèi xiàn liú le	Got throttled, shadowbanned	Kena shadowban / jangkauan dibatasi
+Douyin and content	Business	抖音	Dǒu yīn	Douyin	Douyin (TikTok versi China)
+Douyin and content	Business	小红书	Xiǎo hóng shū	Xiaohongshu, RedNote	Xiaohongshu / RedNote (riset travel & hotel banyak di sini)
+Douyin and content	Business	视频号	Shì pín hào	WeChat Channels	WeChat Channels
+Douyin and content	Business	博主	bó zhǔ	Content creator	Content creator / blogger
+Douyin and content	Business	达人	dá rén	Creator, KOL	Kreator (istilah Douyin buat KOL)
+Douyin and content	Business	粉丝	fěn sī	Followers	Followers / fans
+Douyin and content	Business	涨粉	zhǎng fěn	Gain followers	Nambah followers
+Douyin and content	Business	播放量	bō fàng liàng	View count	Jumlah views
+Douyin and content	Business	上热门	shàng rè mén	Go viral, hit the trending page	Masuk FYP / trending
+Douyin and content	Business	爆款	bào kuǎn	Viral hit	Konten / produk yang meledak
+Douyin and content	Business	完播率	wán bō lǜ	Completion rate	Persentase yang nonton sampai habis
+Douyin and content	Business	算法	suàn fǎ	Algorithm	Algoritma
+Douyin and content	Business	脚本	jiǎo běn	Video script	Script video
+Douyin and content	Business	剪辑	jiǎn jí	Video editing	Editing video
+Douyin and content	Business	封面	fēng miàn	Cover image	Thumbnail / cover
+Douyin and content	Business	直播	zhí bō	Livestream	Live streaming
+Douyin and content	Business	带货	dài huò	Sell products through content	Jualan lewat konten / live
+Douyin and content	Business	种草	zhòng cǎo	Make people want something	Bikin orang pengen beli (racun, istilah Xiaohongshu)
+Douyin and content	Business	家人们	jiā rén men	'Fam' (livestream opener)	'Keluarga' (sapaan pembuka live, gaya Douyin)
+Douyin and content	Business	起号	qǐ hào	Grow a new account from zero	Ngebangun akun baru dari nol
+Douyin and content	Business	变现	biàn xiàn	Monetize	Monetisasi
+Douyin and content	Business	干货	gān huò	Actually useful content, no fluff	Konten daging (isinya berguna, tanpa basa-basi)
+Money mindset	Business	你永远赚不到认知以外的钱	nǐ yǒng yuǎn zhuàn bu dào rèn zhī yǐ wài de qián	You can't earn beyond what you understand	Lu ga akan dapet duit di luar batas wawasan lu
+Money mindset	Business	站在风口上，猪都能飞	zhàn zài fēng kǒu shang, zhū dōu néng fēi	In a strong wind even pigs can fly	Kalau di tengah tren, babi pun bisa terbang
+Money mindset	Business	慢慢来，比较快	màn màn lái, bǐ jiào kuài	Slow is fast	Pelan-pelan malah lebih cepet
+Money mindset	Business	机会是留给有准备的人的	jī huì shì liú gěi yǒu zhǔn bèi de rén de	Luck favors the prepared	Kesempatan itu buat yang siap
+Money mindset	Business	学到了	xué dào le	TIL, learned something	Noted, dapet ilmu baru
+Money mindset	Business	搞钱	gǎo qián	Hustle for money	Nyari cuan (Gen Z banget)
+Money mindset	Business	搞钱要紧	gǎo qián yào jǐn	Money first	Cuan nomor satu
+Money mindset	Business	自律	zì lǜ	Self-discipline	Disiplin diri
+Money mindset	Business	坚持	jiān chí	Keep at it	Konsisten, ga nyerah
+Money mindset	Business	执行力	zhí xíng lì	Ability to execute	Kemampuan eksekusi
+Money mindset	Business	格局	gé jú	Big-picture vision	Visi / cara pandang yang luas
+Money mindset	Business	认知	rèn zhī	Level of understanding	Level pemahaman / wawasan
+Money mindset	Business	信息差	xìn xī chā	Information asymmetry	Gap informasi (cuan dari tahu duluan)
+Money mindset	Business	杠杆	gàng gǎn	Leverage	Leverage
+Money mindset	Business	长期主义	cháng qī zhǔ yì	Long-termism	Mikir jangka panjang
+Money mindset	Business	赛道	sài dào	Sector, niche	Niche / sektor (lit. lintasan balap)
+Money mindset	Business	风口	fēng kǒu	A booming trend	Tren yang lagi naik (peluang)
+Money mindset	Business	破局	pò jú	Break the deadlock	Keluar dari kebuntuan
+Business culture	Business	给我个面子	gěi wǒ ge miàn zi	Do me a favor, save my face	Hargain gw lah
+Business culture	Business	我敬您一杯	wǒ jìng nín yì bēi	A toast to you	Saya bersulang untuk Bapak/Ibu
+Business culture	Business	干杯！	gān bēi!	Cheers! Bottoms up!	Cheers! (artinya habiskan gelas)
+Business culture	Business	您太客气了	nín tài kè qi le	You're too kind	Ah Bapak/Ibu terlalu sungkan
+Business culture	Business	辛苦了	xīn kǔ le	Thanks for your hard work	Makasih udah kerja keras
+Business culture	Business	麻烦您了	má fan nín le	Sorry to trouble you, thanks	Maaf ngerepotin / makasih ya
+Business culture	Business	好的，马上	hǎo de, mǎ shàng	OK, right away	Oke, segera
+Business culture	Business	我这边确认一下	wǒ zhè biān què rèn yí xià	Let me confirm on my end	Saya cek dulu ya
+Business culture	Business	我跟进一下	wǒ gēn jìn yí xià	I'll follow up	Saya follow up ya
+Business culture	Business	拉个群吧	lā ge qún ba	Let's make a group chat	Bikin grup WeChat yuk (standar buat tiap project)
+Business culture	Business	不好意思，回复晚了	bù hǎo yì si, huí fù wǎn le	Sorry for the late reply	Maaf ya, balesnya telat
+Business culture	Business	老板，生意兴隆！	lǎo bǎn, shēng yi xīng lóng!	Boss, may business boom!	Bos, semoga usahanya laris!
+Business culture	Business	关系	guān xi	Connections, network	Relasi / koneksi (kunci bisnis di China)
+Business culture	Business	面子	miàn zi	Face	Muka / harga diri (jangan bikin orang malu di depan umum)
+Business culture	Business	饭局	fàn jú	Business dinner	Makan bareng urusan bisnis
+Business culture	Business	随意	suí yì	Drink as much as you like	Minum semaunya aja (ga harus habis)
+Business culture	Business	哪里哪里	nǎ li nǎ li	Oh, not at all (humble reply)	Ah biasa aja (merendah kalau dipuji)
+Business culture	Business	王总	Wáng zǒng	Mr. Wang (boss title)	Pak/Bu Wang (marga + 总 = panggilan buat bos / direktur)
+Business culture	Business	发个红包	fā ge hóng bāo	Send a red envelope	Bagi angpao (di WeChat juga)
+Ask a friend	Business	问你个事儿	wèn nǐ ge shì r	Can I ask you something?	Eh mau nanya dong
+Ask a friend	Business	打完这把聊聊生意	dǎ wán zhè bǎ liáo liao shēng yi	Let's talk business after this round	Abis ronde ini ngobrolin bisnis yuk
+Ask a friend	Business	这个词正式吗？	zhè ge cí zhèng shì ma?	Is this word formal?	Kata ini formal ga?
+Ask a friend	Business	这个说法是不是有点土？	zhè ge shuō fǎ shì bu shì yǒu diǎn tǔ?	Does this phrase sound old-fashioned?	Ungkapan ini kampungan / jadul ga?
+Ask a friend	Business	跟客户说话要用'您'吗？	gēn kè hù shuō huà yào yòng' nín' ma?	Should I use 'nín' with clients?	Ngomong ke klien harus pakai 'nín' ga?
+Ask a friend	Business	我说得对吗？帮我纠正一下	wǒ shuō de duì ma? bāng wǒ jiū zhèng yí xià	Did I say that right? Correct me	Gw ngomongnya bener ga? Benerin dong
+Ask a friend	Business	你们那边做生意一般用什么软件？	nǐ men nà biān zuò shēng yi yì bān yòng shén me ruǎn jiàn?	What apps do people use for business there?	Di sana bisnis biasanya pakai app apa?
+Ask a friend	Business	中国人去巴厘岛一般怎么订房？	Zhōng guó rén qù Bā lí Dǎo yì bān zěn me dìng fáng?	How do Chinese people usually book stays in Bali?	Orang China ke Bali biasanya booking penginapan gimana?
+Ask a friend	Business	你会用小红书找酒店吗？	nǐ huì yòng Xiǎo hóng shū zhǎo jiǔ diàn ma?	Do you use Xiaohongshu to find hotels?	Lu nyari hotel lewat Xiaohongshu ga?
+Ask a friend	Business	你们喜欢什么样的别墅？	nǐ men xǐ huan shén me yàng de bié shù?	What kind of villa do you guys like?	Kalian sukanya villa yang kayak gimana?
+Ask a friend	Business	你觉得我这个生意在中国有市场吗？	nǐ jué de wǒ zhè ge shēng yi zài Zhōng guó yǒu shì chǎng ma?	Think my business has a market in China?	Menurut lu bisnis gw ada pasarnya di China ga?
+Ask a friend	Business	你觉得抖音现在还好做吗？	nǐ jué de Dǒu yīn xiàn zài hái hǎo zuò ma?	Is Douyin still easy to grow on now?	Menurut lu Douyin sekarang masih gampang ditembus ga?
+Ask a friend	Business	外国人做抖音要注意什么？	wài guó rén zuò Dǒu yīn yào zhù yì shén me?	What should foreigners watch out for on Douyin?	Orang asing bikin Douyin harus hati-hati soal apa?
+Ask a friend	Business	你帮我看看这个文案行不行	nǐ bāng wǒ kàn kan zhè ge wén àn xíng bu xíng	Can you check if this copy works?	Tolong cek caption / copy ini oke ga
+Ask a friend	Business	你身边有人搞副业吗？	nǐ shēn biān yǒu rén gǎo fù yè ma?	Anyone around you doing a side hustle?	Temen-temen lu ada yang punya side hustle?
+Ask a friend	Business	你们一般几点下班？	nǐ men yì bān jǐ diǎn xià bān?	What time do you usually get off work?	Kalian biasanya pulang kantor jam berapa?
+Ask a friend	Business	你们那边加班多吗？	nǐ men nà biān jiā bān duō ma?	Lots of overtime over there?	Di sana sering lembur ga?
+Ask a friend	Business	你认识做旅游的朋友吗？	nǐ rèn shi zuò lǚ yóu de péng you ma?	Know anyone who works in travel?	Lu kenal temen yang kerja di travel ga?
+Ask a friend	Business	能帮我介绍一下吗？	néng bāng wǒ jiè shào yí xià ma?	Could you introduce me?	Bisa kenalin gw ga?
+Ask a friend	Business	你今天搞钱了吗？	nǐ jīn tiān gǎo qián le ma?	Made any money today? (joke)	Hari ini udah nyari cuan belom? (bercanda)
+Ask a friend	Business	这把赢了我请你喝奶茶	zhè bǎ yíng le wǒ qǐng nǐ hē nǎi chá	Win this round and the milk tea's on me	Ronde ini menang, gw traktir milk tea
+Say hello first	Game	大家好！我是外国人，在学中文，请别踢我，谢谢！	dà jiā hǎo! wǒ shì wài guó rén, zài xué Zhōng wén, qǐng bié tī wǒ, xiè xie!	Hi! I'm a foreigner learning Chinese, please don't kick me	Halo! Aku orang asing, lagi belajar Mandarin, jangan di-kick ya
+Say hello first	Game	我不是中国人。	wǒ bú shì Zhōng guó rén.	I'm not Chinese.	Aku bukan orang China.
+Say hello first	Game	我是印尼人。	wǒ shì Yìn ní rén.	I'm Indonesian.	Aku orang Indonesia.
+Say hello first	Game	我想学中文。	wǒ xiǎng xué Zhōng wén.	I want to learn Chinese.	Aku mau belajar Mandarin.
+Say hello first	Game	请别踢我。	qǐng bié tī wǒ.	Please don't kick me.	Tolong jangan kick aku.
+Say hello first	Game	我的中文不好，请多多关照。	wǒ de Zhōng wén bù hǎo, qǐng duō duō guān zhào.	My Chinese is poor, please bear with me.	Mandarinku belum bagus, mohon maklum.
+Say hello first	Game	可以跟你们一起玩吗？	kě yǐ gēn nǐ men yì qǐ wán ma?	Can I play with you?	Boleh ikut main?
+Say hello first	Game	可以打字吗？我听不太懂。	kě yǐ dǎ zì ma? wǒ tīng bú tài dǒng.	Can you type? I don't follow speech well.	Bisa ketik aja? Aku kurang nangkep kalau didengar.
+Say hello first	Game	请说慢一点。	qǐng shuō màn yì diǎn.	Please speak slower.	Tolong ngomong pelan-pelan.
+Say hello first	Game	我听不懂，请再说一遍。	wǒ tīng bu dǒng, qǐng zài shuō yí biàn.	I don't understand, please say it again.	Aku tidak paham, tolong ulangi.
+Say hello first	Game	我在用模组学中文。	wǒ zài yòng mó zǔ xué Zhōng wén.	I'm using a mod to learn Chinese.	Aku belajar Mandarin pakai mod.
+Say hello first	Game	你们可以教我中文吗？	nǐ men kě yǐ jiāo wǒ Zhōng wén ma?	Can you teach me Chinese?	Bisa ajarin aku Mandarin?
+Say hello first	Game	我会听指挥的。	wǒ huì tīng zhǐ huī de.	I'll follow your lead.	Aku bakal nurut arahan kalian.
+Say hello first	Game	谢谢你们带我玩！	xiè xie nǐ men dài wǒ wán!	Thanks for letting me play!	Makasih udah ngajak main!
+When I'm lost	Game	我听不懂。	wǒ tīng bu dǒng.	I don't understand.	Aku gak ngerti.
+When I'm lost	Game	什么意思？	shén me yì si?	What does that mean?	Maksudnya apa?
+When I'm lost	Game	你说什么？	nǐ shuō shén me?	What did you say?	Kamu bilang apa?
+When I'm lost	Game	再说一遍。	zài shuō yí biàn.	Say it again.	Ulangi lagi dong.
+When I'm lost	Game	慢一点。	màn yì diǎn.	Slower.	Pelan-pelan.
+When I'm lost	Game	请打字。	qǐng dǎ zì.	Please type it.	Tolong diketik.
+When I'm lost	Game	我是新手。	wǒ shì xīn shǒu.	I'm a beginner.	Aku pemula.
+When I'm lost	Game	我中文说得不好。	wǒ Zhōng wén shuō de bù hǎo.	I don't speak Chinese well.	Mandarinku belum lancar.
+When I'm lost	Game	你会说英文吗？	nǐ huì shuō Yīng wén ma?	Do you speak English?	Bisa bahasa Inggris?
+When I'm lost	Game	我应该做什么？	wǒ yīng gāi zuò shén me?	What should I do?	Aku harus ngapain?
+When I'm lost	Game	指给我看。	zhǐ gěi wǒ kàn.	Show me.	Tunjukin ke aku.
+When I'm lost	Game	对不起，是我的错。	duì bu qǐ, shì wǒ de cuò.	Sorry, my mistake.	Maaf, salahku.
+When I'm lost	Game	我不是故意的。	wǒ bú shì gù yì de.	I didn't mean to.	Aku gak sengaja.
+When I'm lost	Game	我在学，别生气。	wǒ zài xué, bié shēng qì.	I'm learning, don't be mad.	Aku lagi belajar, jangan marah.
+When I'm lost	Game	别骂我，我会努力的。	bié mà wǒ, wǒ huì nǔ lì de.	Don't scold me, I'll try hard.	Jangan marahin, aku usahain.
+When I'm lost	Game	给我一次机会。	gěi wǒ yí cì jī huì.	Give me a chance.	Kasih aku kesempatan.
+When I'm lost	Game	如果我听错了，请告诉我。	rú guǒ wǒ tīng cuò le, qǐng gào su wǒ.	Tell me if I got it wrong.	Kalau aku salah dengar, kasih tahu ya.
+When I'm lost	Game	大家友好一点嘛。	dà jiā yǒu hǎo yì diǎn ma.	Let's all be friendly.	Santai dan ramah ya semuanya.
+My company	Business	我叫Weida，来自巴厘岛。	wǒ jiào Weida, lái zì Bā lí dǎo.	I'm Weida, from Bali.	Aku Weida, dari Bali.
+My company	Business	我创办了Dewata AI公司。	wǒ chuàng bàn le Dewata AI gōng sī.	I founded Dewata AI.	Aku pendiri Dewata AI.
+My company	Business	我们公司在巴厘岛的登巴萨。	wǒ men gōng sī zài Bā lí dǎo de Dēng bā sà.	Our company is in Denpasar, Bali.	Perusahaan kami di Denpasar, Bali.
+My company	Business	Dewata Tech专门做别墅网站。	Dewata Tech zhuān mén zuò bié shù wǎng zhàn.	Dewata Tech builds villa websites.	Dewata Tech bikin website villa.
+My company	Business	客人可以直接订房，不用给平台佣金。	kè rén kě yǐ zhí jiē dìng fáng, bú yòng gěi píng tái yōng jīn.	Guests book direct, with no platform commission.	Tamu booking langsung, tanpa komisi OTA.
+My company	Business	订单直接发到你的WhatsApp或微信。	dìng dān zhí jiē fā dào nǐ de WhatsApp huò wēi xìn.	Bookings go straight to your WhatsApp or WeChat.	Booking masuk langsung ke WhatsApp atau WeChat kamu.
+My company	Business	网站大概七天就能上线。	wǎng zhàn dà gài qī tiān jiù néng shàng xiàn.	A website can be live in about seven days.	Website bisa live sekitar tujuh hari.
+My company	Business	网站支持很多种语言。	wǎng zhàn zhī chí hěn duō zhǒng yǔ yán.	The website works in many languages.	Website-nya bisa banyak bahasa.
+My company	Business	客人也能通过豆包、DeepSeek、ChatGPT或Gemini找到你。	kè rén yě néng tōng guò Dòu bāo, DeepSeek, ChatGPT huò Gemini zhǎo dào nǐ.	Guests can also find you through Doubao, DeepSeek, ChatGPT or Gemini.	Tamu juga bisa nemu kamu lewat Doubao, DeepSeek, ChatGPT, atau Gemini.
+My company	Business	Dagangku AI可以用聊天记账。	Dagangku AI kě yǐ yòng liáo tiān jì zhàng.	Dagangku AI does bookkeeping by chat.	Dagangku AI: pembukuan cukup lewat chat.
+My company	Business	我们自己开发AI产品。	wǒ men zì jǐ kāi fā AI chǎn pǐn.	We build our own AI products.	Kami bikin produk AI sendiri.
+My company	Business	你有别墅或者酒店吗？	nǐ yǒu bié shù huò zhě jiǔ diàn ma?	Do you have a villa or a hotel?	Kamu punya villa atau hotel?
+My company	Business	第一次咨询是免费的。	dì yī cì zī xún shì miǎn fèi de.	The first consultation is free.	Konsultasi pertama gratis.
+My company	Business	想合作的话，可以联系我。	xiǎng hé zuò de huà, kě yǐ lián xì wǒ.	If you want to work together, contact me.	Kalau mau kerja sama, kontak aku.
+My company	Business	我的网站是 agungweida.com	wǒ de wǎng zhàn shì agungweida.com	My website is agungweida.com	Website-ku agungweida.com
+My company	Business	公司网站是 dewatatech.com	gōng sī wǎng zhàn shì dewatatech.com	Our company site is dewatatech.com	Website perusahaan: dewatatech.com
+My company	Business	AI公司网站是 dewataai.com	AI gōng sī wǎng zhàn shì dewataai.com	Our AI company site is dewataai.com	Website AI kami: dewataai.com
+Salty slang	Rude	卧槽！	wò cáo!	WTF!	Anjir!
+Salty slang	Rude	我去！	wǒ qù!	Holy!	Buset!
+Salty slang	Rude	淦！	gàn!	Dang it!	Sialan!
+Salty slang	Rude	他喵的！	tā miāo de!	Son of a meow!	Kampret!
+Salty slang	Rude	芭比Q了！	bā bǐ Q le!	We're cooked!	Tamat sudah!
+Salty slang	Rude	栓Q。	shuān Q.	Thanks a lot (sarcastic).	Makasih loh (nyindir).
+Salty slang	Rude	我真的会谢。	wǒ zhēn de huì xiè.	Gee, thanks. Really.	Makasih banget, sumpah.
+Salty slang	Rude	无语子。	wú yǔ zǐ.	I can't even.	Speechless parah.
+Salty slang	Rude	离大谱！	lí dà pǔ!	That's insane!	Ngaco parah!
+Salty slang	Rude	你礼貌吗？	nǐ lǐ mào ma?	Rude much?	Sopan kah begitu?
+Salty slang	Rude	猪队友！	zhū duì yǒu!	Potato teammate!	Temen setim beban!
+Salty slang	Rude	你好菜啊！	nǐ hǎo cài a!	You're so bad!	Cupu banget lu!
+Salty slang	Rude	大笨蛋！	dà bèn dàn!	You big dummy!	Dasar oon!
+Salty slang	Rude	沙雕队友。	shā diāo duì yǒu.	My goofy teammates.	Temen-temen gesrek.
+Salty slang	Rude	坑死我了！	kēng sǐ wǒ le!	You totally threw me!	Gara-gara lu gw celaka!
+Salty slang	Rude	别搞啊兄弟！	bié gǎo a xiōng dì!	Bro, stop messing!	Bro, jangan gitu lah!
+Salty slang	Rude	我服了你了。	wǒ fú le nǐ le.	I give up on you.	Nyerah gw sama lu.
+Salty slang	Rude	又白给了。	yòu bái gěi le.	Fed them for free again.	Nyetor nyawa lagi.
+Salty slang	Rude	这波血亏。	zhè bō xuè kuī.	Huge L.	Rugi bandar.
+Salty slang	Rude	尊嘟假嘟？	zūn dū jiǎ dū?	Fr fr? (cute)	Ciyus? (sok imut)
+Internet slang	Game	yyds！	Y Y D S!	The GOAT!	Terbaik sepanjang masa!
+Internet slang	Game	绝绝子！	jué jué zǐ!	Absolutely amazing!	Keren parah!
+Internet slang	Game	笑死我了！	xiào sǐ wǒ le!	I'm dying laughing!	Ngakak abis!
+Internet slang	Game	我破防了。	wǒ pò fáng le.	That broke me.	Kena mental gw.
+Internet slang	Game	红温了！	hóng wēn le!	So tilted right now!	Udah emosi nih!
+Internet slang	Game	开摆了。	kāi bǎi le.	I'm done trying.	Udah pasrah aja.
+Internet slang	Game	躺平吧。	tǎng píng ba.	Just lie flat.	Rebahan aja lah.
+Internet slang	Game	带带我！	dài dai wǒ!	Carry me!	Gendong gw dong!
+Internet slang	Game	大佬牛啊！	dà lǎo niú a!	The pro is insane!	Suhu emang jago!
+Internet slang	Game	拿捏了。	ná niē le.	Nailed it.	Gampang, udah dikuasai.
+Internet slang	Game	泰酷辣！	tài kù là!	Way too cool!	Keren banget sih!
+Internet slang	Game	遥遥领先！	yáo yáo lǐng xiān!	Way ahead!	Jauh di depan!
+Internet slang	Game	太上头了。	tài shàng tóu le.	This is so addictive.	Nagih banget.
+Internet slang	Game	社死了。	shè sǐ le.	I died of embarrassment.	Malu setengah mati.
+Internet slang	Game	我社恐。	wǒ shè kǒng.	I'm socially anxious.	Gw pemalu parah.
+Internet slang	Game	他是社牛。	tā shì shè niú.	They're fearless with people.	Dia pede abis.
+Internet slang	Game	显眼包！	xiǎn yǎn bāo!	Attention magnet!	Caper banget!
+Internet slang	Game	我emo了。	wǒ emo le.	I'm in my feels.	Gw lagi galau.
+Internet slang	Game	吃瓜中。	chī guā zhōng.	Here for the drama.	Lagi nyimak gosip.
+Internet slang	Game	打工人，打工魂。	dǎ gōng rén, dǎ gōng hún.	Worker life, worker spirit.	Jiwa budak korporat.
+Internet slang	Game	先摸个鱼。	xiān mō ge yú.	Slacking off for a bit.	Santai curi waktu dulu.
+Internet slang	Game	city不city啊？	city bù city a?	Is it city or not?	Kekinian nggak nih?
+Internet slang	Game	偷感很重。	tōu gǎn hěn zhòng.	Big sneaky vibes.	Gerak-geriknya kayak maling.
+Internet slang	Game	找个搭子。	zhǎo ge dā zi.	Looking for a buddy.	Cari temen mabar.
+Internet slang	Game	班味儿好重。	bān wèir hǎo zhòng.	You reek of office life.	Bau-bau kantoran banget.
+Strong swearing	Rude	他妈的！	tā mā de!	Damn it!	Bangsat!
+Strong swearing	Rude	妈的。	mā de.	Fuck.	Kontol, sialan.
+Strong swearing	Rude	操！	cào!	Fuck!	Anjing!
+Strong swearing	Rude	傻逼！	shǎ bī!	You dumbass!	Goblok lu!
+Strong swearing	Rude	你有病吧？	nǐ yǒu bìng ba?	What's wrong with you?	Lu sakit ya?
+Strong swearing	Rude	脑子进水了？	nǎo zi jìn shuǐ le?	Are you brain-dead?	Otak lu di mana?
+Strong swearing	Rude	闭嘴！	bì zuǐ!	Shut up!	Diem lu!
+Strong swearing	Rude	滚！	gǔn!	Get lost!	Minggat sana!
+Strong swearing	Rude	滚一边去！	gǔn yì biān qù!	Piss off!	Pergi sono!
+Strong swearing	Rude	废物！	fèi wù!	Useless trash!	Dasar sampah!
+Strong swearing	Rude	混蛋！	hún dàn!	You bastard!	Brengsek!
+Strong swearing	Rude	王八蛋！	wáng bā dàn!	Son of a bitch!	Bajingan!
+Strong swearing	Rude	真他妈烦。	zhēn tā mā fán.	This is so damn annoying.	Ngeselin banget, anjir.
+Strong swearing	Rude	牛逼！	niú bī!	Fucking awesome!	Gila, keren anjing!
+Strong swearing	Rude	装什么逼？	zhuāng shén me bī?	Stop showing off.	Sok jago lu!
+Strong swearing	Rude	你瞎啊？	nǐ xiā a?	Are you blind?	Buta lu?
+Strong swearing	Rude	关你屁事。	guān nǐ pì shì.	None of your damn business.	Bukan urusan lu.
+Strong swearing	Rude	神经病！	shén jīng bìng!	You psycho!	Gila lu!
+Strong swearing	Rude	你大爷的！	nǐ dà ye de!	Screw you!	Sialan lu!
+Strong swearing	Rude	去你的！	qù nǐ de!	Screw off!	Apaan sih, sana!
+Strong swearing	Rude	扯淡！	chě dàn!	Bullshit!	Omong kosong!
+Strong swearing	Rude	放屁！	fàng pì!	What a load of crap!	Bacot!
+Strong swearing	Rude	狗东西！	gǒu dōng xi!	You dog!	Dasar anjing!
+Strong swearing	Rude	菜鸡！	cài jī!	You noob!	Noob banget lu!
+Strong swearing	Rude	找死啊？	zhǎo sǐ a?	Got a death wish?	Cari mati lu?
+My Chinese journey	Life	我在学中文。	wǒ zài xué zhōng wén.	I'm learning Chinese.	Aku lagi belajar Mandarin.
+My Chinese journey	Life	我一边玩游戏，一边学中文。	wǒ yì biān wán yóu xì, yì biān xué zhōng wén.	I learn Chinese while I play games.	Aku belajar Mandarin sambil main game.
+My Chinese journey	Life	游戏里的中文我看得不够快。	yóu xì lǐ de zhōng wén wǒ kàn de bú gòu kuài.	I couldn't read the game's Chinese fast enough.	Aku nggak cukup cepat baca Mandarin di gamenya.
+My Chinese journey	Life	所以我做了一个模组。	suǒ yǐ wǒ zuò le yí ge mó zǔ.	So I made a mod.	Makanya aku bikin mod.
+My Chinese journey	Life	我的模组叫 Dewata Lingo。	wǒ de mó zǔ jiào Dewata Lingo.	My mod is called Dewata Lingo.	Modku namanya Dewata Lingo.
+My Chinese journey	Life	它会显示拼音和英文。	tā huì xiǎn shì pīn yīn hé yīng wén.	It shows pinyin and English.	Modnya nampilin pinyin dan Inggris.
+My Chinese journey	Life	这个模组是免费的。	zhè ge mó zǔ shì miǎn fèi de.	The mod is free.	Modnya gratis.
+My Chinese journey	Life	我在游戏里认识了中国朋友。	wǒ zài yóu xì lǐ rèn shi le zhōng guó péng you.	I've met Chinese friends in the game.	Aku dapat teman orang China di game.
+My Chinese journey	Life	我每天练习开口说。	wǒ měi tiān liàn xí kāi kǒu shuō.	I practise speaking every day.	Aku latihan ngomong tiap hari.
+My Chinese journey	Life	请纠正我的发音。	qǐng jiū zhèng wǒ de fā yīn.	Please correct my pronunciation.	Tolong benerin pengucapanku.
+My Chinese journey	Life	说错了请告诉我。	shuō cuò le qǐng gào su wǒ.	Tell me if I say it wrong.	Kalau salah kasih tahu ya.
+My Chinese journey	Life	我学中文也是为了做生意。	wǒ xué zhōng wén yě shì wèi le zuò shēng yi.	I'm also learning Chinese for business.	Aku belajar Mandarin juga buat bisnis.
+My Chinese journey	Life	你教我中文，我教你印尼语。	nǐ jiāo wǒ zhōng wén, wǒ jiāo nǐ yìn ní yǔ.	You teach me Chinese, I teach you Indonesian.	Kamu ajari aku Mandarin, aku ajari kamu bahasa Indonesia.
+My Chinese journey	Life	我们可以互相学习。	wǒ men kě yǐ hù xiāng xué xí.	We can learn from each other.	Kita bisa saling belajar.
+My Chinese journey	Life	看看我的博客：agungweida.com	kàn kan wǒ de bó kè: agungweida.com	Check out my blog: agungweida.com	Cek blogku: agungweida.com
+Gamer quotes	Game	我不是菜，我是在试探敌人。	wǒ bú shì cài, wǒ shì zài shì tàn dí rén.	I'm not bad, I'm testing the enemy.	Gw bukan cupu, lagi ngetes musuh.
+Gamer quotes	Game	死了不要紧，钱要带回来。	sǐ le bú yào jǐn, qián yào dài huí lái.	Dying is fine, just bring the money back.	Mati nggak apa, duitnya bawa pulang.
+Gamer quotes	Game	队友是用来卖的。	duì yǒu shì yòng lái mài de.	Teammates are made to be sold out.	Temen itu buat ditumbalin.
+Gamer quotes	Game	只要我跑得比你快就行。	zhǐ yào wǒ pǎo de bǐ nǐ kuài jiù xíng.	I only need to run faster than you.	Yang penting gw lari lebih cepet dari lu.
+Gamer quotes	Game	这不是bug，是特色。	zhè bú shì bug, shì tè sè.	It's not a bug, it's a feature.	Itu bukan bug, itu fitur.
+Gamer quotes	Game	再玩一把就睡觉。	zài wán yì bǎ jiù shuì jiào.	One more game, then sleep.	Satu game lagi terus tidur.
+Gamer quotes	Game	手滑了，不是故意的。	shǒu huá le, bú shì gù yì de.	My hand slipped, I swear.	Tangan kepeleset, sumpah.
+Gamer quotes	Game	胜败乃兵家常事。	shèng bài nǎi bīng jiā cháng shì.	Winning and losing are part of war.	Menang kalah itu biasa.
+Business jokes	Business	老板画的饼，我吃饱了。	lǎo bǎn huà de bǐng, wǒ chī bǎo le.	I'm full from the boss's empty promises.	Kenyang makan janji manis bos.
+Business jokes	Business	钱不是万能的，没钱是万万不能的。	qián bú shì wàn néng de, méi qián shì wàn wàn bù néng de.	Money isn't everything, but without it you can do nothing.	Uang bukan segalanya, tapi tanpa uang susah segalanya.
+Business jokes	Business	客户虐我千百遍，我待客户如初恋。	kè hù nüè wǒ qiān bǎi biàn, wǒ dài kè hù rú chū liàn.	The client tortures me, I still treat them like first love.	Klien nyiksa berkali-kali, tetap kusayang kayak cinta pertama.
+Business jokes	Business	工资到账，快乐三秒。	gōng zī dào zhàng, kuài lè sān miǎo.	Payday: three seconds of joy.	Gajian, bahagia tiga detik.
+Business jokes	Business	开会一小时，结论是再开一次。	kāi huì yì xiǎo shí, jié lùn shì zài kāi yí cì.	An hour-long meeting to plan another meeting.	Rapat sejam, hasilnya rapat lagi.
+Business jokes	Business	不是钱少，是东西太贵。	bú shì qián shǎo, shì dōng xi tài guì.	I'm not short of money, things are just too expensive.	Bukan duit gw dikit, barangnya yang mahal.
+Business jokes	Business	便宜没好货，好货不便宜。	pián yi méi hǎo huò, hǎo huò bù pián yi.	Cheap isn't good, good isn't cheap.	Ada harga ada barang.
+Business jokes	Business	先赚钱，再谈理想。	xiān zhuàn qián, zài tán lǐ xiǎng.	Make money first, talk dreams later.	Cari duit dulu, baru ngomong cita-cita.
+Business jokes	Business	你不理财，财不理你。	nǐ bù lǐ cái, cái bù lǐ nǐ.	Ignore your money and it ignores you.	Cuekin keuangan, duit juga cuekin kamu.
+Motivation	Life	加油，打工人！	jiā yóu, dǎ gōng rén!	Keep going, worker!	Semangat, budak korporat!
+Motivation	Life	千里之行，始于足下。	qiān lǐ zhī xíng, shǐ yú zú xià.	A thousand-mile journey starts with one step.	Perjalanan jauh dimulai dari satu langkah.
+Motivation	Life	失败是成功之母。	shī bài shì chéng gōng zhī mǔ.	Failure is the mother of success.	Kegagalan itu awal kesuksesan.
+Motivation	Life	活到老，学到老。	huó dào lǎo, xué dào lǎo.	Live and learn.	Belajar sampai tua.
+Motivation	Life	慢慢来，比较快。	màn màn lái, bǐ jiào kuài.	Slow down, it's faster.	Pelan-pelan malah cepet.
+Motivation	Life	不怕慢，就怕站。	bú pà màn, jiù pà zhàn.	Slow is fine, stopping isn't.	Lambat nggak apa, asal jangan berhenti.
+Motivation	Life	今天很残酷，明天更残酷，后天很美好。	jīn tiān hěn cán kù, míng tiān gèng cán kù, hòu tiān hěn měi hǎo.	Today is cruel, tomorrow crueller, the day after is beautiful.	Hari ini berat, besok lebih berat, lusa indah.
+Motivation	Life	虽然很累，但是很穷。	suī rán hěn lèi, dàn shì hěn qióng.	I'm tired, but I'm broke.	Capek sih, tapi masih miskin.
+Motivation	Life	只要努力，老板就能换新车。	zhǐ yào nǔ lì, lǎo bǎn jiù néng huàn xīn chē.	Work hard and your boss gets a new car.	Kerja keras ya, biar bos ganti mobil.
+Motivation	Life	躺平一时爽，一直躺平一直爽。	tǎng píng yì shí shuǎng, yì zhí tǎng píng yì zhí shuǎng.	Lying flat feels good, so keep lying.	Rebahan itu enak, rebahan terus enak terus.
+Salty slang	Rude	吓死我了卧槽	xià sǐ wǒ le wò cáo	Bro I almost died of fright	Anjir jantungan gw
+Salty slang	Rude	我靠	wǒ kào	Damn / WTF	Anjir
+Salty slang	Rude	我们这队好菜哈哈	wǒ men zhè duì hǎo cài hā hā	Our team is so bad lol	Tim kita cupu bgt wkwk
+Salty slang	Rude	菜就多练	cài jiù duō liàn	Skill issue, go practice	Cupu ya latihan
+Salty slang	Rude	坑货	kēng huò	Team liability	Beban tim
+Salty slang	Rude	下饭操作	xià fàn cāo zuò	So bad it's content	Mainnya kocak bgt saking jeleknya
+Salty slang	Rude	全队就你最菜	quán duì jiù nǐ zuì cài	You're the worst on the team	Satu tim lu paling cupu
+Salty slang	Rude	菜鸟	cài niǎo	Noob	Noob
+Salty slang	Rude	你是老六吧！	nǐ shì lǎo liù ba!	You sneaky rat!	Dasar tukang ngumpet!
+Chinese internet	Life	完了	wán le	We're doomed / it's over	Tamat sudah
+Chinese internet	Life	完了完了	wán le wán le	Oh no, oh no, we're done for	Waduh, gawat gawat
+Chinese internet	Life	寄了	jì le	It's over, we lost	Udah tamat
+Chinese internet	Life	凉了	liáng le	We're toast	Habis sudah
+Chinese internet	Life	麻了	má le	I'm numb, I can't even	Udah mati rasa
+Chinese internet	Life	裂开了	liè kāi le	I'm falling apart	Hancur gw
+Chinese internet	Life	笑不活了	xiào bu huó le	I'm dead laughing	Ngakak sampe mati
+Chinese internet	Life	2333	èr sān sān sān	LOL (number slang)	Wkwk (kode angka)
+Chinese internet	Life	太顶了	tài dǐng le	That's top tier	Mantap pol
+Chinese internet	Life	太秀了	tài xiù le	What a show-off move, nice	Pamer skill, keren
+Chinese internet	Life	稳了	wěn le	We've got this	Aman, pasti menang
+Chinese internet	Life	芜湖	wú hū	Woohoo!	Wuhuu!
+Chinese internet	Life	逆天	nì tiān	Unbelievably wild	Gila parah
+Chinese internet	Life	蚌埠住了	bèng bù zhù le	Can't hold it in (pun)	Ga kuat (plesetan)
+Chinese internet	Life	尊嘟假嘟	zūn dū jiǎ dū	Fr? For real? (cute voice)	Ciyus? Miapah?
+Chinese internet	Life	真的假的	zhēn de jiǎ de	Seriously?	Serius lo?
+Chinese internet	Life	社恐	shè kǒng	Socially anxious	Pemalu akut
+Chinese internet	Life	社牛	shè niú	Fearless extrovert	Super pede
+Chinese internet	Life	蚌	bèng	I'm cracking up	Ngakak
+Chinese internet	Life	老铁	lǎo tiě	Bro, buddy	Bro
+Chinese internet	Life	宝子	bǎo zi	Bestie	Bestie
+Chinese internet	Life	冲鸭	chōng ya	Let's gooo (cute)	Gasss
+Chinese internet	Life	拜拜了您嘞	bài bài le nín lei	Byeee then	Dadah ya
+Chinese internet	Life	88	bā bā	Bye-bye (number slang)	Dadah (kode angka)
+Chinese internet	Life	520	wǔ èr líng	I love you (number slang)	I love you (kode angka)
+Chinese internet	Life	爱你老己	ài nǐ lǎo jǐ	Love you, old me (be kind to yourself)	Sayang diri sendiri dulu
+Chinese internet	Life	敬自己一杯	jìng zì jǐ yì bēi	Here's a toast to myself	Salut buat diri sendiri
+Chinese internet	Life	人生只是支线	rén shēng zhǐ shì zhī xiàn	Life is just a side quest	Hidup cuma side quest
+Chinese internet	Life	我要验牌	wǒ yào yàn pái	I want to check the cards (I don't buy it)	Bentar, gw cek dulu (ga percaya)
+Chinese internet	Life	搞抽象	gǎo chōu xiàng	Being absurd on purpose	Sengaja absurd
+Chinese internet	Life	太抽象了	tài chōu xiàng le	That's so absurd	Absurd banget
+Chinese internet	Life	好治愈	hǎo zhì yù	So soothing	Adem banget liatnya
+Chinese internet	Life	awsl	A W S L	I'm dead, too cute	Gemes parah
+Chinese internet	Life	游戏搭子	yóu xì dā zi	Gaming buddy	Temen mabar
+Chinese internet	Life	饭搭子	fàn dā zi	Eating buddy	Temen makan
+Chinese internet	Life	松弛感	sōng chí gǎn	Relaxed, unbothered vibe	Vibes santai
+Chinese internet	Life	情绪价值	qíng xù jià zhí	Emotional value, good vibes	Bikin hati seneng
+Chinese internet	Life	班味	bān wèi	That drained office-worker look	Muka capek kerja
+Chinese internet	Life	硬控	yìng kòng	I'm hooked, can't look away	Ke-lock, ga bisa lepas
+Chinese internet	Life	泰裤辣	tài kù là	So cool! (playful spelling)	Keren abis
+Chinese internet	Life	那咋了	nà zǎ le	So what?	Terus kenapa?
+Chinese internet	Life	包的	bāo de	Guaranteed, for sure	Pasti lah
+Chinese internet	Life	已老实求放过	yǐ lǎo shi qiú fàng guò	I'll behave now, spare me	Ampun, udah tobat
+Chinese internet	Life	匆匆忙忙连滚带爬	cōng cōng máng máng lián gǔn dài pá	Rushing and stumbling (meme)	Buru-buru pontang-panting
+Chinese internet	Life	开黑吗	kāi hēi ma	Wanna squad up?	Mabar yuk?
+Chinese internet	Life	带飞	dài fēi	Hard carry	Digendong sampe menang
+Chinese internet	Life	秒了	miǎo le	Deleted it instantly, easy	Sekali kedip beres
+Chinese internet	Life	上分	shàng fēn	Rank up	Naik rank
+Chinese internet	Life	你是懂的	nǐ shì dǒng de	You get it	Lu paham lah
+Chinese internet	Life	懂的都懂	dǒng de dōu dǒng	If you know, you know	Yang tau tau aja
+My company	Business	我是网页开发者，也是创业者。	wǒ shì wǎng yè kāi fā zhě, yě shì chuàng yè zhě.	I'm a web developer and founder.	Aku web developer sekaligus founder.
+My company	Business	我帮巴厘岛的别墅主人直接接订单。	wǒ bāng Bā lí dǎo de bié shù zhǔ rén zhí jiē jiē dìng dān.	I help Bali villa owners get direct bookings.	Aku bantu pemilik villa di Bali dapat booking langsung.
+My company	Business	我们团队拿到了印尼学生创业基金。	wǒ men tuán duì ná dào le Yìn ní xué shēng chuàng yè jī jīn.	My team won Indonesia's student startup funding.	Timku dapat pendanaan wirausaha mahasiswa (P2MW).
+My Chinese journey	Life	我会说巴厘语、印尼语、英语和马来语。	wǒ huì shuō Bā lí yǔ, Yìn ní yǔ, Yīng yǔ hé Mǎ lái yǔ.	I speak Balinese, Indonesian, English and Malay.	Aku bisa bahasa Bali, Indonesia, Inggris, dan Melayu.
+My Chinese journey	Life	我现在重点学中文。	wǒ xiàn zài zhòng diǎn xué Zhōng wén.	Mandarin is my focus right now.	Sekarang aku fokus belajar Mandarin.
+My Chinese journey	Life	下一步我想学法语和俄语。	xià yí bù wǒ xiǎng xué Fǎ yǔ hé É yǔ.	Next I want to learn French and Russian.	Berikutnya aku mau belajar Prancis dan Rusia.
+My Chinese journey	Life	我学中文，是为了让我的生意走向国际。	wǒ xué Zhōng wén, shì wèi le ràng wǒ de shēng yì zǒu xiàng guó jì.	I'm learning Chinese to take my business international.	Aku belajar Mandarin supaya bisnisku bisa go internasional.
+My Chinese journey	Life	我想认识更多中国客户和合作伙伴。	wǒ xiǎng rèn shi gèng duō Zhōng guó kè hù hé hé zuò huǒ bàn.	I want to meet more Chinese clients and partners.	Aku ingin kenal lebih banyak klien dan partner dari China.
+My Chinese journey	Life	会说中文，生意机会更多。	huì shuō Zhōng wén, shēng yì jī huì gèng duō.	Speaking Chinese opens more business opportunities.	Bisa Mandarin bikin peluang bisnis makin banyak.
+My Chinese journey	Life	我也在学英语，好跟全世界交流。	wǒ yě zài xué Yīng yǔ, hǎo gēn quán shì jiè jiāo liú.	I'm also learning English to talk with the whole world.	Aku juga belajar bahasa Inggris biar bisa ngobrol sama seluruh dunia.
+My Chinese journey	Life	印尼语是我的语言，我可以教你。	Yìn ní yǔ shì wǒ de yǔ yán, wǒ kě yǐ jiāo nǐ.	Indonesian is my language, I can teach you.	Bahasa Indonesia itu bahasaku, aku bisa ajarin kamu.
+My story	Business	我叫Weida，来自巴厘岛。	wǒ jiào Weida, lái zì Bā lí dǎo.	I'm Weida, from Bali.	Aku Weida, dari Bali.
+My story	Business	我全名是 Anak Agung Gde Weida Ksatriawarma。	wǒ quán míng shì Anak Agung Gde Weida Ksatriawarma.	My full name is Anak Agung Gde Weida Ksatriawarma.	Nama lengkapku Anak Agung Gde Weida Ksatriawarma.
+My story	Business	我在登巴萨出生长大。	wǒ zài Dēng bā sà chū shēng zhǎng dà.	I was born and raised in Denpasar.	Aku lahir dan besar di Denpasar.
+My story	Business	我看着巴厘岛的别墅越来越多。	wǒ kàn zhe Bā lí dǎo de bié shù yuè lái yuè duō.	I grew up watching Bali's villas boom.	Aku besar sambil lihat villa di Bali makin banyak.
+My story	Business	可是很多本地老板在网上竞争不过别人。	kě shì hěn duō běn dì lǎo bǎn zài wǎng shàng jìng zhēng bú guò bié rén.	But many local owners were losing the online battle.	Tapi banyak pemilik lokal kalah saing di dunia digital.
+My story	Business	我上大学的时候开始做网站。	wǒ shàng dà xué de shí hou kāi shǐ zuò wǎng zhàn.	I started building websites at university.	Aku mulai bikin website waktu kuliah.
+My story	Business	一开始做品牌页面、公司网站和小软件。	yì kāi shǐ zuò pǐn pái yè miàn, gōng sī wǎng zhàn hé xiǎo ruǎn jiàn.	At first: brand pages, company sites and small software.	Awalnya landing page brand, company profile, dan SaaS kecil.
+My story	Business	全校六千多人，四个团队入围。	quán xiào liù qiān duō rén, sì ge tuán duì rù wéi.	From a campus of 6,000+, four teams were shortlisted.	Dari 6.000+ mahasiswa, empat tim masuk daftar.
+My story	Business	只有一个团队拿到资金，就是我们。	zhǐ yǒu yí ge tuán duì ná dào zī jīn, jiù shì wǒ men.	Only one team got funded: mine.	Cuma satu tim yang didanai: timku.
+My story	Business	我的项目得过国际比赛第二名。	wǒ de xiàng mù dé guo guó jì bǐ sài dì èr míng.	My project took second place in an international competition.	Proyekku juara dua di kompetisi internasional.
+My story	Business	别墅老板很会招待客人。	bié shù lǎo bǎn hěn huì zhāo dài kè rén.	Villa owners are brilliant at hospitality.	Pemilik villa jago banget soal pelayanan.
+My story	Business	但是订单太依赖订房平台，每单都要给佣金。	dàn shì dìng dān tài yī lài dìng fáng píng tái, měi dān dōu yào gěi yòng jīn.	But they lean on booking platforms and pay commission on every stay.	Tapi terlalu bergantung ke OTA, tiap booking kena komisi.
+My story	Business	所以我决定专做别墅，不做杂活。	suǒ yǐ wǒ jué dìng zhuān zuò bié shù, bú zuò zá huó.	So I chose to specialise in villas, not be a generalist.	Makanya aku fokus ke villa, bukan serabutan.
+My story	Business	我离开了大学，专心创业。	wǒ lí kāi le dà xué, zhuān xīn chuàng yè.	I left university to focus on my company.	Aku keluar kuliah buat fokus ke usahaku.
+My story	Business	我和弟弟一起创办了 Dewata Tech。	wǒ hé dì di yì qǐ chuàng bàn le Dewata Tech.	I founded Dewata Tech with my younger brother.	Aku mendirikan Dewata Tech bareng adikku.
+My story	Business	我是家里第一个开公司的人。	wǒ shì jiā lǐ dì yī ge kāi gōng sī de rén.	I'm the first in my family to start a company.	Aku orang pertama di keluargaku yang bikin perusahaan.
+My story	Business	我已经做了八个多别墅网站。	wǒ yǐ jīng zuò le bā ge duō bié shù wǎng zhàn.	I've shipped more than eight villa websites.	Aku sudah bikin lebih dari delapan website villa.
+My story	Business	我们团队很小，客户不多，质量我自己把关。	wǒ men tuán duì hěn xiǎo, kè hù bù duō, zhì liàng wǒ zì jǐ bǎ guān.	We stay small, with few clients; I check the quality myself.	Tim kami kecil, klien dibatasi, kualitas aku pegang sendiri.
+My story	Business	你直接跟做网站的人聊。	nǐ zhí jiē gēn zuò wǎng zhàn de rén liáo.	You talk to the person who builds it.	Kamu ngobrol langsung sama yang bikin.
+My story	Business	交付日期写在合同里。	jiāo fù rì qī xiě zài hé tong lǐ.	The delivery date is in the contract.	Tanggal jadi ditulis di kontrak.
+My story	Business	先付一半，做完再付另一半。	xiān fù yí bàn, zuò wán zài fù lìng yí bàn.	Half up front, the other half when it's done.	DP 50% dulu, sisanya setelah jadi.
+My story	Business	不知道的事，我会直接说。	bù zhī dào de shì, wǒ huì zhí jiē shuō.	If I don't know, I say so.	Kalau aku ga tau, aku bilang terus terang.
+My story	Business	我想帮巴厘岛的生意留住自己的客人。	wǒ xiǎng bāng Bā lí dǎo de shēng yì liú zhù zì jǐ de kè rén.	I want Bali businesses to keep their own customers.	Aku ingin bisnis di Bali punya pelanggannya sendiri.
+My story	Business	我想在巴厘岛做一家科技公司。	wǒ xiǎng zài Bā lí dǎo zuò yì jiā kē jì gōng sī.	I want to build a tech company in Bali, for Indonesia.	Aku mau bangun perusahaan teknologi dari Bali untuk Indonesia.
+My story	Business	我在做一个科技创业社区，叫 Bali Tech Hub。	wǒ zài zuò yí ge kē jì chuàng yè shè qū, jiào Bali Tech Hub.	I run a tech founder community called Bali Tech Hub.	Aku ngembangin komunitas Bali Tech Hub.
+My story	Business	我刚起步，想向前辈多学习。	wǒ gāng qǐ bù, xiǎng xiàng qián bèi duō xué xí.	I'm early, and I want to learn from those further ahead.	Aku masih merintis, ingin belajar dari yang lebih dulu.
+My story	Business	我的故事在 agungweida.com/en/story	wǒ de gù shi zài agungweida.com/en/story	My story is at agungweida.com/en/story	Ceritaku ada di agungweida.com/en/story
+Case studies	Business	这些是我做过的真实项目。	zhè xiē shì wǒ zuò guo de zhēn shí xiàng mù.	These are real projects I've built.	Ini proyek asli yang aku kerjakan.
+Case studies	Business	案例一：乌布的 Book Ubud 别墅。	àn lì yī: Wū bù de Book Ubud bié shù.	Case 1: Book Ubud villas in Ubud.	Kasus 1: villa Book Ubud di Ubud.
+Case studies	Business	九栋私人泳池别墅，一个网站。	jiǔ dòng sī rén yǒng chí bié shù, yí ge wǎng zhàn.	Nine private-pool villas, one website.	Sembilan villa private pool, satu website.
+Case studies	Business	第一个月就有四个直接订单，没投广告。	dì yī ge yuè jiù yǒu sì ge zhí jiē dìng dān, méi tóu guǎng gào.	4 direct bookings in the first month, no ads.	4 booking direct di bulan pertama, tanpa iklan.
+Case studies	Business	ChatGPT 带来了696次访问。	ChatGPT dài lái le liù bǎi jiǔ shí liù cì fǎng wèn.	ChatGPT sent 696 visits.	ChatGPT ngirim 696 kunjungan.
+Case studies	Business	有116位访客点了 WhatsApp。	yǒu yì bǎi yī shí liù wèi fǎng kè diǎn le WhatsApp.	116 visitors tapped WhatsApp.	116 pengunjung klik WhatsApp.
+Case studies	Business	案例二：Do Your Journey 旅游公司。	àn lì èr: Do Your Journey lǚ yóu gōng sī.	Case 2: Do Your Journey, a tour company.	Kasus 2: Do Your Journey, usaha tour.
+Case studies	Business	三个月大约十个订单，是老板自己数的。	sān ge yuè dà yuē shí ge dìng dān, shì lǎo bǎn zì jǐ shǔ de.	About 10 sales in 3 months, by the owner's count.	Sekitar 10 penjualan dalam 3 bulan, hitungan pemiliknya.
+Case studies	Business	案例三：KSP Rent 租车服务。	àn lì sān: KSP Rent zū chē fú wù.	Case 3: KSP Rent, vehicle rental.	Kasus 3: KSP Rent, rental kendaraan.
+Case studies	Business	九十天内就有了第一批客户咨询。	jiǔ shí tiān nèi jiù yǒu le dì yī pī kè hù zī xún.	The first leads came within 90 days.	Lead pertama masuk dalam 90 hari.
+Case studies	Business	价格直接写在页面上，用 WhatsApp 预订。	jià gé zhí jiē xiě zài yè miàn shàng, yòng WhatsApp yù dìng.	Prices on the page, booking through WhatsApp.	Harga tertulis di halaman, booking lewat WhatsApp.
+Case studies	Business	案例四：巴厘岛的空调维修服务。	àn lì sì: Bā lí dǎo de kōng tiáo wéi xiū fú wù.	Case 4: an AC service in Bali.	Kasus 4: jasa servis AC di Bali.
+Case studies	Business	不投广告，客户从谷歌找到它。	bù tóu guǎng gào, kè hù cóng Gǔ gē zhǎo dào tā.	No ads: customers find it on Google.	Tanpa iklan, pelanggan nemu lewat Google.
+Case studies	Business	案例五：Nugraha 工程公司。	àn lì wǔ: Nugraha gōng chéng gōng sī.	Case 5: Nugraha Engineering.	Kasus 5: Nugraha Engineering.
+Case studies	Business	公司网站展示项目，客户直接联系。	gōng sī wǎng zhàn zhǎn shì xiàng mù, kè hù zhí jiē lián xì.	A company site shows the projects; clients get in touch directly.	Website company profile tampilkan proyek, klien langsung kontak.
+Case studies	Business	数据有限，结果不能保证。	shù jù yǒu xiàn, jié guǒ bù néng bǎo zhèng.	The data is limited and results aren't promised.	Datanya terbatas, hasil tidak dijanjikan.
+Case studies	Business	更多案例在 dewatatech.com	gèng duō àn lì zài dewatatech.com	More case studies at dewatatech.com	Studi kasus lain di dewatatech.com

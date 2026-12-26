@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Globalization;
 using System;
 using System.Collections.Generic;
@@ -137,21 +137,21 @@ public partial class AdminPanel : MonoBehaviour
 
 	private const string Source = "https://github.com/weidaksatriawarma/repo-admin-panel";
 
-	private static readonly Color Back = Rgb(20, 22, 28);
+	private static readonly Color Back = new Color(0f, 0f, 0f, 0.72f);
 
-	private static readonly Color Header = Rgb(28, 31, 40);
+	private static readonly Color Header = new Color(0f, 0f, 0f, 0.5f);
 
-	private static readonly Color Card = Rgb(32, 36, 46);
+	private static readonly Color Card = new Color(1f, 1f, 1f, 0.07f);
 
-	private static readonly Color Hover = Rgb(48, 54, 68);
+	private static readonly Color Hover = new Color(1f, 1f, 1f, 0.16f);
 
-	private static readonly Color Accent = Rgb(242, 244, 248);
+	private static readonly Color Accent = Rgb(255, 153, 20);
 
 	private static readonly Color Red = Rgb(196, 64, 64);
 
 	private static readonly Color Text = Rgb(232, 234, 240);
 
-	private static readonly Color Dim = Rgb(140, 148, 166);
+	private static readonly Color Dim = Rgb(175, 175, 175);
 
 	private static readonly Color Ink = Rgb(24, 20, 12);
 
@@ -236,6 +236,7 @@ public partial class AdminPanel : MonoBehaviour
 		HealLock.Load();
 		Pinyin.Load();
 		LoadItemNames();
+		StartStudy();
 		Daylight.Load();
 		AlwaysWings.Load();
 		Recall();
@@ -244,6 +245,7 @@ public partial class AdminPanel : MonoBehaviour
 	private void OnDestroy()
 	{
 		Unmute();
+		EndBoost();
 		WatchMode.Stop();
 		Unpin();
 		if ((bool)PlayerController.instance)
@@ -256,8 +258,11 @@ public partial class AdminPanel : MonoBehaviour
 		Pinyin.Remove();
 		RemoveAksara();
 		RemoveItemNames();
+		listening = false;
+		StopStudy();
 		RemoveMenuCredit();
 		RestorePauseMenu();
+		FreeMemory();
 		Daylight.Remove();
 		AlwaysWings.Remove(Me);
 		if (god && (bool)Me)
@@ -270,7 +275,16 @@ public partial class AdminPanel : MonoBehaviour
 	{
 		// Only the panel needs Unity's layout pass, which costs memory every frame.
 		useGUILayout = open;
+		if (!open)
+		{
+			Hotkeys.Waiting = -1;
+		}
+		else if (Hotkeys.Capture())
+		{
+			Say("Key changed.");
+		}
 		Pinyin.Tick();
+		KeepFrameLimit();
 		UpdateMenuCredit();
 		HealLock.Hanging = hanging;
 		HealLock.Curled = riding && backpack && StayUpright && (buddyId != null || closest) && Ready && !Me.deadSet;
@@ -284,19 +298,19 @@ public partial class AdminPanel : MonoBehaviour
 			Unmute();
 		}
 		AlwaysWings.Tick(Me);
-		if (Keyboard.current != null && Keyboard.current.f10Key.wasPressedThisFrame)
+		if (Hotkeys.Pressed(Hotkeys.Stop))
 		{
 			StopAll();
 		}
 		Remember();
 		PinToBack();
-		if (Keyboard.current != null && Keyboard.current.f9Key.wasPressedThisFrame)
+		if (Hotkeys.Pressed(Hotkeys.Watch))
 		{
 			ToggleWatch();
 		}
 		WatchMode.Tick(Me, Ready ? Buddy() : null);
 		WatchCamera();
-		if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame)
+		if (Hotkeys.Pressed(Hotkeys.Panel))
 		{
 			open = !open;
 			Plugin.Logger.LogInfo($"F8 pressed, panel open: {open}");
@@ -304,11 +318,13 @@ public partial class AdminPanel : MonoBehaviour
 		WidenPauseMenu();
 		UpdateItemName();
 		UpdateCards();
-		if (Keyboard.current != null && Keyboard.current.f6Key.wasPressedThisFrame)
+		UpdateStudy();
+		UpdateVoice();
+		if (Hotkeys.Pressed(Hotkeys.Status))
 		{
 			Settings.StatusBoxes.Value = !Settings.StatusBoxes.Value;
 		}
-		if (Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame)
+		if (Hotkeys.Pressed(Hotkeys.View))
 		{
 			CycleView();
 		}
@@ -370,7 +386,19 @@ public partial class AdminPanel : MonoBehaviour
 	{
 		DrawStatus();
 		DrawWord();
+		DrawStudy();
+		DrawSubtitles();
 		DrawCards();
+		// Letting go of a text field, so the shortcuts work again.
+		Event pressed = Event.current;
+		if (!open || (pressed.type == EventType.KeyDown && (pressed.keyCode == KeyCode.Escape || pressed.keyCode == KeyCode.Return)))
+		{
+			if (Hotkeys.Typing)
+			{
+				GUIUtility.keyboardControl = 0;
+			}
+		}
+		Hotkeys.Typing = open && GUIUtility.keyboardControl != 0;
 		DrawItemName();
 		DrawMenuCredit();
 		if (open)
@@ -381,14 +409,68 @@ public partial class AdminPanel : MonoBehaviour
 			GUI.skin = skin;
 			float num = Mathf.Min(Mathf.Max(1f, (float)Screen.height / 1080f), (float)Screen.height / 540f);
 			GUI.matrix = Matrix4x4.Scale(new Vector3(num, num, 1f));
+			// The chosen size, kept inside the screen. Below the smallest, the tabs and buttons collide.
+			window.width = Mathf.Clamp(panelSize.x, SmallestPanel.x, Mathf.Max(SmallestPanel.x, Screen.width / num));
+			window.height = Mathf.Clamp(panelSize.y, SmallestPanel.y, Mathf.Max(SmallestPanel.y, Screen.height / num));
 			window = GUI.Window(7331, window, Draw, GUIContent.none, skin.window);
 			GUI.skin = gUISkin;
 			GUI.matrix = matrix;
 		}
 	}
 
+	private static readonly Vector2 SmallestPanel = new Vector2(620f, 580f);
+
+	private Vector2 panelSize = new Vector2(PlayerPrefs.GetFloat("MyFirstMod.PanelWidth", 620f), PlayerPrefs.GetFloat("MyFirstMod.PanelHeight", 580f));
+
+	private Vector2 resizeFrom, sizeFrom;
+
+	// The corner that is dragged to make the panel bigger or smaller.
+	private void ResizeGrip()
+	{
+		Rect grip = new Rect(window.width - 20f, window.height - 20f, 20f, 20f);
+		int control = GUIUtility.GetControlID(FocusType.Passive);
+		Event now = Event.current;
+		switch (now.GetTypeForControl(control))
+		{
+		case EventType.MouseDown:
+			if (now.button == 0 && grip.Contains(now.mousePosition))
+			{
+				GUIUtility.hotControl = control;
+				resizeFrom = GUIUtility.GUIToScreenPoint(now.mousePosition);
+				sizeFrom = window.size;
+				now.Use();
+			}
+			break;
+		case EventType.MouseDrag:
+			if (GUIUtility.hotControl == control)
+			{
+				panelSize = Vector2.Max(SmallestPanel, sizeFrom + GUIUtility.GUIToScreenPoint(now.mousePosition) - resizeFrom);
+				now.Use();
+			}
+			break;
+		case EventType.MouseUp:
+			if (GUIUtility.hotControl == control)
+			{
+				GUIUtility.hotControl = 0;
+				PlayerPrefs.SetFloat("MyFirstMod.PanelWidth", panelSize.x);
+				PlayerPrefs.SetFloat("MyFirstMod.PanelHeight", panelSize.y);
+				now.Use();
+			}
+			break;
+		case EventType.Repaint:
+			// Three steps in the corner.
+			for (int i = 0; i < 3; i++)
+			{
+				Box(new Rect(window.width - 7f - i * 5f, window.height - 7f, 3f, 3f), Accent, 0f);
+				Box(new Rect(window.width - 7f, window.height - 7f - i * 5f, 3f, 3f), Accent, 0f);
+			}
+			break;
+		}
+	}
+
 	private void Draw(int id)
 	{
+		ResizeGrip();
 		DrawNavbar();
 		DrawCredit();
 		if (!Ready)
@@ -437,7 +519,11 @@ public partial class AdminPanel : MonoBehaviour
 			}
 			GUILayout.EndScrollView();
 			GUILayout.EndArea();
-			GUI.Label(new Rect(142f, window.height - 42f, window.width - 156f, 24f), (Time.unscaledTime < messageUntil) ? message : Lang.T("Drag the top bar to move the panel."), muted);
+			// Centred over the line at the bottom of the panel.
+			TextAnchor side = muted.alignment;
+			muted.alignment = TextAnchor.MiddleCenter;
+			GUI.Label(new Rect(134f, window.height - 42f, window.width - 134f, 24f), (Time.unscaledTime < messageUntil) ? message : Lang.T("Drag the top bar to move, the corner to resize."), muted);
+			muted.alignment = side;
 		}
 		DrawFooter();
 		GUI.DragWindow(new Rect(0f, 0f, window.width - 100f, 52f));
@@ -525,7 +611,7 @@ public partial class AdminPanel : MonoBehaviour
 			GUI.DrawTextureWithTexCoords(new Rect(x, 13f, width, 26f), logo, new Rect(0f, 0f, part, 1f));
 			x += width + 12f;
 		}
-		GUI.Label(new Rect(x, 0f, 200f, 52f), "LINGO", title);
+		GUI.Label(new Rect(x, 0f, 200f, 52f), "LINGO BETA", title);
 		DrawLanguages(window.width - 374f);
 		if (Ready)
 		{
@@ -533,15 +619,25 @@ public partial class AdminPanel : MonoBehaviour
 			Box(pill, Hover, 12f);
 			GUI.Label(pill, Lang.T(IsHost ? "HOST" : "GUEST"), IsHost ? hostBadge : guestBadge);
 		}
-		if (GUI.Button(new Rect(window.width - 98f, 12f, 86f, 28f), Lang.T("Close  F8"), rowButton))
+		// Orange so it is found at once, with its key in a chip of its own.
+		Rect close = new Rect(window.width - 104f, 9f, 94f, 34f);
+		if (GUI.Button(close, GUIContent.none, primary))
 		{
 			open = false;
 		}
+		GUIStyle word = new GUIStyle(rowText) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, fixedHeight = 0f, margin = new RectOffset(), padding = new RectOffset() };
+		word.normal.textColor = word.hover.textColor = Ink;
+		GUI.Label(new Rect(close.x + 6f, close.y, 50f, close.height), Lang.T("Close"), word);
+		Rect chip = new Rect(close.xMax - 34f, close.y + 6f, 28f, 22f);
+		Box(chip, new Color(0f, 0f, 0f, 0.8f), 0f);
+		GUI.Label(chip, Hotkeys.Name(Hotkeys.Panel), hostBadge);
 	}
 
 	private const string Site = "https://dewatatech.com";
 
 	private const string Personal = "https://agungweida.com";
+
+	private const string Donate = "https://sociabuzz.com/weida/tribe";
 
 	// Text that opens the company website; it underlines when the mouse is over it.
 	private void Link(Rect area, string text, string url = Site)
@@ -575,20 +671,44 @@ public partial class AdminPanel : MonoBehaviour
 		GUI.DrawTexture(new Rect(x - 24f, y + 7f, 18f, 6f), Texture2D.whiteTexture, ScaleMode.StretchToFill, false, 0f, Color.white, 0f, 0f);
 	}
 
-	// Bottom of the tab column.
+	private GUIStyle communityButton;
+
+	// A button as wide as the column, with its picture on the left.
+	private void CommunityButton(float top, string label, string icon, string url)
+	{
+		Rect area = new Rect(14f, top, 112f, 26f);
+		if (communityButton == null || communityButton.normal.background != primary.normal.background)
+		{
+			communityButton = new GUIStyle(primary) { padding = new RectOffset(22, 4, 0, 0), alignment = TextAnchor.MiddleCenter, fixedHeight = 26f };
+		}
+		if (GUI.Button(area, label, communityButton))
+		{
+			OpenSite(url);
+		}
+		Texture2D picture = IconPicture(icon);
+		if (picture)
+		{
+			// Dark like the lettering.
+			GUI.DrawTexture(new Rect(area.x + 8f, area.y + 6f, 14f, 14f), picture, ScaleMode.ScaleToFit, true, 0f, new Color(0.1f, 0.07f, 0.02f), 0f, 0f);
+		}
+	}
+
+	// Bottom of the tab column. It has to fit under the last tab in the smallest panel.
 	private void DrawCredit()
 	{
+		CommunityButton(window.height - 140f, Lang.T("Donate"), "heart", Donate);
+		CommunityButton(window.height - 108f, "Discord", "people", Discord);
 		if ((bool)logo)
 		{
-			GUI.DrawTexture(new Rect(14f, window.height - 79f, 112f, 112f * logo.height / logo.width), logo, ScaleMode.ScaleToFit);
-			if (GUI.Button(new Rect(14f, window.height - 79f, 112f, 30f), GUIContent.none, GUIStyle.none))
+			Rect mark = new Rect(14f, window.height - 66f, 112f, 112f * logo.height / logo.width);
+			GUI.DrawTexture(mark, logo, ScaleMode.ScaleToFit);
+			if (GUI.Button(mark, GUIContent.none, GUIStyle.none))
 			{
 				OpenSite(Site);
 			}
 		}
-		GUI.Label(new Rect(8f, window.height - 46f, 126f, 14f), Lang.T("Mod made by Weida"), credit);
-		Link(new Rect(8f, window.height - 32f, 126f, 14f), "dewatatech.com");
-		Link(new Rect(8f, window.height - 18f, 126f, 14f), "agungweida.com", Personal);
+		// One line only, with room around it. The logo leads to the company.
+		Link(new Rect(8f, window.height - 24f, 126f, 14f), Lang.T("Mod made by Weida"), Personal);
 	}
 
 	private static Texture2D LoadCode(string name)
@@ -603,6 +723,25 @@ public partial class AdminPanel : MonoBehaviour
 	}
 
 	// The image is packed inside the DLL, so sharing the mod needs no extra file.
+	// Every picture the mod made. Unity keeps them until told otherwise, so without this each
+	// hot reload would leave another set behind.
+	private static readonly List<Texture2D> pictures = new List<Texture2D>();
+
+	private static void FreeMemory()
+	{
+		foreach (Texture2D picture in pictures)
+		{
+			if (picture)
+			{
+				Destroy(picture);
+			}
+		}
+		pictures.Clear();
+		// Lets the game take back what the old copy of the mod no longer uses.
+		Resources.UnloadUnusedAssets();
+		GC.Collect();
+	}
+
 	private static Texture2D LoadLogo()
 	{
 		return LoadPicture("MyFirstMod.logo.png");
@@ -623,6 +762,7 @@ public partial class AdminPanel : MonoBehaviour
 		};
 		// No second copy in RAM: the mod only draws its pictures, never reads them back.
 		texture.LoadImage(bytes.ToArray(), markNonReadable: true);
+		pictures.Add(texture);
 		return texture;
 	}
 
@@ -664,30 +804,68 @@ public partial class AdminPanel : MonoBehaviour
 		GUILayout.Label(Lang.T("I made this mod to help myself learn languages. You are welcome to use it and improve it: the code is on GitHub."), middle);
 		GUILayout.EndVertical();
 
+		Section("What is inside", "star");
+		GUILayout.BeginVertical(card, GUILayout.Width(full));
+		foreach (string feature in new[] { "Menus in Chinese with pinyin and English", "Names of the items you look at or hold", "Word wheel and Learn page: Chinese, English, Indonesian, Balinese", "Friend follow and ride, watch mode, third person, daylight", "Cheats and host tools: god mode, stamina, healing, items, levels" })
+		{
+			GUILayout.Label(Lang.T(feature), middle);
+		}
+		GUILayout.EndVertical();
+
+		Section("Support the mod", "heart");
+		GUILayout.BeginVertical(card, GUILayout.Width(full));
+		GUILayout.Label(Lang.T("The mod is free and every feature stays free. A donation is welcome, never required."), middle);
+		if (GUILayout.Button(Lang.T("Donate on Sociabuzz"), primary))
+		{
+			OpenSite(Donate);
+		}
+		GUILayout.EndVertical();
+
 		Section("Visit us", "globe");
 		GUILayout.BeginHorizontal();
 		CodeCard(qr, "Company", Site, half);
 		CodeCard(personalQr, "Weida", Personal, half);
 		GUILayout.EndHorizontal();
+		Section("Feedback", "people");
+		GUILayout.Label(Lang.T("Found a bug or have an idea? Tell us on Discord or WhatsApp. You can also share word files and practise together."), middle);
+		GUILayout.BeginHorizontal();
+		if (GUILayout.Button(Lang.T("Join our Discord"), primary))
+		{
+			OpenSite(Discord);
+		}
+		if (GUILayout.Button(Lang.T("Chat on WhatsApp"), primary))
+		{
+			OpenSite(WhatsApp);
+		}
+		GUILayout.EndHorizontal();
 
 		Section("Keyboard shortcuts", "keyboard");
 		GUILayout.BeginVertical(card, GUILayout.Width(full));
-		string[,] keys = { { "F8", "Open or close panel" }, { "F4", "Fly" }, { "F6", "Show or hide status boxes" }, { "F7", "Change view" }, { "F2", "Flashcards" }, { "F1", "Say the card" }, { "F9", "Watch mode" }, { "F10", "Stop following" } };
-		for (int k = 0; k < keys.GetLength(0); k += 2)
+		GUILayout.Label(Lang.T("Click a key, then press the new one. Esc cancels."), middle);
+		string[] keys = { "Open or close panel", "Fly", "Show or hide status boxes", "Change view", "Flashcards", "Say the card", "Watch mode", "Stop following", "Teleport to where you aim", "Change learning language", "Say hello in Chinese" };
+		for (int k = 0; k < keys.Length; k += 2)
 		{
 			GUILayout.BeginHorizontal();
 			for (int column = k; column < k + 2; column++)
 			{
 				Rect cell = GUILayoutUtility.GetRect(half - 16f, 28f, GUILayout.Width(half - 16f));
-				if (column < keys.GetLength(0))
+				if (column < keys.Length)
 				{
-					Rect key = new Rect(cell.x, cell.y + 3f, 38f, 22f);
+					Rect key = new Rect(cell.x, cell.y + 3f, 56f, 22f);
 					Box(key, Hover, 6f);
-					GUI.Label(key, keys[column, 0], hostBadge);
-					GUI.Label(new Rect(key.xMax + 10f, cell.y, cell.width - 48f, 28f), Lang.T(keys[column, 1]), rowStatus);
+					if (GUI.Button(key, GUIContent.none, GUIStyle.none))
+					{
+						Hotkeys.Waiting = column;
+					}
+					GUI.Label(key, Hotkeys.Waiting == column ? "..." : Hotkeys.Name(column), hostBadge);
+					GUI.Label(new Rect(key.xMax + 10f, cell.y, cell.width - 66f, 28f), Lang.T(keys[column]), rowStatus);
 				}
 			}
 			GUILayout.EndHorizontal();
+		}
+		if (GUILayout.Button(Lang.T("Reset keys"), small))
+		{
+			Hotkeys.Reset();
 		}
 		GUILayout.EndVertical();
 
@@ -850,6 +1028,7 @@ public partial class AdminPanel : MonoBehaviour
 
 	private void DrawView()
 	{
+		DrawPerformance();
 		Section("Daylight");
 		Settings.StatusBoxes.Value = Switch("Show status boxes (F6)", Settings.StatusBoxes.Value);
 		bool day = Switch("Bright like morning, no fog", Daylight.On);
@@ -1068,7 +1247,7 @@ public partial class AdminPanel : MonoBehaviour
 		float scale = Mathf.Max(0.75f, (float)Screen.height / 1080f);
 		GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 		Rect box = new Rect(12f, (float)Screen.height / scale * 0.42f, 250f, 108f);
-		Box(box, new Color(Back.r, Back.g, Back.b, 0.85f), 10f);
+		Box(box, new Color(0f, 0f, 0f, 0.4f), 10f);
 		string name = buddy ? buddy.playerName : Lang.T("Waiting for friend");
 		string health = !buddy ? "" : (buddy.deadSet ? Lang.T("Dead") : $"{buddy.playerHealth.health} / {buddy.playerHealth.maxHealth} HP");
 		string distance = (!buddy || Me.deadSet) ? "" : $"{Vector3.Distance(Me.transform.position, buddy.transform.position):0} m";
@@ -1087,7 +1266,7 @@ public partial class AdminPanel : MonoBehaviour
 		RoundDirector round = RoundDirector.instance;
 		List<PlayerAvatar> team = SemiFunc.PlayerGetList().Where(p => p && p != Me).ToList();
 		Rect box = new Rect(x, y, 250f, 64f + team.Count * 24f);
-		Box(box, new Color(Back.r, Back.g, Back.b, 0.85f), 10f);
+		Box(box, new Color(0f, 0f, 0f, 0.4f), 10f);
 		string level = RunManager.instance ? Lang.F("Level {0}", RunManager.instance.levelsCompleted + 1) : "";
 		GUI.Label(new Rect(x + 12f, y + 6f, 230f, 24f), SemiFunc.RunIsShop() ? Lang.T("In the shop") : level, rowText);
 		if (round && !SemiFunc.RunIsShop())
@@ -2060,14 +2239,11 @@ public partial class AdminPanel : MonoBehaviour
 		{
 			for (int j = 0; j < 24; j++)
 			{
-				float num = Mathf.Max((float)(7 - i) - 0.5f, (float)i + 0.5f - 17f, 0f);
-				float num2 = Mathf.Max((float)(7 - j) - 0.5f, (float)j + 0.5f - 17f, 0f);
-				Color color2 = color;
-				color2.a *= Mathf.Clamp01(7f - Mathf.Sqrt(num * num + num2 * num2) + 0.5f);
-				texture2D.SetPixel(i, j, color2);
+				texture2D.SetPixel(i, j, color);
 			}
 		}
 		texture2D.Apply();
+		pictures.Add(texture2D);
 		return texture2D;
 	}
 
@@ -2108,12 +2284,13 @@ public partial class AdminPanel : MonoBehaviour
 			}
 		}
 		texture.Apply();
+		pictures.Add(texture);
 		return texture;
 	}
 
 	private static void Box(Rect rect, Color color, float radius)
 	{
-		GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, alphaBlend: true, 0f, color, 0f, radius);
+		GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, alphaBlend: true, 0f, color, 0f, 0f);
 	}
 
 	private readonly Dictionary<string, Texture2D> icons = new Dictionary<string, Texture2D>();
@@ -2143,7 +2320,7 @@ public partial class AdminPanel : MonoBehaviour
 		Rect button = GUILayoutUtility.GetLastRect();
 		if ((bool)icon)
 		{
-			GUI.DrawTexture(new Rect(button.x + 9f, button.center.y - 8f, 16f, 16f), icon, ScaleMode.ScaleToFit);
+			GUI.DrawTexture(new Rect(button.x + 9f, button.center.y - 10f, 20f, 20f), icon, ScaleMode.ScaleToFit);
 		}
 	}
 
@@ -2187,15 +2364,17 @@ public partial class AdminPanel : MonoBehaviour
 		return on;
 	}
 
-	private void Grid(int columns, (string name, Action run)[] buttons, string done, string[] pictures = null)
+	private void Grid(int columns, (string name, Action run)[] buttons, string done, string[] pictures = null, int chosen = -1)
 	{
-		float width = (window.width - 180f) / (float)columns - 6f;
 		for (int i = 0; i < buttons.Length; i += columns)
 		{
+			// Each row fills the panel, also a last row with fewer buttons in it.
+			int count = Math.Min(columns, buttons.Length - i);
+			float width = (window.width - 174f - 3f * (count - 1)) / count;
 			GUILayout.BeginHorizontal();
-			for (int j = i; j < Math.Min(i + columns, buttons.Length); j++)
+			for (int j = i; j < i + count; j++)
 			{
-				if (GUILayout.Button(Lang.T(buttons[j].name), GUILayout.Width(width)))
+				if (GUILayout.Button(Lang.T(buttons[j].name), j == chosen ? tabOn : skin.button, GUILayout.Width(width)))
 				{
 					buttons[j].run();
 					Say(Lang.T(buttons[j].name) + " " + Lang.T(done));
@@ -2217,12 +2396,12 @@ public partial class AdminPanel : MonoBehaviour
 		{
 			return;
 		}
-		if (current.f4Key.wasPressedThisFrame)
+		if (Hotkeys.Pressed(Hotkeys.Fly))
 		{
 			fly = !fly;
 			Say(fly ? "Fly on." : "Fly off.");
 		}
-		if (current.f3Key.wasPressedThisFrame)
+		if (Hotkeys.Pressed(Hotkeys.Teleport))
 		{
 			TeleportToAim();
 		}

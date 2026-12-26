@@ -128,6 +128,10 @@ public static class English
 			}
 			return filled;
 		}
+		if (key == "手柄")
+		{
+			return "Gamepad";
+		}
 		// "Goal > do this": the two halves are translated apart.
 		int arrow = key.LastIndexOf('>');
 		if (arrow > 0 && arrow < key.Length - 1)

@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace MyFirstMod;
 
@@ -15,12 +17,88 @@ public partial class AdminPanel
 
 	private float nextSay;
 
-	private GUIStyle wheelTopic, wheelTop, wheelReading, wheelDetail;
+	// A picture for each topic, in the order of Phrases.Groups.
+	private static readonly string[] TopicIcons = { "people", "backpack", "shield", "up", "crosshair", "eye", "person", "heart", "box", "info", "pin", "book", "keyboard", "globe", "code",
+		"save", "heart", "eye", "info", "crosshair", "people", "globe", "code", "save", "up", "keyboard", "box", "eye", "up", "eye", "book", "people", "person", "flag-zh", "shield", "globe", "heart", "eye", "shield", "book", "crosshair", "up", "heart" };
+
+	private static readonly string[] WheelIcons = { "crosshair", "heart", "backpack", "shield" };
+
+	// Cards on one page of the Learn tab.
+	private const int PageSize = 20;
+
+	private int wheelSet, wheelPage, pagedTopic;
+
+	// Starts on the greeting.
+	private bool wheelOpened;
+
+	private GUIStyle wheelTopicOn, wheelTabOn;
+
+	// The topic number that stands for the player's own words.
+	private const int Favorites = -1;
+
+	// What to answer the last thing someone said.
+	private const int ReplyTopic = -2;
+
+	// As many as the panel has room for.
+	private const int MostFavorites = 20;
+
+	private const string FavoritesKey = "MyFirstMod.Favorites";
+
+	// Kept by their Chinese, so they stay right if words are added to a topic.
+	private List<string> favorites;
+
+	private Phrase[] shownWords = new Phrase[0];
+
+	private void LoadFavorites()
+	{
+		if (favorites == null)
+		{
+			favorites = PlayerPrefs.GetString(FavoritesKey, "").Split('\n').Where(word => word.Length > 0).ToList();
+		}
+	}
+
+	private Phrase[] FavoriteWords()
+	{
+		var every = Phrases.All.SelectMany(topic => topic).ToArray();
+		return favorites.Select(word => every.Where(phrase => phrase.Chinese == word).Take(1)).SelectMany(found => found).ToArray();
+	}
+
+	private void ToggleFavorite(Phrase phrase)
+	{
+		if (!favorites.Remove(phrase.Chinese))
+		{
+			if (favorites.Count >= MostFavorites)
+			{
+				return;
+			}
+			favorites.Add(phrase.Chinese);
+		}
+		PlayerPrefs.SetString(FavoritesKey, string.Join("\n", favorites));
+		PlayerPrefs.Save();
+	}
+
+	private GUIStyle wheelTopic, wheelTop, wheelReading, wheelEnglish, wheelDetail;
 
 	private void UpdateCards()
 	{
 		Keyboard keys = Keyboard.current;
-		cardsOpen = keys != null && keys.f2Key.isPressed && !open;
+		// Without opening anything, for a room where nobody knows you yet. Always in Chinese.
+		if (!open && Hotkeys.Pressed(Hotkeys.Hello))
+		{
+			Send(Phrases.All[HelloTopic][0].Chinese, "zh-CN");
+		}
+		bool was = cardsOpen;
+		cardsOpen = keys != null && Hotkeys.Held(Hotkeys.Wheel) && !open;
+		// Just after someone spoke, the wheel opens on the answers.
+		if (cardsOpen && !was && HeardLately)
+		{
+			cardGroup = ReplyTopic;
+			wheelOpened = true;
+		}
+		else if (cardsOpen && !was && cardGroup == ReplyTopic)
+		{
+			cardGroup = HelloTopic;
+		}
 		if (!cardsOpen)
 		{
 			return;
@@ -28,28 +106,146 @@ public partial class AdminPanel
 		// The mouse points at the wheel instead of turning the view. Walking still works.
 		SemiFunc.CursorUnlock(0.1f);
 		SemiFunc.InputDisableAiming();
-		if (keys.f5Key.wasPressedThisFrame)
+		float turn = Mouse.current != null ? Mouse.current.scroll.ReadValue().y : 0f;
+		if (turn != 0f)
+		{
+			wheelPage += turn < 0f ? 1 : -1;
+		}
+		if (Hotkeys.Pressed(Hotkeys.Learn))
 		{
 			Learn((Settings.Target.Value + 1) % Targets.Length);
 		}
-		if (keys.f1Key.wasPressedThisFrame && cardIndex >= 0)
+		if (Hotkeys.Pressed(Hotkeys.Say) && cardIndex >= 0)
 		{
-			SayCard(Phrases.All[cardGroup][cardIndex]);
+			if (cardIndex < shownWords.Length)
+			{
+				SayCard(shownWords[cardIndex]);
+			}
 		}
 	}
 
 	private void SayCard(Phrase chosen)
 	{
+		// Say it in the language being learnt. What a newcomer says is meant for Chinese speakers.
+		// A reply goes in Chinese, or in English for someone learning English.
+		int target = cardGroup == ReplyTopic ? (LearningEnglish ? 1 : 0) : NewcomerWords.Contains(chosen.Chinese) ? 0 : Settings.Target.Value;
+		Send(target == 0 ? chosen.Chinese : target == 1 ? chosen.English : target >= 3 ? Balinese(chosen.English) ?? chosen.Indonesian : chosen.Indonesian, target == 0 ? "zh-CN" : "en-US");
+	}
+
+	private static readonly int HelloTopic = System.Array.IndexOf(Phrases.Groups, Phrases.Hello);
+
+	private static readonly HashSet<string> NewcomerWords = new HashSet<string>(
+		Phrases.All[HelloTopic].Concat(Phrases.All[System.Array.IndexOf(Phrases.Groups, Phrases.Lost)]).Select(word => word.Chinese));
+
+	private void Send(string message, string voice)
+	{
 		PlayerAvatar me = PlayerAvatar.instance;
-		if (!me || SemiFunc.MenuLevel() || Time.unscaledTime < nextSay)
+		// The lobby is a menu too, and that is where newcomers get asked who they are.
+		if (!me || (SemiFunc.MenuLevel() && !SemiFunc.IsMultiplayer()) || Time.unscaledTime < nextSay)
 		{
 			return;
 		}
 		// A pause between messages, so the chat is not flooded.
 		nextSay = Time.unscaledTime + 2f;
-		// Say it in the language being learnt.
-		int target = Settings.Target.Value;
-		me.ChatMessageSend(target == 0 ? chosen.Chinese : target == 1 ? chosen.English : target >= 3 ? Balinese(chosen.English) ?? chosen.Indonesian : chosen.Indonesian, target == 0 ? "zh-CN" : "en-US");
+		me.ChatMessageSend(message, voice);
+	}
+
+	// Where a word sits on its page.
+	private struct Place
+	{
+		public int word, column, row;
+		public bool wide;
+	}
+
+	// Rows of words on one page of the wheel.
+	private const int PageRows = 7;
+
+	private List<List<Place>> wheelLayout;
+
+	private (int, int, int, int, int) laidOut;
+
+	// A word too long for half the panel takes a whole row, so that none is cut off. A short
+	// word after it still fills the half that was left open.
+	private List<List<Place>> Layout(Phrase[] words)
+	{
+		var key = (cardGroup, Settings.Target.Value, Settings.Language.Value, favorites.Count, Phrases.Version + heardCount * 1000);
+		if (wheelLayout != null && key.Equals(laidOut))
+		{
+			return wheelLayout;
+		}
+		laidOut = key;
+		var places = new List<Place>();
+		int rows = 0, open = -1;
+		for (int i = 0; i < words.Length; i++)
+		{
+			var (top, reading, _) = CardText(words[i]);
+			bool wide = Wide(wheelTop, top) > 258f || Wide(wheelReading, reading) > 278f || Wide(wheelEnglish, words[i].English) > 278f;
+			if (wide)
+			{
+				places.Add(new Place { word = i, row = rows++, wide = true });
+			}
+			else if (open >= 0)
+			{
+				places.Add(new Place { word = i, row = open, column = 1 });
+				open = -1;
+			}
+			else
+			{
+				open = rows;
+				places.Add(new Place { word = i, row = rows++ });
+			}
+		}
+		wheelLayout = places.GroupBy(place => place.row / PageRows)
+			.Select(page => page.Select(place => { place.row %= PageRows; return place; }).ToList())
+			.ToList();
+		if (wheelLayout.Count == 0)
+		{
+			wheelLayout.Add(new List<Place>());
+		}
+		return wheelLayout;
+	}
+
+	private static float Wide(GUIStyle style, string text)
+	{
+		return style.CalcSize(new GUIContent(text)).x;
+	}
+
+	private readonly Dictionary<(GUIStyle, int), GUIStyle> fitted = new Dictionary<(GUIStyle, int), GUIStyle>();
+
+	// For the rare line that is too long even for a whole row: smaller, rather than cut.
+	private GUIStyle Fit(GUIStyle style, string text, float room)
+	{
+		float width = Wide(style, text);
+		if (width <= room)
+		{
+			return style;
+		}
+		int size = Mathf.FloorToInt(style.fontSize * room / width);
+		if (!fitted.TryGetValue((style, size), out GUIStyle smaller))
+		{
+			fitted[(style, size)] = smaller = new GUIStyle(style) { fontSize = size };
+		}
+		return smaller;
+	}
+
+	// Square and dark like the rest, in place of Unity's own button.
+	private bool PageButton(Rect area, string arrow, Vector2 mouse, Color lit)
+	{
+		Box(area, area.Contains(mouse) ? lit : Card, 0f);
+		GUI.Label(area, arrow, wheelDetail);
+		return GUI.Button(area, GUIContent.none, GUIStyle.none);
+	}
+
+	// The player's own topics come after the built-in ones and get the star.
+	private static string TopicIcon(int topic) => topic < TopicIcons.Length ? TopicIcons[topic] : "star";
+
+	private void TopicPicture(int topic, Rect area)
+	{
+		Texture2D icon = topic >= 0 ? IconPicture(TopicIcon(topic)) : null;
+		if (icon)
+		{
+			GUI.DrawTexture(area, icon, ScaleMode.ScaleToFit);
+		}
 	}
 
 	private void DrawCards()
@@ -60,50 +256,163 @@ public partial class AdminPanel
 		}
 		LearnStyles();
 		BuildTheme();
+		LoadFavorites();
+		if (!wheelOpened)
+		{
+			wheelOpened = true;
+			cardGroup = HelloTopic;
+		}
 		if (wheelTopic == null)
 		{
 			wheelTopic = new GUIStyle(meaning) { fontSize = 16, alignment = TextAnchor.MiddleCenter, wordWrap = true };
+			wheelTopic.alignment = TextAnchor.MiddleLeft;
+			wheelTopicOn = new GUIStyle(wheelTopic) { fontStyle = FontStyle.Bold };
+			wheelTopicOn.normal.textColor = wheelTopicOn.hover.textColor = Ink;
 			wheelTop = new GUIStyle(hanzi) { fontSize = 19, wordWrap = false, clipping = TextClipping.Clip };
 			wheelReading = new GUIStyle(pinyin) { fontSize = 13, wordWrap = false, clipping = TextClipping.Clip };
+			wheelEnglish = new GUIStyle(meaning) { fontSize = 12, wordWrap = false, clipping = TextClipping.Clip };
 			wheelDetail = new GUIStyle(meaning) { alignment = TextAnchor.MiddleCenter, wordWrap = true };
+			wheelTabOn = new GUIStyle(wheelDetail) { fontStyle = FontStyle.Bold };
+			wheelTabOn.normal.textColor = wheelTabOn.hover.textColor = Ink;
 		}
 		Matrix4x4 old = GUI.matrix;
-		float scale = Mathf.Min((float)Screen.width / 1400f, (float)Screen.height / 960f);
+		float scale = Mathf.Min((float)Screen.width / 1430f, (float)Screen.height / 960f);
 		GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 		Vector2 centre = new Vector2((float)Screen.width / scale / 2f, (float)Screen.height / scale / 2f);
 		Vector2 mouse = Event.current.mousePosition;
-		Color idle = new Color(0.08f, 0.09f, 0.11f, 0.92f);
-		Color lit = new Color(0.24f, 0.3f, 0.46f, 1f);
+		Color idle = new Color(0f, 0f, 0f, 0.72f);
+		Color lit = new Color(Accent.r, Accent.g, Accent.b, 0.3f);
 
-		// Topics, clockwise from the top.
-		int groups = Phrases.All.Length;
-		for (int i = 0; i < groups; i++)
+		// The panel keeps one size, so nothing moves about while you point. Topics stand in a
+		// column on each side of it, where they cannot run into it however many words it has.
+		const float wide = 640f, tall = 760f, step = 80f, side = 236f, gap = 14f;
+		Rect box = new Rect(centre.x - wide / 2f, centre.y - tall / 2f + 24f, wide, tall);
+
+		// Sets of topics. These are clicked, so passing over one does not change the wheel.
+		// The sets, then Favorites. Clicked, so the choice stays.
+		int tabs = Phrases.Wheels.Length + 1;
+		float each = (wide - 4f * (tabs - 1)) / tabs;
+		for (int set = 0; set < tabs; set++)
 		{
-			float angle = i * Mathf.PI * 2f / groups;
-			Rect spot = new Rect(centre.x + Mathf.Sin(angle) * 570f - 105f, centre.y - Mathf.Cos(angle) * 435f - 27f, 210f, 54f);
+			bool starred = set == Phrases.Wheels.Length;
+			Rect tab = new Rect(box.x + set * (each + 4f), box.y - 46f, each, 42f);
+			bool on = starred ? cardGroup == Favorites : cardGroup != Favorites && set == wheelSet;
+			Box(tab, on ? Accent : tab.Contains(mouse) ? lit : idle, 0f);
+			string label = starred ? $"{Lang.T("Favorites")} {favorites.Count}" : Lang.T(Phrases.Wheels[set]);
+			GUIStyle style = on ? wheelTabOn : wheelDetail;
+			GUI.Label(tab, label, style);
+			// Just left of the centred name.
+			Texture2D picture = IconPicture(starred ? "star" : WheelIcons[set]);
+			if (picture)
+			{
+				float left = tab.center.x - style.CalcSize(new GUIContent(label)).x / 2f - 30f;
+				GUI.DrawTexture(new Rect(left, tab.center.y - 11f, 22f, 22f), picture, ScaleMode.ScaleToFit);
+			}
+			if (GUI.Button(tab, GUIContent.none, GUIStyle.none))
+			{
+				wheelSet = starred ? wheelSet : set;
+				cardGroup = starred ? Favorites : Phrases.Topics(set)[0];
+			}
+		}
+
+		// A topic of the player's own may be gone after a reload.
+		if (cardGroup >= Phrases.Groups.Length)
+		{
+			cardGroup = HelloTopic;
+		}
+		int[] topics = Phrases.Topics(wheelSet);
+		if (cardGroup >= 0 && Phrases.WheelOf[cardGroup] != wheelSet)
+		{
+			cardGroup = topics[0];
+		}
+		int half = (topics.Length + 1) / 2;
+		// Closer together when there are too many to fit beside the words.
+		float apart = Mathf.Min(58f, box.height / half);
+		for (int spotIndex = 0; spotIndex < topics.Length && cardGroup != Favorites; spotIndex++)
+		{
+			int i = topics[spotIndex];
+			bool left = spotIndex < half;
+			Rect spot = new Rect(left ? box.x - gap - side : box.xMax + gap, box.y + (spotIndex % half) * apart, side, apart - 4f);
 			if (spot.Contains(mouse))
 			{
 				cardGroup = i;
 			}
-			Box(spot, i == cardGroup ? lit : idle, 16f);
-			GUI.Label(spot, Lang.T(Phrases.Groups[i]), wheelTopic);
+			bool chosen = i == cardGroup;
+			Box(spot, chosen ? Accent : idle, 0f);
+			// Dark behind the picture, so it shows on the orange too.
+			Box(new Rect(spot.x + 6f, spot.y + 6f, 42f, 42f), new Color(0f, 0f, 0f, chosen ? 0.75f : 0.45f), 0f);
+			TopicPicture(i, new Rect(spot.x + 13f, spot.y + 13f, 28f, 28f));
+			GUI.Label(new Rect(spot.x + 56f, spot.y, spot.width - 60f, spot.height), Lang.T(Phrases.Groups[i]), chosen ? wheelTopicOn : wheelTopic);
 		}
 
 		// The words of the topic, in two columns in the middle.
-		Phrase[] list = Phrases.All[cardGroup];
-		Rect box = new Rect(centre.x - 260f, centre.y - 325f, 520f, 650f);
+		Phrase[] list = shownWords = cardGroup == ReplyTopic ? Replies() : cardGroup == Favorites ? FavoriteWords() : Phrases.All[cardGroup];
+		if (cardGroup != pagedTopic)
+		{
+			pagedTopic = cardGroup;
+			wheelPage = 0;
+		}
+		List<List<Place>> layout = Layout(list);
+		int pages = layout.Count;
+		wheelPage = Mathf.Clamp(wheelPage, 0, pages - 1);
+		List<Place> places = layout[wheelPage];
+		// What is on show, which is also what the say key points into.
+		list = shownWords = places.Select(place => list[place.word]).ToArray();
+		int rows = PageRows;
 		Box(box, idle, 14f);
-		GUI.Label(new Rect(box.x + 12f, box.y + 8f, 496f, 28f), $"{Lang.T(Phrases.Groups[cardGroup])}   ·   {Lang.T(Targets[Settings.Target.Value])}", wheelDetail);
-		int rows = (list.Length + 1) / 2;
+		GUI.Label(new Rect(box.x + 12f, box.y + 8f, wide - 24f, 28f), $"{(cardGroup == ReplyTopic ? Lang.F("Reply to {0}", heard.name) : Lang.T(cardGroup == Favorites ? "Favorites" : Phrases.Groups[cardGroup]))}   ·   {Lang.T(Targets[Settings.Target.Value])}", wheelDetail);
+		Texture2D star = IconPicture("star");
+		if (list.Length == 0)
+		{
+			GUI.Label(new Rect(box.x + 12f, box.y + 46f, wide - 24f, 50f), Lang.T("Click the star on a word to keep it here."), wheelDetail);
+		}
+		TopicPicture(cardGroup, new Rect(box.x + 14f, box.y + 9f, 26f, 26f));
+		Box(new Rect(box.x, box.y, box.width, 3f), Accent, 0f);
+		if (pages > 1)
+		{
+			float y = box.y + 46f + rows * step;
+			if (PageButton(new Rect(centre.x - 130f, y, 70f, 30f), "<", mouse, lit))
+			{
+				wheelPage = (wheelPage + pages - 1) % pages;
+			}
+			GUI.Label(new Rect(centre.x - 55f, y, 110f, 30f), $"{wheelPage + 1} / {pages}", wheelDetail);
+			if (PageButton(new Rect(centre.x + 60f, y, 70f, 30f), ">", mouse, lit))
+			{
+				wheelPage = (wheelPage + 1) % pages;
+			}
+		}
 		cardIndex = -1;
 		for (int i = 0; i < list.Length; i++)
 		{
-			Rect card = new Rect(box.x + 8f + (i / rows) * 254f, box.y + 42f + (i % rows) * 51f, 250f, 48f);
+			Rect card = new Rect(box.x + 8f + places[i].column * 318f, box.y + 46f + places[i].row * step, places[i].wide ? 624f : 306f, step - 10f);
 			bool over = card.Contains(mouse);
-			Box(card, over ? lit : new Color(0.13f, 0.14f, 0.18f, 1f), 8f);
+			Box(card, over ? lit : Card, 0f);
+			if (over)
+			{
+				Box(new Rect(card.x, card.y, 4f, card.height), Accent, 0f);
+			}
 			var (top, reading, _) = CardText(list[i]);
-			Headline(new Rect(card.x + 8f, card.y + 2f, 236f, 26f), top, wheelTop, list[i].English);
-			GUI.Label(new Rect(card.x + 8f, card.y + 28f, 236f, 18f), reading, wheelReading);
+			// The star comes first, so a click on it does not also say the word.
+			Rect keep = new Rect(card.xMax - 32f, card.y + 8f, 26f, 26f);
+			bool kept = favorites.Contains(list[i].Chinese);
+			if (GUI.Button(keep, GUIContent.none, GUIStyle.none))
+			{
+				ToggleFavorite(list[i]);
+			}
+			if (star && (kept || over))
+			{
+				Color tint = GUI.color;
+				GUI.color = kept ? Color.white : new Color(1f, 1f, 1f, 0.35f);
+				GUI.DrawTexture(new Rect(keep.x + 4f, keep.y + 4f, 18f, 18f), star, ScaleMode.ScaleToFit);
+				GUI.color = tint;
+			}
+			Headline(new Rect(card.x + 14f, card.y + 7f, card.width - 48f, 24f), top, Fit(wheelTop, top, card.width - 48f), list[i].English);
+			GUI.Label(new Rect(card.x + 14f, card.y + 32f, card.width - 28f, 17f), reading, Fit(wheelReading, reading, card.width - 28f));
+			// Not repeated when the card already shows the English.
+			if (top != list[i].English && !reading.StartsWith("EN "))
+			{
+				GUI.Label(new Rect(card.x + 14f, card.y + 50f, card.width - 28f, 17f), list[i].English, Fit(wheelEnglish, list[i].English, card.width - 28f));
+			}
 			if (over)
 			{
 				cardIndex = i;
@@ -115,12 +424,12 @@ public partial class AdminPanel
 		}
 
 		// The whole of the pointed word, which may not fit its button.
-		if (cardIndex >= 0)
+		if (cardIndex >= 0 && cardIndex < list.Length)
 		{
 			var (top, reading, rest) = CardText(list[cardIndex]);
-			GUI.Label(new Rect(box.x + 12f, box.yMax - 86f, 496f, 52f), top == reading ? $"{reading}\n{rest}" : $"{top}   {reading}\n{rest}", wheelDetail);
+			GUI.Label(new Rect(box.x + 12f, box.yMax - 108f, wide - 24f, 72f), top == reading ? $"{reading}\n{rest}" : $"{top}   {reading}\n{rest}", wheelDetail);
 		}
-		GUI.Label(new Rect(box.x + 12f, box.yMax - 30f, 496f, 24f), Lang.T("Hold F2 · point at a topic · click a word to say it · F5 language"), wheelDetail);
+		GUI.Label(new Rect(box.x + 12f, box.yMax - 30f, wide - 24f, 24f), Lang.T("Hold F2 · point at a topic · click a word to say it · F5 language"), wheelDetail);
 		GUI.matrix = old;
 	}
 }

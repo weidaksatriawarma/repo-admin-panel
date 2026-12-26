@@ -1,3 +1,8 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+
 namespace MyFirstMod;
 
 public readonly struct Phrase
@@ -13,15 +18,19 @@ public readonly struct Phrase
 	}
 }
 
-// Words and sentences for the Learn tab. To add one: Chinese, pinyin, English, Indonesian.
+// Words and sentences for the Learn tab and the word wheel. To add one, put a line in words.txt:
+// topic, wheel, Chinese, pinyin, English and Indonesian, with a tab between each.
 public static class Phrases
 {
-	public static readonly string[] Groups =
+	// The word wheel and the Learn tab show one of these sets of topics at a time.
+	public static readonly string[] Wheels = { "Game", "Life", "Business", "Rude" };
+
+	private static readonly string[] BuiltInGroups =
 	{
 		"Playing together", "Loot and carrying", "Monsters and danger", "Reactions", "In the game", "Greetings", "About me", "Feelings", "Food and drink", "Time and numbers", "Places and travel", "Work and study", "Chatting online", "Everyday", "Panel words"
 	};
 
-	public static readonly Phrase[][] All =
+	private static readonly Phrase[][] BuiltIn =
 	{
 		new[]
 		{
@@ -239,4 +248,85 @@ public static class Phrases
 			new Phrase("关闭", "guān bì", "close", "tutup")
 		}
 	};
+
+	public static string[] Groups { get; private set; }
+
+	public static Phrase[][] All { get; private set; }
+
+	// The set each topic belongs to, as a place in Wheels.
+	public static int[] WheelOf { get; private set; }
+
+	// How many of the words are the player's own, and a number that changes on each load.
+	public static int Own { get; private set; }
+
+	public static int Version { get; private set; }
+
+	static Phrases()
+	{
+		Load();
+	}
+
+	// The built-in words first, so their topics keep their places, then the player's own.
+	public static void Load()
+	{
+		var names = BuiltInGroups.ToList();
+		var words = BuiltIn.Select(list => list.ToList()).ToList();
+		var wheels = new Dictionary<string, string>();
+		using (Stream stream = typeof(Phrases).Assembly.GetManifestResourceStream("MyFirstMod.words.txt"))
+		using (var reader = new StreamReader(stream, Encoding.UTF8))
+		{
+			string line;
+			while ((line = reader.ReadLine()) != null)
+			{
+				string[] parts = line.Split('\t');
+				if (parts.Length != 6)
+				{
+					continue;
+				}
+				if (!names.Contains(parts[0]))
+				{
+					names.Add(parts[0]);
+					words.Add(new List<Phrase>());
+				}
+				wheels[parts[0]] = parts[1];
+				words[names.IndexOf(parts[0])].Add(new Phrase(parts[2], parts[3], parts[4], parts[5]));
+			}
+		}
+		var known = new HashSet<string>(words.SelectMany(list => list).Select(word => word.Chinese));
+		int own = 0;
+		foreach (var topic in UserWords.Load())
+		{
+			var fresh = topic.phrases.Where(word => known.Add(word.zh)).Select(word => new Phrase(word.zh, word.pinyin, word.en, word.id)).ToList();
+			if (fresh.Count == 0)
+			{
+				continue;
+			}
+			if (!names.Contains(topic.topic))
+			{
+				names.Add(topic.topic);
+				words.Add(new List<Phrase>());
+				wheels[topic.topic] = Wheels.Contains(topic.wheel) ? topic.wheel : "Life";
+			}
+			words[names.IndexOf(topic.topic)].AddRange(fresh);
+			own += fresh.Count;
+		}
+		Own = own;
+		Version++;
+		Groups = names.ToArray();
+		All = words.Select(list => list.ToArray()).ToArray();
+		// A topic the file does not name, such as the panel's own words, goes with daily life.
+		WheelOf = names.Select(name => wheels.TryGetValue(name, out string wheel) ? System.Array.IndexOf(Wheels, wheel) : 1).ToArray();
+	}
+
+	// For joining a room of strangers. The first line has a shortcut key of its own.
+	public const string Hello = "Say hello first";
+
+	// For when you cannot follow what they say. These and the greetings are always sent in Chinese.
+	public const string Lost = "When I'm lost";
+
+	public static int[] Topics(int wheel)
+	{
+		// What a newcomer needs leads its wheel: the greeting, then what to say when stuck.
+		return Enumerable.Range(0, Groups.Length).Where(i => WheelOf[i] == wheel).OrderBy(i => Groups[i] == Hello ? 0 : Groups[i] == Lost || Groups[i] == "My company" ? 1 : 2).ToArray();
+	}
 }

@@ -12,3 +12,14 @@ obj/
 .vs/
 .vscode/
 *.user
+
+# Secrets and personal files
+*.key
+.env
+.env.*
+
+# Logs, packages and exports
+*.log
+*.zip
+my-words-export.json
+__pycache__/

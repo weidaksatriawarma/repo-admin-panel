@@ -1,0 +1,906 @@
+{
+ "format": "dewata-lingo-words",
+ "version": 1,
+ "topics": [
+  {
+   "topic": "HSK 1",
+   "wheel": "Life",
+   "phrases": [
+    {
+     "zh": "爱",
+     "pinyin": "ài",
+     "en": "love",
+     "id": "cinta"
+    },
+    {
+     "zh": "八",
+     "pinyin": "bā",
+     "en": "eight",
+     "id": "delapan"
+    },
+    {
+     "zh": "爸爸",
+     "pinyin": "bàba",
+     "en": "dad",
+     "id": "ayah"
+    },
+    {
+     "zh": "杯子",
+     "pinyin": "bēizi",
+     "en": "cup",
+     "id": "gelas"
+    },
+    {
+     "zh": "北京",
+     "pinyin": "Běijīng",
+     "en": "Beijing",
+     "id": "Beijing"
+    },
+    {
+     "zh": "本",
+     "pinyin": "běn",
+     "en": "measure word for books",
+     "id": "buah (buku)"
+    },
+    {
+     "zh": "不客气",
+     "pinyin": "bú kèqi",
+     "en": "you're welcome",
+     "id": "sama-sama"
+    },
+    {
+     "zh": "不",
+     "pinyin": "bù",
+     "en": "not",
+     "id": "tidak"
+    },
+    {
+     "zh": "菜",
+     "pinyin": "cài",
+     "en": "dish",
+     "id": "masakan"
+    },
+    {
+     "zh": "茶",
+     "pinyin": "chá",
+     "en": "tea",
+     "id": "teh"
+    },
+    {
+     "zh": "吃",
+     "pinyin": "chī",
+     "en": "eat",
+     "id": "makan"
+    },
+    {
+     "zh": "出租车",
+     "pinyin": "chūzūchē",
+     "en": "taxi",
+     "id": "taksi"
+    },
+    {
+     "zh": "打电话",
+     "pinyin": "dǎ diànhuà",
+     "en": "make a call",
+     "id": "menelepon"
+    },
+    {
+     "zh": "大",
+     "pinyin": "dà",
+     "en": "big",
+     "id": "besar"
+    },
+    {
+     "zh": "的",
+     "pinyin": "de",
+     "en": "possessive particle",
+     "id": "punya"
+    },
+    {
+     "zh": "点",
+     "pinyin": "diǎn",
+     "en": "o'clock",
+     "id": "jam/pukul"
+    },
+    {
+     "zh": "电脑",
+     "pinyin": "diànnǎo",
+     "en": "computer",
+     "id": "komputer"
+    },
+    {
+     "zh": "电视",
+     "pinyin": "diànshì",
+     "en": "television",
+     "id": "televisi"
+    },
+    {
+     "zh": "电影",
+     "pinyin": "diànyǐng",
+     "en": "movie",
+     "id": "film"
+    },
+    {
+     "zh": "东西",
+     "pinyin": "dōngxi",
+     "en": "thing",
+     "id": "barang"
+    },
+    {
+     "zh": "都",
+     "pinyin": "dōu",
+     "en": "all",
+     "id": "semua"
+    },
+    {
+     "zh": "读",
+     "pinyin": "dú",
+     "en": "read",
+     "id": "baca"
+    },
+    {
+     "zh": "对不起",
+     "pinyin": "duìbuqǐ",
+     "en": "sorry",
+     "id": "maaf"
+    },
+    {
+     "zh": "多",
+     "pinyin": "duō",
+     "en": "many",
+     "id": "banyak"
+    },
+    {
+     "zh": "多少",
+     "pinyin": "duōshao",
+     "en": "how much",
+     "id": "berapa"
+    },
+    {
+     "zh": "儿子",
+     "pinyin": "érzi",
+     "en": "son",
+     "id": "anak laki-laki"
+    },
+    {
+     "zh": "二",
+     "pinyin": "èr",
+     "en": "two",
+     "id": "dua"
+    },
+    {
+     "zh": "饭店",
+     "pinyin": "fàndiàn",
+     "en": "restaurant",
+     "id": "restoran"
+    },
+    {
+     "zh": "飞机",
+     "pinyin": "fēijī",
+     "en": "airplane",
+     "id": "pesawat"
+    },
+    {
+     "zh": "分钟",
+     "pinyin": "fēnzhōng",
+     "en": "minute",
+     "id": "menit"
+    },
+    {
+     "zh": "高兴",
+     "pinyin": "gāoxìng",
+     "en": "happy",
+     "id": "senang"
+    },
+    {
+     "zh": "个",
+     "pinyin": "gè",
+     "en": "general measure word",
+     "id": "buah"
+    },
+    {
+     "zh": "工作",
+     "pinyin": "gōngzuò",
+     "en": "work",
+     "id": "kerja"
+    },
+    {
+     "zh": "狗",
+     "pinyin": "gǒu",
+     "en": "dog",
+     "id": "anjing"
+    },
+    {
+     "zh": "汉语",
+     "pinyin": "Hànyǔ",
+     "en": "Chinese language",
+     "id": "bahasa Mandarin"
+    },
+    {
+     "zh": "好",
+     "pinyin": "hǎo",
+     "en": "good",
+     "id": "bagus"
+    },
+    {
+     "zh": "号",
+     "pinyin": "hào",
+     "en": "number / date",
+     "id": "nomor / tanggal"
+    },
+    {
+     "zh": "喝",
+     "pinyin": "hē",
+     "en": "drink",
+     "id": "minum"
+    },
+    {
+     "zh": "和",
+     "pinyin": "hé",
+     "en": "and",
+     "id": "dan"
+    },
+    {
+     "zh": "很",
+     "pinyin": "hěn",
+     "en": "very",
+     "id": "sangat"
+    },
+    {
+     "zh": "后面",
+     "pinyin": "hòumiàn",
+     "en": "behind",
+     "id": "belakang"
+    },
+    {
+     "zh": "回",
+     "pinyin": "huí",
+     "en": "go back",
+     "id": "kembali"
+    },
+    {
+     "zh": "会",
+     "pinyin": "huì",
+     "en": "can",
+     "id": "bisa"
+    },
+    {
+     "zh": "几",
+     "pinyin": "jǐ",
+     "en": "how many",
+     "id": "berapa"
+    },
+    {
+     "zh": "家",
+     "pinyin": "jiā",
+     "en": "home",
+     "id": "rumah"
+    },
+    {
+     "zh": "叫",
+     "pinyin": "jiào",
+     "en": "be called",
+     "id": "bernama"
+    },
+    {
+     "zh": "今天",
+     "pinyin": "jīntiān",
+     "en": "today",
+     "id": "hari ini"
+    },
+    {
+     "zh": "九",
+     "pinyin": "jiǔ",
+     "en": "nine",
+     "id": "sembilan"
+    },
+    {
+     "zh": "开",
+     "pinyin": "kāi",
+     "en": "open",
+     "id": "buka"
+    },
+    {
+     "zh": "看",
+     "pinyin": "kàn",
+     "en": "look",
+     "id": "lihat"
+    },
+    {
+     "zh": "看见",
+     "pinyin": "kànjiàn",
+     "en": "see",
+     "id": "melihat"
+    },
+    {
+     "zh": "块",
+     "pinyin": "kuài",
+     "en": "yuan / piece",
+     "id": "yuan / potong"
+    },
+    {
+     "zh": "来",
+     "pinyin": "lái",
+     "en": "come",
+     "id": "datang"
+    },
+    {
+     "zh": "老师",
+     "pinyin": "lǎoshī",
+     "en": "teacher",
+     "id": "guru"
+    },
+    {
+     "zh": "了",
+     "pinyin": "le",
+     "en": "completed action particle",
+     "id": "sudah"
+    },
+    {
+     "zh": "冷",
+     "pinyin": "lěng",
+     "en": "cold",
+     "id": "dingin"
+    },
+    {
+     "zh": "里",
+     "pinyin": "lǐ",
+     "en": "inside",
+     "id": "di dalam"
+    },
+    {
+     "zh": "六",
+     "pinyin": "liù",
+     "en": "six",
+     "id": "enam"
+    },
+    {
+     "zh": "妈妈",
+     "pinyin": "māma",
+     "en": "mom",
+     "id": "ibu"
+    },
+    {
+     "zh": "吗",
+     "pinyin": "ma",
+     "en": "question particle",
+     "id": "kah"
+    },
+    {
+     "zh": "买",
+     "pinyin": "mǎi",
+     "en": "buy",
+     "id": "beli"
+    },
+    {
+     "zh": "猫",
+     "pinyin": "māo",
+     "en": "cat",
+     "id": "kucing"
+    },
+    {
+     "zh": "没关系",
+     "pinyin": "méi guānxi",
+     "en": "it's okay",
+     "id": "tidak apa-apa"
+    },
+    {
+     "zh": "没有",
+     "pinyin": "méiyǒu",
+     "en": "don't have",
+     "id": "tidak ada"
+    },
+    {
+     "zh": "米饭",
+     "pinyin": "mǐfàn",
+     "en": "rice",
+     "id": "nasi"
+    },
+    {
+     "zh": "名字",
+     "pinyin": "míngzi",
+     "en": "name",
+     "id": "nama"
+    },
+    {
+     "zh": "明天",
+     "pinyin": "míngtiān",
+     "en": "tomorrow",
+     "id": "besok"
+    },
+    {
+     "zh": "哪",
+     "pinyin": "nǎ",
+     "en": "which",
+     "id": "yang mana"
+    },
+    {
+     "zh": "哪儿",
+     "pinyin": "nǎr",
+     "en": "where",
+     "id": "di mana"
+    },
+    {
+     "zh": "那",
+     "pinyin": "nà",
+     "en": "that",
+     "id": "itu"
+    },
+    {
+     "zh": "呢",
+     "pinyin": "ne",
+     "en": "and you?",
+     "id": "kalau kamu?"
+    },
+    {
+     "zh": "能",
+     "pinyin": "néng",
+     "en": "able to",
+     "id": "mampu"
+    },
+    {
+     "zh": "你",
+     "pinyin": "nǐ",
+     "en": "you",
+     "id": "kamu"
+    },
+    {
+     "zh": "年",
+     "pinyin": "nián",
+     "en": "year",
+     "id": "tahun"
+    },
+    {
+     "zh": "女儿",
+     "pinyin": "nǚ'ér",
+     "en": "daughter",
+     "id": "anak perempuan"
+    },
+    {
+     "zh": "朋友",
+     "pinyin": "péngyou",
+     "en": "friend",
+     "id": "teman"
+    },
+    {
+     "zh": "漂亮",
+     "pinyin": "piàoliang",
+     "en": "pretty",
+     "id": "cantik"
+    },
+    {
+     "zh": "苹果",
+     "pinyin": "píngguǒ",
+     "en": "apple",
+     "id": "apel"
+    },
+    {
+     "zh": "七",
+     "pinyin": "qī",
+     "en": "seven",
+     "id": "tujuh"
+    },
+    {
+     "zh": "前面",
+     "pinyin": "qiánmiàn",
+     "en": "in front",
+     "id": "depan"
+    },
+    {
+     "zh": "钱",
+     "pinyin": "qián",
+     "en": "money",
+     "id": "uang"
+    },
+    {
+     "zh": "请",
+     "pinyin": "qǐng",
+     "en": "please",
+     "id": "tolong/silakan"
+    },
+    {
+     "zh": "去",
+     "pinyin": "qù",
+     "en": "go",
+     "id": "pergi"
+    },
+    {
+     "zh": "热",
+     "pinyin": "rè",
+     "en": "hot",
+     "id": "panas"
+    },
+    {
+     "zh": "人",
+     "pinyin": "rén",
+     "en": "person",
+     "id": "orang"
+    },
+    {
+     "zh": "认识",
+     "pinyin": "rènshi",
+     "en": "know (someone)",
+     "id": "kenal"
+    },
+    {
+     "zh": "三",
+     "pinyin": "sān",
+     "en": "three",
+     "id": "tiga"
+    },
+    {
+     "zh": "商店",
+     "pinyin": "shāngdiàn",
+     "en": "shop",
+     "id": "toko"
+    },
+    {
+     "zh": "上",
+     "pinyin": "shàng",
+     "en": "up",
+     "id": "atas"
+    },
+    {
+     "zh": "上午",
+     "pinyin": "shàngwǔ",
+     "en": "morning",
+     "id": "pagi"
+    },
+    {
+     "zh": "少",
+     "pinyin": "shǎo",
+     "en": "few",
+     "id": "sedikit"
+    },
+    {
+     "zh": "谁",
+     "pinyin": "shéi",
+     "en": "who",
+     "id": "siapa"
+    },
+    {
+     "zh": "什么",
+     "pinyin": "shénme",
+     "en": "what",
+     "id": "apa"
+    },
+    {
+     "zh": "十",
+     "pinyin": "shí",
+     "en": "ten",
+     "id": "sepuluh"
+    },
+    {
+     "zh": "时候",
+     "pinyin": "shíhou",
+     "en": "time",
+     "id": "waktu"
+    },
+    {
+     "zh": "是",
+     "pinyin": "shì",
+     "en": "to be",
+     "id": "adalah"
+    },
+    {
+     "zh": "书",
+     "pinyin": "shū",
+     "en": "book",
+     "id": "buku"
+    },
+    {
+     "zh": "水",
+     "pinyin": "shuǐ",
+     "en": "water",
+     "id": "air"
+    },
+    {
+     "zh": "水果",
+     "pinyin": "shuǐguǒ",
+     "en": "fruit",
+     "id": "buah"
+    },
+    {
+     "zh": "睡觉",
+     "pinyin": "shuìjiào",
+     "en": "sleep",
+     "id": "tidur"
+    },
+    {
+     "zh": "说",
+     "pinyin": "shuō",
+     "en": "speak",
+     "id": "bicara"
+    },
+    {
+     "zh": "四",
+     "pinyin": "sì",
+     "en": "four",
+     "id": "empat"
+    },
+    {
+     "zh": "岁",
+     "pinyin": "suì",
+     "en": "years old",
+     "id": "umur (tahun)"
+    },
+    {
+     "zh": "他",
+     "pinyin": "tā",
+     "en": "he",
+     "id": "dia (laki-laki)"
+    },
+    {
+     "zh": "她",
+     "pinyin": "tā",
+     "en": "she",
+     "id": "dia (perempuan)"
+    },
+    {
+     "zh": "太",
+     "pinyin": "tài",
+     "en": "too",
+     "id": "terlalu"
+    },
+    {
+     "zh": "天气",
+     "pinyin": "tiānqì",
+     "en": "weather",
+     "id": "cuaca"
+    },
+    {
+     "zh": "听",
+     "pinyin": "tīng",
+     "en": "listen",
+     "id": "dengar"
+    },
+    {
+     "zh": "同学",
+     "pinyin": "tóngxué",
+     "en": "classmate",
+     "id": "teman sekelas"
+    },
+    {
+     "zh": "喂",
+     "pinyin": "wèi",
+     "en": "hello (phone)",
+     "id": "halo (telepon)"
+    },
+    {
+     "zh": "我",
+     "pinyin": "wǒ",
+     "en": "I",
+     "id": "aku"
+    },
+    {
+     "zh": "我们",
+     "pinyin": "wǒmen",
+     "en": "we",
+     "id": "kita"
+    },
+    {
+     "zh": "五",
+     "pinyin": "wǔ",
+     "en": "five",
+     "id": "lima"
+    },
+    {
+     "zh": "喜欢",
+     "pinyin": "xǐhuan",
+     "en": "like",
+     "id": "suka"
+    },
+    {
+     "zh": "下",
+     "pinyin": "xià",
+     "en": "down",
+     "id": "bawah"
+    },
+    {
+     "zh": "下午",
+     "pinyin": "xiàwǔ",
+     "en": "afternoon",
+     "id": "sore"
+    },
+    {
+     "zh": "下雨",
+     "pinyin": "xià yǔ",
+     "en": "rain",
+     "id": "hujan"
+    },
+    {
+     "zh": "先生",
+     "pinyin": "xiānsheng",
+     "en": "Mr.",
+     "id": "Tuan"
+    },
+    {
+     "zh": "现在",
+     "pinyin": "xiànzài",
+     "en": "now",
+     "id": "sekarang"
+    },
+    {
+     "zh": "想",
+     "pinyin": "xiǎng",
+     "en": "want/think",
+     "id": "ingin/pikir"
+    },
+    {
+     "zh": "小",
+     "pinyin": "xiǎo",
+     "en": "small",
+     "id": "kecil"
+    },
+    {
+     "zh": "小姐",
+     "pinyin": "xiǎojiě",
+     "en": "Miss",
+     "id": "Nona"
+    },
+    {
+     "zh": "些",
+     "pinyin": "xiē",
+     "en": "some",
+     "id": "beberapa"
+    },
+    {
+     "zh": "写",
+     "pinyin": "xiě",
+     "en": "write",
+     "id": "tulis"
+    },
+    {
+     "zh": "谢谢",
+     "pinyin": "xièxie",
+     "en": "thanks",
+     "id": "terima kasih"
+    },
+    {
+     "zh": "星期",
+     "pinyin": "xīngqī",
+     "en": "week",
+     "id": "minggu"
+    },
+    {
+     "zh": "学生",
+     "pinyin": "xuésheng",
+     "en": "student",
+     "id": "murid"
+    },
+    {
+     "zh": "学习",
+     "pinyin": "xuéxí",
+     "en": "study",
+     "id": "belajar"
+    },
+    {
+     "zh": "学校",
+     "pinyin": "xuéxiào",
+     "en": "school",
+     "id": "sekolah"
+    },
+    {
+     "zh": "一",
+     "pinyin": "yī",
+     "en": "one",
+     "id": "satu"
+    },
+    {
+     "zh": "衣服",
+     "pinyin": "yīfu",
+     "en": "clothes",
+     "id": "baju"
+    },
+    {
+     "zh": "医生",
+     "pinyin": "yīshēng",
+     "en": "doctor",
+     "id": "dokter"
+    },
+    {
+     "zh": "医院",
+     "pinyin": "yīyuàn",
+     "en": "hospital",
+     "id": "rumah sakit"
+    },
+    {
+     "zh": "椅子",
+     "pinyin": "yǐzi",
+     "en": "chair",
+     "id": "kursi"
+    },
+    {
+     "zh": "有",
+     "pinyin": "yǒu",
+     "en": "have",
+     "id": "punya/ada"
+    },
+    {
+     "zh": "月",
+     "pinyin": "yuè",
+     "en": "month",
+     "id": "bulan"
+    },
+    {
+     "zh": "再见",
+     "pinyin": "zàijiàn",
+     "en": "goodbye",
+     "id": "sampai jumpa"
+    },
+    {
+     "zh": "在",
+     "pinyin": "zài",
+     "en": "at",
+     "id": "di"
+    },
+    {
+     "zh": "怎么",
+     "pinyin": "zěnme",
+     "en": "how",
+     "id": "bagaimana"
+    },
+    {
+     "zh": "怎么样",
+     "pinyin": "zěnmeyàng",
+     "en": "how is it",
+     "id": "gimana"
+    },
+    {
+     "zh": "这",
+     "pinyin": "zhè",
+     "en": "this",
+     "id": "ini"
+    },
+    {
+     "zh": "中国",
+     "pinyin": "Zhōngguó",
+     "en": "China",
+     "id": "Tiongkok"
+    },
+    {
+     "zh": "中午",
+     "pinyin": "zhōngwǔ",
+     "en": "noon",
+     "id": "siang"
+    },
+    {
+     "zh": "住",
+     "pinyin": "zhù",
+     "en": "live",
+     "id": "tinggal"
+    },
+    {
+     "zh": "桌子",
+     "pinyin": "zhuōzi",
+     "en": "table",
+     "id": "meja"
+    },
+    {
+     "zh": "字",
+     "pinyin": "zì",
+     "en": "character",
+     "id": "huruf"
+    },
+    {
+     "zh": "昨天",
+     "pinyin": "zuótiān",
+     "en": "yesterday",
+     "id": "kemarin"
+    },
+    {
+     "zh": "坐",
+     "pinyin": "zuò",
+     "en": "sit",
+     "id": "duduk"
+    },
+    {
+     "zh": "做",
+     "pinyin": "zuò",
+     "en": "do",
+     "id": "melakukan"
+    }
+   ]
+  }
+ ]
+}

@@ -106,7 +106,8 @@ public partial class AdminPanel
 		{
 			return;
 		}
-		items = new Dictionary<string, Phrase>();
+		// The game is not consistent with capitals, such as "Item Leaf blower".
+		items = new Dictionary<string, Phrase>(System.StringComparer.OrdinalIgnoreCase);
 		using Stream stream = typeof(AdminPanel).Assembly.GetManifestResourceStream("MyFirstMod.items.txt");
 		if (stream == null)
 		{
@@ -145,7 +146,9 @@ public partial class AdminPanel
 		}
 		if (grabber.grabbed && (bool)grabber.grabbedPhysGrabObject)
 		{
-			item = NameOf(grabber.grabbedPhysGrabObject);
+			PhysGrabObject held = grabber.grabbedPhysGrabObject;
+			// Doors and furniture can be pulled too.
+			item = NameOf(held) ?? (IsPlayer(held) ? null : ThingNamed(held.transform));
 			return;
 		}
 		Transform eye = grabber.playerCamera.transform;
@@ -354,6 +357,11 @@ public partial class AdminPanel
 				}
 			}
 		}
+		// Some doors are not called one. Whatever swings on a hinge and has no other name is a door.
+		if (seenAt.GetComponentInParent<PhysGrabHinge>())
+		{
+			return ThingWord("door");
+		}
 		if (!note)
 		{
 			return null;
@@ -371,9 +379,46 @@ public partial class AdminPanel
 		return null;
 	}
 
+	private static readonly Regex LanguageTag = new Regex("(EN|ID)  ");
+
+	private void Flag(string name, Rect area)
+	{
+		Texture2D flag = IconPicture(name);
+		if (flag)
+		{
+			GUI.DrawTexture(area, flag, ScaleMode.ScaleToFit);
+		}
+	}
+
+	// The same line, with "EN" and "ID" drawn as their flags.
+	private void FlaggedLine(Rect line, string words, GUIStyle style)
+	{
+		string[] parts = LanguageTag.Split(words);
+		float x = line.x;
+		for (int i = 0; i < parts.Length; i++)
+		{
+			// Odd parts are the language tags.
+			if (i % 2 == 1)
+			{
+				Flag(parts[i] == "EN" ? "flag-en" : "flag-id", new Rect(x, line.y + 4f, 22f, 15f));
+				x += 28f;
+				continue;
+			}
+			string part = parts[i].Trim();
+			if (part.Length == 0)
+			{
+				continue;
+			}
+			GUIContent content = new GUIContent(part);
+			float width = style.CalcSize(content).x;
+			GUI.Label(new Rect(x, line.y, width + 4f, line.height), content, style);
+			x += width + 24f;
+		}
+	}
+
 	private void DrawItemName()
 	{
-		if (item == null || open || (MenuManager.instance && (bool)MenuManager.instance.currentMenuPage))
+		if (item == null || open || cardsOpen || (Map.Instance && Map.Instance.Active) || (MenuManager.instance && (bool)MenuManager.instance.currentMenuPage))
 		{
 			return;
 		}
@@ -385,11 +430,19 @@ public partial class AdminPanel
 		// The game writes held equipment's name and battery just above the hotbar, so stay above those.
 		PhysGrabber grabber = PhysGrabber.instance;
 		bool gear = grabber && grabber.grabbed && (bool)grabber.grabbedPhysGrabObject && (bool)grabber.grabbedPhysGrabObject.GetComponent<ItemAttributes>();
-		Rect box = new Rect((float)Screen.width / scale / 2f - 220f, (float)Screen.height / scale - (gear ? 350f : 220f), 440f, 92f);
-		Box(box, new Color(0.08f, 0.09f, 0.11f, 0.8f), 12f);
-		Headline(new Rect(box.x + 16f, box.y + 6f, 408f, 32f), top, hanzi, item.Value.English);
+		Rect box = new Rect((float)Screen.width / scale / 2f - 220f, (float)Screen.height / scale - (gear ? 420f : 290f), 440f, 92f);
+		Box(box, new Color(0f, 0f, 0f, 0.4f), 0f);
+		// A flag says which language leads.
+		int target = Settings.Target.Value;
+		float left = box.x + 16f;
+		if (target < 3)
+		{
+			Flag(target == 0 ? "flag-zh" : target == 1 ? "flag-en" : "flag-id", new Rect(left, box.y + 13f, 28f, 19f));
+			left += 36f;
+		}
+		Headline(new Rect(left, box.y + 6f, box.xMax - 16f - left, 32f), top, hanzi, item.Value.English);
 		GUI.Label(new Rect(box.x + 16f, box.y + 40f, 408f, 22f), reading, pinyin);
-		GUI.Label(new Rect(box.x + 16f, box.y + 64f, 408f, 22f), rest, meaning);
+		FlaggedLine(new Rect(box.x + 16f, box.y + 64f, 408f, 22f), rest, meaning);
 		GUI.matrix = old;
 	}
 }

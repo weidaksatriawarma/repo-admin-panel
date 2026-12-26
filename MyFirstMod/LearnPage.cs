@@ -11,6 +11,8 @@ public partial class AdminPanel
 
 	private int group;
 
+	private int learnPage;
+
 	// Cards opened while the quiz is on.
 	private readonly HashSet<string> revealed = new HashSet<string>();
 
@@ -19,6 +21,8 @@ public partial class AdminPanel
 	private GUIStyle pinyin;
 
 	private GUIStyle meaning;
+
+	private GUIStyle longTop, longReading;
 
 	private void LearnStyles()
 	{
@@ -37,18 +41,21 @@ public partial class AdminPanel
 		meaning = new GUIStyle(hanzi) { fontSize = 12, wordWrap = true };
 		meaning.normal.textColor = new Color(0.72f, 0.75f, 0.82f);
 		hanzi.richText = pinyin.richText = true;
+		longTop = new GUIStyle(hanzi) { wordWrap = true };
+		longReading = new GUIStyle(pinyin) { wordWrap = true };
 	}
 
 	private void DrawLearn()
 	{
 		LearnStyles();
 		Section("I am learning", "book");
-		Grid(2, Targets.Select((name, i) => (name, (System.Action)(() => Learn(i)))).ToArray(), "selected.");
+		Grid(2, Targets.Select((name, i) => (name, (System.Action)(() => Learn(i)))).ToArray(), "selected.", new[] { "flag-zh", "flag-en", "flag-id", "star", "book" }, Settings.Target.Value);
 		GUILayout.Label(Lang.F("Now: {0}", Lang.T(Targets[Settings.Target.Value])), muted);
-		Section("In the game's menus", "book");
+		Section("In the game's menus", "globe");
 		string[] modes = { "Off", "Pinyin and hanzi", "Pinyin only", "English first", "Indonesian first" };
 		GUILayout.Label(Lang.F("Now: {0}", Lang.T(modes[Settings.GamePinyin.Value])), muted);
-		Grid(2, modes.Select((name, i) => (name, (System.Action)(() => Pinyin.SetMode(i)))).ToArray(), "selected.");
+		Grid(2, modes.Select((name, i) => (name, (System.Action)(() => Pinyin.SetMode(i)))).ToArray(), "selected.", new[] { "eye", "flag-zh", "flag-zh", "flag-en", "flag-id" }, Settings.GamePinyin.Value);
+		DrawColouring();
 		bool english = Switch("Show the English too", Settings.GameEnglish.Value);
 		if (english != Settings.GameEnglish.Value)
 		{
@@ -61,8 +68,8 @@ public partial class AdminPanel
 		{
 			("Game in Chinese", () => GameLanguage("zh-CN")),
 			("Game in English", () => GameLanguage("en-US"))
-		}, "selected.");
-		Section("Learn Chinese and English", "book");
+		}, "selected.", new[] { "flag-zh", "flag-en" });
+		Section("Learn Chinese and English", "star");
 		bool quiz = Switch("Hide meanings (quiz)", Settings.Quiz.Value);
 		if (quiz != Settings.Quiz.Value)
 		{
@@ -71,25 +78,75 @@ public partial class AdminPanel
 		}
 		Settings.ItemNames.Value = Switch("Show item names", Settings.ItemNames.Value);
 		Settings.WordOnScreen.Value = Switch("Show a word on screen", Settings.WordOnScreen.Value);
+		Settings.Goals.Value = Switch("5 words to try each level", Settings.Goals.Value);
 		GUILayout.Label(Lang.T("Hold F2 while playing for the word wheel."), muted);
+		GUILayout.Label(Lang.T("Joining a Chinese room? Press Home to say you are learning."), muted);
 		GUILayout.Space(6f);
-		Grid(3, Phrases.Groups.Select((name, i) => (name, (System.Action)(() => group = i))).ToArray(), "selected.");
+		DrawVoice();
+		DrawMyWords();
+		if (group >= Phrases.Groups.Length)
+		{
+			Show(0);
+		}
+		Grid(4, Phrases.Wheels.Select((name, i) => (name, (System.Action)(() => Show(Phrases.Topics(i)[0])))).ToArray(), "selected.", WheelIcons, Phrases.WheelOf[group]);
+		GUILayout.Space(6f);
+		int[] topics = Phrases.Topics(Phrases.WheelOf[group]);
+		Grid(3, topics.Select(i => (Phrases.Groups[i], (System.Action)(() => Show(i)))).ToArray(), "selected.", topics.Select(TopicIcon).ToArray(), System.Array.IndexOf(topics, group));
 		GUILayout.Space(6f);
 		if (quiz)
 		{
 			GUILayout.Label(Lang.T("Click a card to see the meaning."), muted);
 		}
 		float full = window.width - 174f;
-		foreach (Phrase phrase in Phrases.All[group])
+		// A page at a time: some topics are long, and every card is drawn many times a second.
+		if (quiz && GUILayout.Button(reviewing ? Lang.T("Back to all words") : Lang.F("Review missed words: {0}", MissedWords().Length)))
+		{
+			reviewing = !reviewing;
+			learnPage = 0;
+			revealed.Clear();
+		}
+		reviewing &= quiz;
+		Phrase[] words = reviewing ? MissedWords() : Phrases.All[group];
+		int pages = (words.Length + PageSize - 1) / PageSize;
+		learnPage = Mathf.Clamp(learnPage, 0, Mathf.Max(0, pages - 1));
+		if (pages > 1)
+		{
+			Grid(2, new (string, System.Action)[] { ("Previous", () => learnPage = (learnPage + pages - 1) % pages), ("Next", () => learnPage = (learnPage + 1) % pages) }, "selected.");
+			GUILayout.Label($"{learnPage + 1} / {pages}", muted);
+		}
+		foreach (Phrase phrase in words.Skip(learnPage * PageSize).Take(PageSize))
 		{
 			bool hidden = quiz && !revealed.Contains(phrase.Chinese);
 			GUILayout.BeginVertical(card, GUILayout.Width(full));
 			var (top, reading, rest) = CardText(phrase);
-			Headline(GUILayoutUtility.GetRect(full - 24f, 34f), top, hanzi, phrase.English);
+			// Long sentences go on to a second line here, so none is cut off.
+			if (Settings.Target.Value == AksaraTarget)
+			{
+				Headline(GUILayoutUtility.GetRect(full - 24f, 34f), top, hanzi, phrase.English);
+			}
+			else
+			{
+				GUILayout.Label(top, longTop, GUILayout.Width(full - 24f));
+			}
 			// In the quiz only the language being learnt stays in sight.
 			bool showReading = !hidden || Settings.Target.Value == 0;
-			GUILayout.Label(showReading ? reading : "• • •", pinyin);
+			GUILayout.Label(showReading ? reading : "• • •", longReading, GUILayout.Width(full - 24f));
 			GUILayout.Label(hidden ? "• • •" : rest, meaning);
+			if (quiz && !hidden)
+			{
+				GUILayout.BeginHorizontal();
+				bool wrong = Missed.Contains(phrase.Chinese);
+				if (GUILayout.Button(Lang.T("I knew it")))
+				{
+					Mark(phrase, true);
+					revealed.Remove(phrase.Chinese);
+				}
+				if (GUILayout.Button(Lang.T(wrong ? "Saved to review" : "I missed it")))
+				{
+					Mark(phrase, false);
+				}
+				GUILayout.EndHorizontal();
+			}
 			GUILayout.EndVertical();
 			if (hidden && GUI.Button(GUILayoutUtility.GetLastRect(), GUIContent.none, GUIStyle.none))
 			{
@@ -98,16 +155,58 @@ public partial class AdminPanel
 		}
 	}
 
-	private static string Coloured(string chinese)
+	private void DrawColouring()
 	{
-		int count = 0;
-		return string.Concat(chinese.Select(c => (c >= '\u4e00' && c <= '\u9fff') ? Pinyin.Paint(c.ToString(), count++) : c.ToString()));
+		GUILayout.Label(Lang.T("Colours"), muted);
+		string[] how = { "Same colour, same word", "Same colour, same character", "Hanzi one colour, pinyin another", "No colours" };
+		Grid(2, how.Select((name, i) => (name, (System.Action)(() =>
+		{
+			Settings.Colouring.Value = i;
+			Pinyin.Refresh();
+		}))).ToArray(), "selected.", null, Settings.Colouring.Value);
+		// What the choice looks like.
+		var (top, reading, rest) = CardText(new Phrase("房间已关闭", "fáng jiān yǐ guān bì", "Lobby closed", "Room ditutup"));
+		GUILayout.Label(top, longTop);
+		GUILayout.Label(reading, longReading);
+		GUILayout.Label(rest, meaning);
+		GUILayout.Label(Lang.T("Meanings of chat messages (dictionary)"), muted);
+		string[] books = { "Automatic", "English", "Indonesian", "Russian", "French" };
+		Grid(3, books.Select((name, i) => (name, (System.Action)(() => Settings.Dictionary.Value = i))).ToArray(), "selected.", null, Settings.Dictionary.Value);
 	}
 
-	// Each word of the pinyin is one syllable; its ending punctuation is coloured with it.
-	private static string Syllables(string reading)
+	private bool reviewing;
+
+	// Hanzi, pinyin and English in matching colours, as the colour setting says. Without a
+	// pinyin of its own, such as something a player said, it is worked out from the hanzi.
+	private static (string hanzi, string pinyin, string english) Painted(string chinese, string reading, string english)
 	{
-		return string.Join(" ", reading.Split(' ').Select(Pinyin.Paint));
+		var found = new System.Collections.Generic.List<(int colour, string[] english)>();
+		int[] colours = Glossary.Colour(string.Concat(chinese.Where(Pinyin.IsHanzi)), found);
+		return (Coloured(chinese, colours),
+			reading == null ? Pinyin.Read(chinese, colours) : Syllables(chinese, reading, colours),
+			english.Length > 0 ? Glossary.Highlight(english, found, colours) : "");
+	}
+
+	private void Show(int topic)
+	{
+		group = topic;
+		reviewing = false;
+		learnPage = 0;
+	}
+
+	// The same colouring as the game's menus, so a colour means the same thing everywhere.
+	private static string Coloured(string chinese, int[] colours)
+	{
+		int count = 0;
+		return string.Concat(chinese.Select(c => Pinyin.IsHanzi(c) && count < colours.Length ? Pinyin.Paint(c.ToString(), colours[count++]) : c.ToString()));
+	}
+
+	// Each word of the pinyin is mostly one syllable. Where they do not line up, such as "bàba",
+	// the pinyin is worked out from the hanzi so the colours still match.
+	private static string Syllables(string chinese, string reading, int[] colours)
+	{
+		string[] said = reading.Split(' ');
+		return said.Length == colours.Length ? string.Join(" ", said.Select((part, i) => Pinyin.Paint(part, colours[i]))) : Pinyin.Read(chinese, colours);
 	}
 
 	private static readonly string[] Targets = { "Chinese", "English", "Indonesian", "Balinese", "Aksara Bali" };
@@ -125,8 +224,8 @@ public partial class AdminPanel
 	// The language being learnt comes first; the others explain it.
 	private static (string top, string reading, string rest) CardText(Phrase phrase)
 	{
-		string hanziLine = Coloured(phrase.Chinese);
-		string chinese = hanziLine + "    " + Syllables(phrase.Pinyin);
+		var (hanziLine, said, english) = Painted(phrase.Chinese, phrase.Pinyin, phrase.English);
+		string chinese = hanziLine + "    " + said;
 		switch (Settings.Target.Value)
 		{
 		case 1:
@@ -144,7 +243,7 @@ public partial class AdminPanel
 			}
 			return (balinese ?? phrase.Indonesian, balinese != null ? "ID  " + phrase.Indonesian : "(Basa Bali: durung wenten)", $"EN  {phrase.English}      {hanziLine}");
 		default:
-			return (hanziLine, Syllables(phrase.Pinyin), $"EN  {phrase.English}      ID  {phrase.Indonesian}");
+			return (hanziLine, said, $"EN  {english}      ID  {phrase.Indonesian}");
 		}
 	}
 
@@ -212,7 +311,22 @@ public partial class AdminPanel
 
 	// A new word every few seconds, at the top of the screen.
 	// Every phrase in one list, made once instead of several times a frame.
-	private static readonly Phrase[] EveryWord = Phrases.All.SelectMany(list => list).ToArray();
+	private static Phrase[] everyWord;
+
+	private static int everyVersion;
+
+	private static Phrase[] EveryWord
+	{
+		get
+		{
+			if (everyVersion != Phrases.Version)
+			{
+				everyWord = Phrases.All.SelectMany(list => list).ToArray();
+				everyVersion = Phrases.Version;
+			}
+			return everyWord;
+		}
+	}
 
 	private void DrawWord()
 	{
@@ -222,6 +336,12 @@ public partial class AdminPanel
 		}
 		LearnStyles();
 		Phrase phrase = EveryWord[(int)(Time.unscaledTime / WordSeconds) % EveryWord.Length];
+		// Rude words are never put on screen unasked.
+		int rude = System.Array.IndexOf(Phrases.Wheels, "Rude");
+		if (Phrases.Topics(rude).Any(topic => System.Array.IndexOf(Phrases.All[topic], phrase) >= 0))
+		{
+			return;
+		}
 		Matrix4x4 old = GUI.matrix;
 		float scale = Mathf.Max(0.75f, (float)Screen.height / 1080f);
 		GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));

@@ -68,7 +68,7 @@ public static class Glossary
 		"人人|everyone", "都是|a,is", "背叛|betrayed,betrayal", "朋友|friends,friend", "队伍|team", "小队|squad",
 		"忘了|forgot", "抛弃|abandoned,left", "为什么|why", "什么|what", "怎么|how,why", "失败|failed",
 		"系统|system", "致命|fatal", "检测到|detected", "取消|cancelled", "跳舞|dance", "跑|run",
-		"停|stop", "不要|nope,no", "好的|ok", "是的|yes", "算了|no", "大|large,big",
+		"停|stop", "不要|nope,no", "好的|ok", "是的|yes", "算了|no thanks,never mind,no", "大|large,big",
 		"小|small", "低|low", "中|medium", "高|high", "开|on", "关|off",
 		"右|right", "左|left", "是|yes,is", "否|no", "无|none", "空|empty",
 		"三|three", "二|two", "一|one", "重新|again,re", "保存|save", "声音|sound,audio,voice",
@@ -80,7 +80,7 @@ public static class Glossary
 		"交互|interact", "手电筒|flashlight", "枪|gun", "弹药|ammo", "门|door", "打开|open",
 		"开启|on,enable", "成功|success", "等待|wait,waiting", "帮助|help", "服装|outfit",
 		"胳膊|arms,arm", "腿|legs,leg", "世界|world", "收集|collect", "任务|task,mission", "时间|time",
-		"所有|all,every", "你|you,your", "我|i,me,my", "请|please", "不|not,no"
+		"单人游戏|singleplayer", "新手教程|tutorial", "定制外观|customize", "游戏设置|settings", "跟|with", "路人|random", "匹配|playing,matchmaking,match", "可能|may,might", "碰到|come across,run into", "挂狗|cheaters,cheater", "或者|or", "喷子|really mean people,mean people", "明白|understand", "已完成|completed", "现在|now", "机械爪|grabber", "过载|overcharge,overcharging,overload", "受到|take,takes", "伤害|damage", "减少|less,reduced", "坑|pits,pit", "加快|increase,faster", "掉入|from,fall into", "月相说明|active moons", "除颤仪|defibro,defibrillator", "用|with,use", "所有|all,every", "你|you,your", "我|i,me,my", "请|please", "不|not,no"
 	}.Select(line => line.Split('|')).ToDictionary(parts => parts[0], parts => parts[1].Split(','));
 
 	private const int Longest = 7;
@@ -108,6 +108,16 @@ public static class Glossary
 			{
 				length = Pinyin.WordLength(line, i);
 			}
+			// Character by character, so each syllable points at its own hanzi.
+			if (Settings.Colouring.Value == Settings.ByCharacter)
+			{
+				for (int k = 0; k < length; k++)
+				{
+					colours.Add(next++);
+				}
+				i += length;
+				continue;
+			}
 			if (english != null)
 			{
 				found.Add((next, english));
@@ -121,6 +131,11 @@ public static class Glossary
 	// Gives the English words the colour of the Chinese word they stand for.
 	public static string Highlight(string english, List<(int colour, string[] english)> found, int[] colours)
 	{
+		// English only takes part when colours stand for words.
+		if (Settings.Colouring.Value != Settings.ByWord)
+		{
+			return english;
+		}
 		// A line that is a single word means the whole of the English, whatever the list says.
 		if (colours.Length > 0 && colours.All(colour => colour == colours[0]))
 		{

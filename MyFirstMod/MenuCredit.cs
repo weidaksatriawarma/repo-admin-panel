@@ -9,11 +9,23 @@ public partial class AdminPanel
 {
 	private const string Orange = "#FF9914";
 
+	// The community, linked from the menus, the About page and the panel.
+	private const string Discord = "https://discord.gg/6n8pZJzQEd";
+
+	private const string WhatsApp = "https://wa.me/6285179755016";
+
 	private GameObject creditCanvas;
 
 	private RectTransform creditRoot, creditBox;
 
-	private TextMeshProUGUI companyLink, profileLink;
+	private TextMeshProUGUI companyLink, profileLink, discordLink;
+
+	private float nextWords;
+
+	// The language of the credit and the rest of the mod, changed right here.
+	private readonly TextMeshProUGUI[] languageNames = new TextMeshProUGUI[3];
+
+	private readonly Rect[] languageAreas = new Rect[3];
 
 	private Rect companyCode, profileCode;
 
@@ -35,7 +47,7 @@ public partial class AdminPanel
 	}
 
 	// Where the links are, in the same 1080-high units as the box.
-	private Rect companyArea, profileArea;
+	private Rect companyArea, profileArea, discordArea;
 
 	private static float CreditScale => (float)Screen.height / 1080f;
 
@@ -58,22 +70,36 @@ public partial class AdminPanel
 		{
 			return;
 		}
+		bool shownNow = !creditCanvas.activeSelf;
 		creditCanvas.SetActive(true);
 		float scale = CreditScale;
 		float width = (float)Screen.width / scale;
 		// Above the "new video" box on the main page; in the empty top corner when paused.
-		Vector2 corner = paused ? new Vector2(width - 400f, 40f) : new Vector2(width - 518f, 270f);
+		Vector2 corner = paused ? new Vector2(width - 490f, 40f) : new Vector2(width - 518f, 120f);
 		creditRoot.localScale = new Vector3(scale, scale, 1f);
 		creditBox.anchoredPosition = new Vector2(corner.x, -corner.y);
-		companyCode = new Rect(corner.x + 22f, corner.y + 160f, 150f, 150f);
-		profileCode = new Rect(corner.x + 198f, corner.y + 160f, 150f, 150f);
+		companyCode = new Rect(corner.x + 37f, corner.y + 160f, 160f, 160f);
+		profileCode = new Rect(corner.x + 263f, corner.y + 160f, 160f, 160f);
+		// The words only change with the language, so twice a second is plenty.
+		if (!shownNow && Time.unscaledTime < nextWords)
+		{
+			return;
+		}
+		nextWords = Time.unscaledTime + 0.5f;
+		companyArea = new Rect(corner.x + 22f, corner.y + 356f, 416f, 40f);
+		profileArea = new Rect(corner.x + 22f, corner.y + 399f, 416f, 40f);
+		discordArea = new Rect(corner.x + 22f, corner.y + 442f, 416f, 40f);
+		for (int i = 0; i < languageNames.Length; i++)
+		{
+			languageAreas[i] = new Rect(corner.x + 268f + i * 58f, corner.y + 70f, 54f, 34f);
+			string name = i == 2 && !creditTitle.font.HasCharacters(Lang.Names[i], out _, searchFallbacks: true, tryAddCharacter: true) ? "ZH" : Lang.Names[i];
+			Show(languageNames[i], i == Lang.Current ? $"<color={Orange}><u>{name}</u></color>" : name);
+		}
 		Show(creditTitle, Said("MOD BY WEIDA"));
 		Show(madeIn, Said("Made in Bali, Indonesia"));
 		Show(tagline, Said("Learn languages while you play · F8"));
 		Show(companyCaption, Said("SCAN: COMPANY"));
 		Show(profileCaption, Said("SCAN: PROFILE"));
-		companyArea = new Rect(corner.x + 22f, corner.y + 346f, 340f, 40f);
-		profileArea = new Rect(corner.x + 22f, corner.y + 390f, 340f, 40f);
 	}
 
 	private bool BuildMenuCredit(MenuPage page)
@@ -88,27 +114,35 @@ public partial class AdminPanel
 		canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 		canvas.sortingOrder = 100;
 		creditRoot = Area(creditCanvas.transform, 0f, 0f, 1f, 1f);
-		creditBox = Area(creditRoot, 0f, 0f, 370f, 486f);
-		Fill(creditBox, 0f, 0f, 370f, 486f, new Color(0.05f, 0.05f, 0.05f, 0.85f));
-		Fill(creditBox, 0f, 0f, 5f, 486f, new Color(1f, 0.6f, 0.08f));
+		creditBox = Area(creditRoot, 0f, 0f, 460f, 530f);
+		Fill(creditBox, 0f, 0f, 460f, 530f, new Color(0f, 0f, 0f, 0.4f));
 		TMP_FontAsset font = sample.font;
-		Words(font, 8f, 62f, 62f, $"<color={Orange}>DEWATA LINGO</color>");
+		Words(font, 8f, 62f, 62f, $"<color={Orange}>DEWATA LINGO</color> <size=55%>BETA</size>");
 		creditTitle = Words(font, 70f, 36f, 36f, "");
+		for (int i = 0; i < languageNames.Length; i++)
+		{
+			languageNames[i] = Words(font, 70f, 34f, 28f, "");
+			languageNames[i].rectTransform.anchoredPosition = new Vector2(268f + i * 58f, -70f);
+			languageNames[i].rectTransform.sizeDelta = new Vector2(54f, 34f);
+			languageNames[i].alignment = TextAlignmentOptions.Center;
+		}
+		creditTitle.rectTransform.sizeDelta = new Vector2(240f, 36f);
 		tagline = Words(font, 106f, 28f, 26f, "");
 		Words(font, 134f, 22f, 22f, "PT DEWATA ARTIFICIAL INTELLIGENCE");
 		// Scan with a phone to reach the company or the maker, for help and updates.
 		qr = qr ? qr : LoadCode("MyFirstMod.qr.png");
 		personalQr = personalQr ? personalQr : LoadCode("MyFirstMod.qr-personal.png");
-		companyCaption = Code(qr, 22f);
-		profileCaption = Code(personalQr, 198f);
-		companyLink = Words(font, 346f, 40f, 34f, "");
-		profileLink = Words(font, 390f, 40f, 34f, "");
-		RawImage flag = Area(creditBox, 22f, 442f, 40f, 27f).gameObject.AddComponent<RawImage>();
+		companyCaption = Code(qr, 37f);
+		profileCaption = Code(personalQr, 263f);
+		companyLink = Words(font, 356f, 40f, 34f, "");
+		profileLink = Words(font, 399f, 40f, 34f, "");
+		discordLink = Words(font, 442f, 40f, 34f, "");
+		RawImage flag = Area(creditBox, 22f, 490f, 40f, 27f).gameObject.AddComponent<RawImage>();
 		flag.texture = IconPicture("flag-id");
 		flag.raycastTarget = false;
-		madeIn = Words(font, 440f, 32f, 28f, "");
-		madeIn.rectTransform.anchoredPosition = new Vector2(74f, -440f);
-		madeIn.rectTransform.sizeDelta = new Vector2(288f, 32f);
+		madeIn = Words(font, 488f, 32f, 28f, "");
+		madeIn.rectTransform.anchoredPosition = new Vector2(74f, -488f);
+		madeIn.rectTransform.sizeDelta = new Vector2(364f, 32f);
 		return true;
 	}
 
@@ -132,7 +166,7 @@ public partial class AdminPanel
 
 	private TextMeshProUGUI Words(TMP_FontAsset font, float y, float height, float size, string words)
 	{
-		TextMeshProUGUI text = Area(creditBox, 22f, y, 340f, height).gameObject.AddComponent<TextMeshProUGUI>();
+		TextMeshProUGUI text = Area(creditBox, 22f, y, 416f, height).gameObject.AddComponent<TextMeshProUGUI>();
 		text.font = font;
 		text.enableAutoSizing = true;
 		text.fontSizeMin = 12f;
@@ -145,12 +179,12 @@ public partial class AdminPanel
 
 	private TextMeshProUGUI Code(Texture2D code, float x)
 	{
-		RawImage image = Area(creditBox, x, 160f, 150f, 150f).gameObject.AddComponent<RawImage>();
+		RawImage image = Area(creditBox, x, 160f, 160f, 160f).gameObject.AddComponent<RawImage>();
 		image.texture = code;
 		image.raycastTarget = false;
-		TextMeshProUGUI text = Words(creditTitle.font, 312f, 28f, 26f, "");
-		text.rectTransform.anchoredPosition = new Vector2(x, -312f);
-		text.rectTransform.sizeDelta = new Vector2(150f, 28f);
+		TextMeshProUGUI text = Words(creditTitle.font, 322f, 28f, 26f, "");
+		text.rectTransform.anchoredPosition = new Vector2(x, -322f);
+		text.rectTransform.sizeDelta = new Vector2(160f, 28f);
 		text.alignment = TextAlignmentOptions.Center;
 		return text;
 	}
@@ -172,8 +206,18 @@ public partial class AdminPanel
 		{
 			OpenSite(Personal);
 		}
+		for (int i = 0; i < languageAreas.Length; i++)
+		{
+			if (GUI.Button(languageAreas[i], GUIContent.none, GUIStyle.none))
+			{
+				Lang.Current = i;
+				nextWords = 0f;
+			}
+		}
 		CreditLink(companyArea, companyLink, Said("COMPANY:"), "DEWATATECH.COM", Site);
 		CreditLink(profileArea, profileLink, Said("PROFILE:"), "AGUNGWEIDA.COM", Personal);
+		// Not the address: invite codes mind capitals, and the game writes everything in capitals.
+		CreditLink(discordArea, discordLink, "DISCORD:", Said("FEEDBACK & COMMUNITY"), Discord);
 		GUI.matrix = old;
 	}
 
@@ -194,7 +238,9 @@ public partial class AdminPanel
 	// The credit is already in the right language, so the pinyin must leave it alone.
 	public static bool IsCredit(TMP_Text text)
 	{
-		return text.transform.root.name == "Mod credit" || (bool)text.GetComponent<WorldSpaceUIValue>();
+		return text.transform.root.name == "Mod credit" || (bool)text.GetComponent<WorldSpaceUIValue>()
+			// The shop list on the map screen has narrow columns: it stays in the game's own hanzi.
+			|| (bool)text.GetComponentInParent<MapShopScreen>();
 	}
 
 	private void RemoveMenuCredit()

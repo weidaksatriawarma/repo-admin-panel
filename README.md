@@ -7,6 +7,14 @@ Learn **Chinese, English and Indonesian** while you play
 [R.E.P.O.](https://store.steampowered.com/app/3241660/REPO/). A BepInEx mod with an admin panel.
 Made in Bali, Indonesia by [PT DEWATA ARTIFICIAL INTELLIGENCE](https://dewatatech.com).
 
+## 🚧 Beta: still a work in progress
+
+This mod is **not perfect yet** and needs a lot of improvement. Some things are not translated, and some
+translations (especially Balinese) may be wrong. Please tell me what you find on
+[Discord](https://discord.gg/6n8pZJzQEd).  
+这个模组还不完善，欢迎提出建议和纠正翻译错误。  
+Mod ini belum sempurna dan masih perlu banyak perbaikan. Masukan dan koreksi sangat diterima.
+
 ## 💡 Why this mod
 
 I made this mod to help myself learn languages. If you want to use it or improve it, you are
