@@ -1,8 +1,8 @@
 {
     "name": "Dewata_Lingo",
-    "version_number": "1.2.0",
+    "version_number": "1.2.1",
     "website_url": "https://github.com/weidaksatriawarma/repo-admin-panel",
-    "description": "Learn Chinese, English, Indonesian and Balinese while you play: pinyin in menus, item names, word wheel (hold F2). Play with me: you teach Mandarin, I teach Indonesian. F8 panel with cheats (god mode and infinite stamina start ON).",
+    "description": "🇮🇩 From Bali, Indonesia. Learn Chinese, English, Indonesian and Balinese while you play: pinyin menus, item names, word wheel (F2). You teach Mandarin, I teach Indonesian. F8 panel with cheats (god mode and infinite stamina start ON).",
     "dependencies": [
         "BepInEx-BepInExPack-5.4.2305"
     ]

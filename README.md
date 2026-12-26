@@ -1,16 +1,19 @@
 # Dewata Lingo
 
+🇮🇩 **From Bali, Indonesia** · 来自印度尼西亚巴厘岛 · Dari Bali, Indonesia  
+Made by Weida · **Dewata Tech**
+
 Learn **Chinese, English and Indonesian** while you play
 [R.E.P.O.](https://store.steampowered.com/app/3241660/REPO/). A BepInEx mod with an admin panel.
 Made in Bali, Indonesia by [PT DEWATA ARTIFICIAL INTELLIGENCE](https://dewatatech.com).
 
-## Why this mod
+## 💡 Why this mod
 
 I made this mod to help myself learn languages. If you want to use it or improve it, you are
 welcome to: the code is open source (MIT) on
 [GitHub](https://github.com/weidaksatriawarma/repo-admin-panel).
 
-## Play with me
+## 🎮 Play with me
 
 **You teach Mandarin, I teach Indonesian.** (English or Balinese is fine too.) Beginners welcome.
 **一起玩 R.E.P.O.：你教我中文，我教你印尼语。**
@@ -23,7 +26,7 @@ China and Bali share the same clock (UTC+8).
 Squad rules: 18+ only, be kind, speak the language you came to learn, no money or investment requests,
 and never share passwords or IDs.
 
-## Choose what you are learning
+## 📚 Choose what you are learning
 
 Open the panel (**F8**), go to **Learn**, and pick Chinese, English or Indonesian. The flags at the
 top of the panel set the language **you speak**; credits and buttons follow it.
@@ -43,19 +46,19 @@ top of the panel set the language **you speak**; credits and buttons follow it.
   月相说明 is shown by the game as "Active Moons".
 - **Indonesian menu text** covers menus and settings only; other lines stay in Chinese.
 
-## Balinese
+## 🌺 Balinese
 
 Pick **Balinese** (Latin letters) or **Aksara Bali** on the Learn tab. About 110 words and sentences have
 Balinese so far; the rest show Indonesian. A native speaker has not checked them yet. The game chat
 and the price label use the Latin spelling.
 
-## Item names
+## 🏷️ Item names
 
 Look at or hold a valuable to see its name under its price, and at the bottom of the screen, in Chinese with pinyin, English and Indonesian, led by
 the language you are learning. All 192 valuables are named, and so is common furniture you look at, such as shelves, chairs,
 doors and paintings. Turn it off on the Learn tab.
 
-## Flashcards
+## 🃏 Flashcards
 
 170 cards in 15 topics: playing together, loot, monsters, reactions, greetings, introductions,
 feelings, food, time and numbers, places, work and study, chatting online and more. Each card has
@@ -65,7 +68,7 @@ Chinese, pinyin, English and Indonesian.
 then click a word (or press **F1**) to send it to the game chat in the language you are learning,
 so everyone in the room sees it. The Learn tab also has a quiz and a "word on screen" option.
 
-## Admin panel
+## 🛠️ Admin panel
 
 | Tab | Who | What |
 |---|---|---|
@@ -80,7 +83,7 @@ so everyone in the room sees it. The Learn tab also has a quiz and a "word on sc
 **This mod contains cheats.** God mode and infinite stamina start **on**; turn them off in
 **F8 > Player**. Use it with friends who are happy for you to.
 
-## Keys
+## ⌨️ Keys
 
 | Key | Action |
 |---|---|
@@ -97,14 +100,14 @@ so everyone in the room sees it. The Learn tab also has a quiz and a "word on sc
 
 Other mods may use the same keys (REPOFidelity uses F10 by default).
 
-## Install
+## 🚀 Install
 
 With a mod manager (r2modman or Gale): install **BepInExPack**, then import the mod's zip with
 **Settings → Import local mod**. Each player who wants the learning features needs the mod.
 
 Settings are saved in `BepInEx/config/MyFirstMod.cfg`.
 
-## Build
+## 🔧 Build
 
 Requires the .NET SDK, Python 3, R.E.P.O. and BepInExPack. Clone into the game's `BepInEx` folder,
 because the project finds the game's files relative to it:
@@ -134,21 +137,22 @@ To change Balinese words, edit `balinese.txt`, then redraw the aksara pictures w
 `python tools/aksara.py NotoSansBalinese.ttf` (needs `uharfbuzz` and `freetype-py`). The pictures are
 numbered by line, so always redraw after editing.
 
-## Support the mod
+## ❤️ Support the mod
 
 The mod is free and every feature stays free. If you like it, you can
 [support it on Sociabuzz](https://sociabuzz.com/weida/tribe). Ideas, bug reports and translation fixes are
 welcome on [Discord](https://discord.gg/6n8pZJzQEd).
 
-## Follow me
+## 📣 Follow me
 
 [YouTube](https://www.youtube.com/@WeidaWebs) · [TikTok](https://www.tiktok.com/@weidaweb) · [Instagram](https://www.instagram.com/weidawebs/) · [Threads](https://www.threads.com/@weidawebs) · [X](https://x.com/WeidaWeb) · [Facebook](https://www.facebook.com/weidaksatriawarma) · [LinkedIn](https://www.linkedin.com/in/weidaksatriawarma) · [Duolingo](https://www.duolingo.com/profile/agungwei)
 
 Enjoying the mod? Share it with a friend who is learning a language, and give it a like on Thunderstore.
 
-## Credits and license
+## 🙏 Credits and license
 
 Made by Weida ([agungweida.com](https://agungweida.com)), coded with an AI code assistant,
-Claude Code. Pinyin data generated with pypinyin (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+Claude Code. Made by Dewata Tech (PT DEWATA ARTIFICIAL INTELLIGENCE): [dewataai.com](https://dewataai.com) · [dewatatech.com](https://dewatatech.com).
+Pinyin data generated with pypinyin (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 MIT license; the Dewata Tech name and logo are not covered. A fan-made mod, not affiliated with the
 makers of R.E.P.O.

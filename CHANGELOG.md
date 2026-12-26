@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Mod page: Indonesian flag and "From Bali, Indonesia".
+
 ## 1.2.0
 
 - Balinese as a learning language, in Latin letters and in aksara Bali
