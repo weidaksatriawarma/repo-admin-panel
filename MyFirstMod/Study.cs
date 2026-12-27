@@ -40,7 +40,7 @@ public partial class AdminPanel
 			{
 				said.Add(Plain(_message));
 			}
-			else if (HasChinese(_message) || (LearningEnglish && _message.Any(char.IsLetter)))
+			else if (HasChinese(_message) || ((LearningEnglish || Settings.ChatAI.Value) && _message.Any(char.IsLetter)))
 			{
 				heard = (Safe(__instance.playerName), Safe(_message), Time.unscaledTime);
 				heardCount++;
@@ -50,7 +50,8 @@ public partial class AdminPanel
 		}
 	}
 
-	private static bool HasChinese(string text) => text.Any(c => c >= 0x4E00 && c <= 0x9FFF);
+	// Japanese borrows the same characters, so kana anywhere means it is not Chinese.
+	private static bool HasChinese(string text) => text.Any(c => c >= 0x4E00 && c <= 0x9FFF) && !Romaji.Japanese(text);
 
 	private static bool LearningEnglish => Settings.Target.Value == 1;
 
@@ -185,7 +186,9 @@ public partial class AdminPanel
 		{
 			return;
 		}
-		bool hearing = HeardLately && !heardByVoice;
+		// Speech already has its subtitle, so for it this box only shows the reply ideas.
+		bool ideas = Settings.ReplyBox.Value;
+		bool hearing = HeardLately && (!heardByVoice || (ideas && HasIdeas));
 		bool recap = Time.unscaledTime < recapUntil;
 		bool listing = Time.unscaledTime < goalsUntil && goals.Count > 0;
 		if (!hearing && !recap && !listing)
@@ -208,13 +211,21 @@ public partial class AdminPanel
 			{
 				Explain();
 			}
-			(string text, GUIStyle style)[] lines =
+			var lines = new List<(string text, GUIStyle style)>();
+			if (!heardByVoice)
 			{
-				($"{heard.name}: {(HasChinese(heard.message) ? Painted(heard.message, null, "").hanzi : heard.message)}", studyLine),
-				(heardReading.Length > 0 ? Painted(heard.message, null, "").pinyin + "\n" + heardMeaning : heardMeaning, studySmall),
-				(Lang.F("Hold {0} for suggested replies", Hotkeys.Name(Hotkeys.Wheel)), studySmall),
-			};
-			Lines(new Vector2((float)Screen.width / scale / 2f - 260f, 100f), 520f, lines, dark);
+				lines.Add(($"{heard.name}: {(HasChinese(heard.message) ? Painted(heard.message, null, "").hanzi : heard.message)}", studyLine));
+				lines.Add((heardReading.Length > 0 ? Painted(heard.message, null, "").pinyin + "\n" + heardMeaning : heardMeaning, studySmall));
+			}
+			if (ideas)
+			{
+				lines.AddRange(ReplyLines());
+			}
+			else
+			{
+				lines.Add((Lang.F("Hold {0} for suggested replies", Hotkeys.Name(Hotkeys.Wheel)), studySmall));
+			}
+			Lines(new Vector2((float)Screen.width / scale / 2f - 260f, 100f), 520f, lines.ToArray(), dark);
 		}
 		if (recap || listing)
 		{

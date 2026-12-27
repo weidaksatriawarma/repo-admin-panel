@@ -188,7 +188,7 @@ public partial class AdminPanel : MonoBehaviour
 
 	private Texture2D qr;
 
-	private Texture2D personalQr;
+	private Texture2D personalQr, weChatQr;
 
 
 	private GUIStyle rowButton;
@@ -288,6 +288,7 @@ public partial class AdminPanel : MonoBehaviour
 		Daylight.Load();
 		AlwaysWings.Load();
 		LateJoinHud.Load();
+		MenuBlock.Load();
 		Recall();
 	}
 
@@ -316,6 +317,7 @@ public partial class AdminPanel : MonoBehaviour
 		Daylight.Remove();
 		AlwaysWings.Remove(Me);
 		LateJoinHud.Remove();
+		MenuBlock.Remove();
 		if (god && (bool)Me)
 		{
 			Me.playerHealth.godMode = false;
@@ -370,6 +372,7 @@ public partial class AdminPanel : MonoBehaviour
 		UpdateItemName();
 		UpdateCards();
 		UpdateStudy();
+		UpdateChatAI();
 		UpdateLessons();
 		UpdateVoice();
 		if (Hotkeys.Pressed(Hotkeys.Status))
@@ -395,6 +398,10 @@ public partial class AdminPanel : MonoBehaviour
 		{
 			SpectateCamera.instance.headEnergy = 1f;
 			SpectateCamera.instance.headEnergyEnough = true;
+		}
+		if (!open)
+		{
+			MenuBlock.Over = false;
 		}
 		if (open)
 		{
@@ -468,6 +475,7 @@ public partial class AdminPanel : MonoBehaviour
 			// The chosen size, kept inside the screen. Below the smallest, the tabs and buttons collide.
 			window.width = Mathf.Clamp(panelSize.x, SmallestPanel.x, Mathf.Max(SmallestPanel.x, Screen.width / num));
 			window.height = Mathf.Clamp(panelSize.y, SmallestPanel.y, Mathf.Max(SmallestPanel.y, Screen.height / num));
+			MenuBlock.Over = window.Contains(Event.current.mousePosition);
 			window = GUI.Window(7331, window, Draw, GUIContent.none, skin.window);
 			GUI.skin = gUISkin;
 			GUI.matrix = matrix;
@@ -537,22 +545,19 @@ public partial class AdminPanel : MonoBehaviour
 		SideGrip();
 		DrawNavbar();
 		DrawCredit();
-		if (!Ready)
+		// The menu and the lobby have no character to act on, but voices and words work there.
 		{
-			GUI.Label(new Rect(20f, 70f, window.width - 40f, 60f), Lang.T("Start or join a game to use the panel."), muted);
-		}
-		else
-		{
-			if (!IsHost && tab >= HostTabs && tab != AboutTab && tab != LearnTab && tab != VoiceTab && tab != SettingsTab)
+			int gameTabs = !Ready ? 0 : IsHost ? Tabs.Length : HostTabs;
+			if (tab >= gameTabs && tab != AboutTab && tab != LearnTab && tab != VoiceTab && tab != SettingsTab)
 			{
-				tab = 0;
+				tab = Ready ? 0 : VoiceTab;
 			}
-			if (Hidden(tab))
+			if (Hidden(tab) || (!Ready && tab < AboutTab))
 			{
 				tab = SettingsTab;
 			}
 			int shown = 0;
-			for (int i = 0; i < (IsHost ? Tabs.Length : HostTabs); i++)
+			for (int i = 0; i < gameTabs; i++)
 			{
 				if (Hidden(i))
 				{
@@ -967,7 +972,7 @@ public partial class AdminPanel : MonoBehaviour
 		CodeCard(personalQr, "Weida", Personal, half);
 		GUILayout.EndHorizontal();
 		Section("Feedback", "people");
-		GUILayout.Label(Lang.T("Found a bug or have an idea? Tell us on Discord or WhatsApp. You can also share word files and practise together."), middle);
+		GUILayout.Label(Lang.T("Found a bug or have an idea? Tell us on Discord, WhatsApp or WeChat. You can also share word files and practise together."), middle);
 		GUILayout.BeginHorizontal();
 		if (GUILayout.Button(Lang.T("Join our Discord"), primary))
 		{
@@ -977,7 +982,27 @@ public partial class AdminPanel : MonoBehaviour
 		{
 			OpenSite(WhatsApp);
 		}
+		// WeChat has no web link to open a chat with, so the ID is copied to be searched for.
+		if (GUILayout.Button(Lang.T("Copy my WeChat number"), primary))
+		{
+			GUIUtility.systemCopyBuffer = WeChatNumber;
+			weChatCopied = true;
+		}
 		GUILayout.EndHorizontal();
+		GUILayout.Label((weChatCopied ? Lang.T("Copied.") + " " : "") + "WeChat / 微信: " + WeChatNumber, middle);
+		if (!weChatQr)
+		{
+			// Smoothed, not sharp: the picture is larger than it is shown.
+			weChatQr = LoadPicture("MyFirstMod.qr-wechat.png");
+		}
+		if ((bool)weChatQr)
+		{
+			GUILayout.BeginVertical(card, GUILayout.Width(full));
+			GUILayout.Label(Lang.T("Scan in WeChat to add me"), middleBold);
+			Rect area = GUILayoutUtility.GetRect(200f, 200f, GUILayout.ExpandWidth(true));
+			GUI.DrawTexture(new Rect(area.center.x - 100f, area.y, 200f, 200f), weChatQr, ScaleMode.ScaleToFit);
+			GUILayout.EndVertical();
+		}
 
 		Section("Open source", "code");
 		GUILayout.BeginVertical(card, GUILayout.Width(full));

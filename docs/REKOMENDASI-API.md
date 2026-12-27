@@ -87,3 +87,33 @@ Enak untuk mencoba gratis. Data dari tier gratis bisa dipakai Google untuk mempe
 
 ## Cara kerjanya
 Mod yang menangkap suara di game. API hanya menerima potongan audio yang Anda minta (tombol **L**), mengubahnya jadi teks, lalu menerjemahkannya. Beri tahu teman di room bahwa Anda memakai subtitle.
+
+## AI per bahasa suara ("Others speak")
+
+| Bahasa yang diucapkan | Disarankan | Catatan |
+| --- | --- | --- |
+| Mandarin, Inggris, Indonesia, Jepang, Korea, Hindi, Arab, Rusia | Alibaba (Qwen) | Tercantum di daftar bahasa qwen3-asr-flash |
+| Bengali, Urdu | Groq (whisper-large-v3) | Tidak tercantum di qwen3-asr-flash; Whisper bersifat multibahasa |
+
+Terjemahan qwen-mt mendukung semua bahasa di atas. Hasil pengenalan suara untuk Jepang, Korea, Hindi, Arab, Rusia, Bengali dan Urdu belum diuji di mod ini.
+
+## OpenRouter
+
+Satu kunci untuk banyak model (https://openrouter.ai/settings/keys). Suara jadi teks lewat `/api/v1/audio/transcriptions`, lalu diterjemahkan lewat `/api/v1/chat/completions`. Pinyin dibuat oleh mod.
+
+- Transkrip bawaan: `qwen/qwen3-asr-1.7b`
+- Terjemahan bawaan: `deepseek/deepseek-v4.1-flash`
+- Model bisa diganti di `BepInEx/config/MyFirstMod.cfg`. Belum diuji di game dengan kunci asli.
+
+## Layanan tambahan (belum diuji di game)
+
+Untuk hasil terbaik tetap pakai **Alibaba berbayar**.
+
+| Layanan | Suara ke teks | Terjemahan | Yang perlu diisi |
+| --- | --- | --- | --- |
+| Cloudflare Workers AI | whisper-large-v3-turbo | qwen3-30b | Token dan account ID. 10.000 Neurons gratis per hari |
+| Deepgram | nova-3 | pakai layanan lain | API key |
+| Azure Speech | short audio REST | pakai layanan lain | Key dan region |
+| AssemblyAI | universal-3-6-pro | pakai layanan lain | API key |
+
+Deepgram dan Azure harus diberi tahu bahasanya: kalau "Others speak" masih Automatic, dipakai bahasa yang sedang dipelajari. Baidu (khusus China): suara ke teks lewat `https://vop.baidu.com/server_api`, hanya Mandarin atau Inggris, terjemahan pakai layanan lain. Tempel dua kunci dalam satu baris: `APIKey:SecretKey`.

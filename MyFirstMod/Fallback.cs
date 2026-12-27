@@ -13,11 +13,11 @@ public partial class AdminPanel
 
 	private static readonly int[][] Plans =
 	{
-		new[] { Alibaba, Groq, DeepSeek, OpenAI, Google, AlibabaCn, SiliconFlow, Zhipu, StepFun },
-		new[] { Alibaba, DeepSeek, OpenAI, AlibabaCn, StepFun },
-		new[] { Groq, Google, SiliconFlow },
+		new[] { Alibaba, Groq, DeepSeek, OpenAI, Google, AlibabaCn, SiliconFlow, Zhipu, StepFun, OpenRouter, Cloudflare, Deepgram, Azure, Assembly, Baidu },
+		new[] { Alibaba, DeepSeek, OpenAI, AlibabaCn, StepFun, OpenRouter },
+		new[] { Groq, Google, SiliconFlow, Cloudflare, Azure },
 		// Reachable from mainland China without a VPN.
-		new[] { AlibabaCn, DeepSeek, SiliconFlow, Zhipu, StepFun },
+		new[] { AlibabaCn, DeepSeek, SiliconFlow, Zhipu, StepFun, Baidu },
 	};
 
 	// Why each service sits where it does, in the order of the numbers in the settings file.
@@ -32,6 +32,12 @@ public partial class AdminPanel
 		"China. Free models for speech and translation.",
 		"China. Free translation model; speech is paid.",
 		"China. Cheap speech to text.",
+		"Paid. One key for many models. Not tested in the game yet.",
+		"Free daily allowance. Needs your account ID. Not tested in the game yet.",
+		"Free starting credit, then paid. Speech only. Not tested in the game yet.",
+		"Free hours each month. Speech only. Not tested in the game yet.",
+		"Free starting credit, then paid. Speech only. Not tested in the game yet.",
+		"China. Speech only, Mandarin or English. Needs two keys. Not tested in the game yet.",
 	};
 
 	private const int MyPlan = 4;
@@ -104,7 +110,14 @@ public partial class AdminPanel
 			Rect row = GUILayoutUtility.GetRect(10f, 38f, GUILayout.ExpandWidth(true));
 			Rect up = new Rect(row.xMax - 68f, row.y + 6f, 32f, 26f), down = new Rect(row.xMax - 34f, row.y + 6f, 32f, 26f);
 			Box(new Rect(row.x, row.y + 2f, row.width, row.height - 4f), dragged == provider ? new Color(Accent.r, Accent.g, Accent.b, 0.45f) : new Color(1f, 1f, 1f, 0.07f), 6f);
-			GUI.Label(new Rect(row.x + 10f, row.y + 9f, row.width - 82f, 22f), $"≡  {i + 1}. {Providers[provider]}  [{State(provider)}]", muted);
+			GUI.Label(new Rect(row.x + 10f, row.y + 9f, 18f, 22f), "≡", muted);
+			// Each company's own mark; a globe for those we have none for yet.
+			Texture2D mark = IconPicture(ProviderLogos[provider]);
+			if ((bool)mark)
+			{
+				GUI.DrawTexture(new Rect(row.x + 32f, row.y + 9f, 20f, 20f), mark, ScaleMode.ScaleToFit);
+			}
+			GUI.Label(new Rect(row.x + 60f, row.y + 9f, row.width - 132f, 22f), $"{i + 1}. {Providers[provider]}  [{State(provider)}]", muted);
 			if (i > 0 && GUI.Button(up, "▲"))
 			{
 				wantedOrder = Moved(order, i, i - 1);
@@ -139,7 +152,7 @@ public partial class AdminPanel
 			// What the one in use is good for, without nine lines of reasons.
 			GUILayout.Label($"{Providers[Settings.VoiceProvider.Value]}: {Lang.T(Reasons[Settings.VoiceProvider.Value])}", muted);
 		}
-		if (plan == 2 || Settings.VoiceProvider.Value == Groq || Settings.VoiceProvider.Value == Google || Settings.VoiceProvider.Value == SiliconFlow)
+		if (plan == 2 || Settings.VoiceProvider.Value == Groq || Settings.VoiceProvider.Value == Google || Settings.VoiceProvider.Value == SiliconFlow || Settings.VoiceProvider.Value == Cloudflare || Settings.VoiceProvider.Value == Azure)
 		{
 			GUILayout.Label($"<color=#FFB347><b>{Lang.T("Warning: free plans often fail and can be slow, because they have small limits. For smooth subtitles use a paid service.")}</b></color>", muted);
 		}

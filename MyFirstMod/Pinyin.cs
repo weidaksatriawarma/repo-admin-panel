@@ -180,6 +180,37 @@ public static class Pinyin
 		fitted.Clear();
 	}
 
+	private static bool GameInKanaOrHangul()
+	{
+		if (!LocalizationManager.instance)
+		{
+			return false;
+		}
+		string code = SemiFunc.LocaleGetCode() ?? "";
+		return code.StartsWith("ja", StringComparison.OrdinalIgnoreCase) || code.StartsWith("ko", StringComparison.OrdinalIgnoreCase) ||
+			new[] { "hi", "ar", "bn", "ur", "ru", "uk" }.Any(own => code.StartsWith(own, StringComparison.OrdinalIgnoreCase));
+	}
+
+	private static void Sound(TMP_Text text, ref string value)
+	{
+		string shown;
+		if (PlayerNames.Is(text, value))
+		{
+			shown = PlayerNames.Show(text, value);
+		}
+		else
+		{
+			if (Written(text, value) || !text.richText || (bool)text.GetComponentInParent<TMP_InputField>())
+			{
+				return;
+			}
+			shown = value + Mark + "<color=#C9CEDA>" + Romaji.Read(Protected.Replace(value, "")) + "</color></size>";
+		}
+		changes.Remove(text);
+		changes.Add(text, new Change { Original = value, Shown = shown });
+		value = shown;
+	}
+
 	private static bool GameInChinese()
 	{
 		if (!LocalizationManager.instance)
@@ -276,6 +307,13 @@ public static class Pinyin
 		if (mode != Off && Untranslated(value) && GameInChinese())
 		{
 			value = "手柄";
+		}
+		// Japanese and Korean get their sound under them, in names and in what players write. A game
+		// set to one of those languages is left alone, or every menu would be doubled.
+		if (mode != Off && !string.IsNullOrEmpty(value) && Romaji.Needed(value) && !Done(value) && !GameInKanaOrHangul())
+		{
+			Sound(__instance, ref value);
+			return;
 		}
 		if (mode == Off || string.IsNullOrEmpty(value) || !value.Any(IsHanzi) || Done(value) || Measure.IsMatch(value) || AdminPanel.IsCredit(__instance))
 		{

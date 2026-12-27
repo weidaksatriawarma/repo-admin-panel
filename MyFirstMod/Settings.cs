@@ -7,7 +7,7 @@ namespace MyFirstMod;
 // Choices made before this file existed are read from PlayerPrefs once, as the starting value.
 public static class Settings
 {
-	public static ConfigEntry<bool> God, FpsBoost;
+	public static ConfigEntry<bool> God, FpsBoost, ChatAI, ReplyBox;
 
 	public static ConfigEntry<bool> Stamina;
 
@@ -43,9 +43,9 @@ public static class Settings
 
 	public static ConfigEntry<bool> VoiceOn, VoiceFallback, VoiceHistory, WordByWord, RoundSummary, Mission;
 
-	public static ConfigEntry<int> VoiceProvider, VoiceMinutes, VoiceInto, VoiceFrom, VoiceWhen, Dictionary, VoicePlan;
+	public static ConfigEntry<int> Mode, VoiceProvider, VoiceMinutes, VoiceInto, VoiceFrom, VoiceWhen, Dictionary, VoicePlan;
 
-	public static ConfigEntry<string> VoiceWorkspace, OpenAIListen, OpenAITranslate, GroqListen, GroqTranslate, DeepSeekTranslate, GeminiModel, SiliconListen, SiliconTranslate, ZhipuListen, ZhipuTranslate, StepListen, StepTranslate, VoiceOrder, AlibabaTranslate;
+	public static ConfigEntry<string> VoiceWorkspace, CloudflareAccount, CloudflareTranslate, AzureRegion, AlibabaChat, AlibabaSmart, OpenRouterListen, OpenRouterTranslate, OpenAIListen, OpenAITranslate, GroqListen, GroqTranslate, DeepSeekTranslate, GeminiModel, SiliconListen, SiliconTranslate, ZhipuListen, ZhipuTranslate, StepListen, StepTranslate, VoiceOrder, AlibabaTranslate;
 
 	public static void Bind(ConfigFile file, int systemLanguage)
 	{
@@ -75,13 +75,23 @@ public static class Settings
 		RoundSummary = file.Bind("Learning", "RoundSummary", true, "After a round, show up to 5 new words that were heard, and ask them again later.");
 		Mission = file.Bind("Learning", "DailyMission", true, "Three words to use in the game chat each day.");
 		VoiceHistory = file.Bind("Voice", "SaveHistory", true, "Keep what was heard on this PC, without names, to review later.");
-		VoiceProvider = file.Bind("Voice", "Provider", 0, new ConfigDescription("0 Alibaba, 1 OpenAI, 2 Groq (has a free plan), 3 DeepSeek, 4 Google Gemini (has a free plan), 5 Alibaba China, 6 SiliconFlow, 7 Zhipu, 8 StepFun.", new AcceptableValueRange<int>(0, 8)));
+		VoiceProvider = file.Bind("Voice", "Provider", 0, new ConfigDescription("0 Alibaba, 1 OpenAI, 2 Groq (has a free plan), 3 DeepSeek, 4 Google Gemini (has a free plan), 5 Alibaba China, 6 SiliconFlow, 7 Zhipu, 8 StepFun, 9 OpenRouter, 10 Cloudflare, 11 Deepgram, 12 Azure, 13 AssemblyAI, 14 Baidu.", new AcceptableValueRange<int>(0, 14)));
 		VoiceInto = file.Bind("Voice", "TranslateInto", 0, new ConfigDescription("0 automatic (English or Chinese), 1 Russian, 2 French, 3 Chinese, 4 English, 5 Indonesian.", new AcceptableValueRange<int>(0, 5)));
 		Dictionary = file.Bind("Learn", "Dictionary", 0, new ConfigDescription("Meanings of chat messages: 0 automatic, 1 English, 2 Indonesian, 3 Russian, 4 French.", new AcceptableValueRange<int>(0, 4)));
-		VoiceFrom = file.Bind("Voice", "OthersSpeak", 0, new ConfigDescription("0 automatic, 1 Chinese, 2 English, 3 Indonesian.", new AcceptableValueRange<int>(0, 3)));
+		VoiceFrom = file.Bind("Voice", "OthersSpeak", 0, new ConfigDescription("0 automatic, 1 Chinese, 2 English, 3 Indonesian, 4 Japanese, 5 Korean, 6 Hindi, 7 Arabic, 8 Russian, 9 Bengali, 10 Urdu.", new AcceptableValueRange<int>(0, 10)));
 		VoiceWhen = file.Bind("Voice", "WhenToTranslate", 0, new ConfigDescription("0 only while the key is held, 1 the key turns it on and off, 2 always (costs the most).", new AcceptableValueRange<int>(0, 2)));
 		VoiceMinutes = file.Bind("Voice", "MinutesPerSession", 30, new ConfigDescription("Most speech sent each time the game runs.", new AcceptableValueRange<int>(1, 240)));
 		VoiceWorkspace = file.Bind("Voice", "AlibabaWorkspace", "", "Workspace ID from Alibaba Model Studio. Not a key. API keys are never kept in this file.");
+		OpenRouterListen = file.Bind("Voice", "OpenRouterTranscribeModel", "qwen/qwen3-asr-1.7b", "OpenRouter speech to text model. The list is at openrouter.ai/models?output_modalities=transcription");
+		OpenRouterTranslate = file.Bind("Voice", "OpenRouterTranslateModel", "deepseek/deepseek-v4.1-flash", "OpenRouter translation model.");
+		CloudflareAccount = file.Bind("Voice", "CloudflareAccount", "", "Cloudflare account ID. Not a key.");
+		CloudflareTranslate = file.Bind("Voice", "CloudflareTranslateModel", "@cf/qwen/qwen3-30b-a3b-fp8", "Cloudflare translation model.");
+		AzureRegion = file.Bind("Voice", "AzureRegion", "southeastasia", "Region of your Azure Speech resource.");
+		ChatAI = file.Bind("Voice", "AIReplies", false, "Translate what others type, and suggest replies, with your AI service. Sends their message to that service.");
+		AlibabaChat = file.Bind("Voice", "AlibabaChatModel", "qwen-flash", "Alibaba model for typed chat and reply suggestions.");
+		ReplyBox = file.Bind("Voice", "ReplyIdeasOnScreen", true, "Show the suggested replies on screen, with pinyin and meaning.");
+		Mode = file.Bind("Voice", "Mode", 1, new ConfigDescription("How much the AI is asked: 0 save money, 1 balanced, 2 smart.", new AcceptableValueRange<int>(0, 2)));
+		AlibabaSmart = file.Bind("Voice", "AlibabaSmartModel", "qwen-plus", "Alibaba model for typed chat and replies in the smart mode.");
 		OpenAIListen = file.Bind("Voice", "OpenAITranscribeModel", "gpt-transcribe", "OpenAI speech to text model.");
 		// OpenAI switches the old default off on 26 February 2027.
 		if (OpenAIListen.Value == "gpt-4o-mini-transcribe")

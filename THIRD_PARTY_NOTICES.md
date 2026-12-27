@@ -35,7 +35,8 @@ Authors, licensed under the SIL Open Font License 1.1. The font itself is not in
 
 ## Service logos
 
-`icons/ai-*.png` are the website icons of Alibaba Cloud, OpenAI, Groq, DeepSeek and Google Gemini. They are trademarks of
+`icons/ai-*.png` are the website icons of Alibaba Cloud, OpenAI, Groq, DeepSeek, Google Gemini, SiliconFlow, Zhipu,
+StepFun, OpenRouter, Cloudflare, Deepgram, Microsoft (for Azure Speech), AssemblyAI and Baidu. They are trademarks of
 their owners, used only to mark which service is which. They are not covered by this project's licence.
 
 ## CC-CEDICT

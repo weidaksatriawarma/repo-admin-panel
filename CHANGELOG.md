@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.3.3
+
+- Each AI service in the list has its own company logo
+- The word on screen no longer overlaps its pinyin when the meaning takes two lines
+- Voices are no longer dropped while a level loads and the speaker has no character yet
+- Translation is told to expect dialects, internet and Gen Z slang and to give the meaning, casually; Cantonese is named when the service recognises it
+- A name or nickname that is translated as its own pinyin is marked as one, with what its characters mean
+- Save money, Balanced and Smart modes now also set how much the AI chat help is used
+- Suggested replies are shown on screen with characters, pinyin and meaning, to say aloud or send from the word wheel
+- Baidu speech added for China (Mandarin or English, speech only; not yet tested with real keys)
+- Optional AI for typed chat (off by default): a translation and three replies to choose in the word wheel; nothing is sent unless picked
+- Cloudflare, Deepgram, Azure Speech and AssemblyAI added (not yet tested in the game); Deepgram, Azure and AssemblyAI only write down speech, so another saved service translates, Alibaba first
+- OpenRouter added as an AI service for voice subtitles (not yet tested in the game)
+- WeChat number and QR code on the About page, beside Discord and WhatsApp
+
+## 1.3.2
+
+- Every export is a new file named with the date and time, so earlier exports are kept
+- Voice history and its exports note the date first and last heard, the language, what it was translated into and by which AI
+- Hindi, Bengali, Arabic, Urdu and Russian are written in Latin letters too; Arabic and Urdu without their unwritten short vowels
+- "Others speak" adds Japanese, Korean, Hindi, Arabic, Russian, Bengali and Urdu, and says which AI suits each
+- Company logos in the list of AI services
+- Japanese kana and Korean hangul are written in Latin letters too, in names, chat and voice subtitles
+- English for messages of several lines, such as why you were disconnected
+- Voice, Learn, Settings and About work in the main menu and lobby; clicks on the panel no longer press the game's buttons behind it
+- Voice history: mark a line wrong and write the correct words and translation; export as a table; import from a file; keeps 5,000 lines
+
 ## 1.3.1
 
 - Voice subtitles translate only when you press L (or switch it on, or always): less to pay

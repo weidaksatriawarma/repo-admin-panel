@@ -102,5 +102,6 @@
     <EmbeddedResource Include="icons\*.png" LogicalName="MyFirstMod.icon.%(Filename).png" />
     <EmbeddedResource Include="qr.png" LogicalName="MyFirstMod.qr.png" />
     <EmbeddedResource Include="qr-personal.png" LogicalName="MyFirstMod.qr-personal.png" />
+    <EmbeddedResource Include="qr-wechat.png" LogicalName="MyFirstMod.qr-wechat.png" />
   </ItemGroup>
 </Project>

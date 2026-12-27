@@ -346,7 +346,7 @@ public partial class AdminPanel
 		}
 
 		// The words of the topic, in two columns in the middle.
-		Phrase[] list = shownWords = cardGroup == ReplyTopic ? Replies() : cardGroup == Favorites ? FavoriteWords() : Phrases.All[cardGroup];
+		Phrase[] list = shownWords = cardGroup == ReplyTopic ? CurrentReplies() : cardGroup == Favorites ? FavoriteWords() : Phrases.All[cardGroup];
 		if (cardGroup != pagedTopic)
 		{
 			pagedTopic = cardGroup;

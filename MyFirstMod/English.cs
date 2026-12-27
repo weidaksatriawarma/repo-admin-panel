@@ -132,6 +132,21 @@ public static class English
 		{
 			return "Gamepad";
 		}
+		// Words of the disconnect message, in case the game's tables lack them.
+		if (key == "原因：" || key == "原因:")
+		{
+			return "Cause:";
+		}
+		if (key == "房主断开连接")
+		{
+			return "Host disconnected";
+		}
+		// A message of several lines, such as why the game disconnected, is looked up line by line.
+		if (key.IndexOf('\n') >= 0)
+		{
+			string[] found = key.Split('\n').Select(line => Find(line)).Where(line => !string.IsNullOrEmpty(line)).ToArray();
+			return found.Length > 0 ? string.Join("\n", found) : null;
+		}
 		// "Goal > do this": the two halves are translated apart.
 		int arrow = key.LastIndexOf('>');
 		if (arrow > 0 && arrow < key.Length - 1)

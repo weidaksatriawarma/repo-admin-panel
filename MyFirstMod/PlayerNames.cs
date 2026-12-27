@@ -52,8 +52,10 @@ public static class PlayerNames
 		int[] colours = Enumerable.Range(0, hanzi.Length).ToArray();
 		int count = 0;
 		string painted = string.Concat(safe.Select(c => Pinyin.IsHanzi(c) ? Pinyin.Paint(c.ToString(), count++) : c.ToString()));
-		string under = Pinyin.Read(hanzi, colours);
-		string meaning = Meaning(name);
+		// A Japanese or Korean name gets its sound; the pinyin of its kanji would be the wrong language.
+		bool other = Romaji.Needed(name);
+		string under = other ? Romaji.Read(safe) : Pinyin.Read(hanzi, colours);
+		string meaning = other ? null : Meaning(name);
 		if (meaning != null)
 		{
 			under += "<color=#C9CEDA> · " + meaning + "</color>";
@@ -80,6 +82,10 @@ public static class PlayerNames
 	// The pinyin of a name's hanzi and what they mean, or nothing for a name without hanzi.
 	public static string Under(string name)
 	{
+		if (Romaji.Needed(name))
+		{
+			return Romaji.Read(name.Replace('<', '\u2039'));
+		}
 		string hanzi = string.Concat(name.Where(Pinyin.IsHanzi));
 		if (hanzi.Length == 0)
 		{

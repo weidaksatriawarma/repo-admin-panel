@@ -14,6 +14,8 @@ items, furniture and the things you shout to your friends.
 > It also has an admin panel with cheats: god mode and infinite stamina are **on** at every start.
 > Turn them off in **F8 > Player**, and use it with friends who are happy for you to.
 
+🎙️ **Live voice transcript and translation.** See what other players say as text, with pinyin and the meaning, shortly after each sentence. 💬 **AI chat help** translates what others type and suggests replies. Needs your own AI key. [Voice subtitles](#voice-subtitles-beta)
+
 ## 🎯 What you get
 
 | You want to | The mod gives you |
@@ -30,20 +32,25 @@ All 192 valuables are named, and so is common furniture.
 
 ## Voice subtitles (beta)
 
-Off by default. With your own API key, the mod shows what other players say: Chinese first with pinyin, then the translation (Simplified Chinese, English, Indonesian, Russian or French).
+Off by default. It works in the lobby and on loading screens too. With your own API key, the mod shows what other players say: Chinese first with pinyin, then the translation (Simplified Chinese, English, Indonesian, Russian or French).
 
 | What | How |
 |---|---|
-| Choose a service | Alibaba, Groq, DeepSeek, OpenAI or Google Gemini. For mainland China: Alibaba China, SiliconFlow, Zhipu or StepFun (not yet tested in the game) |
+| Others speak | Automatic, Chinese, English, Indonesian, Japanese, Korean, Hindi, Arabic, Russian, Bengali or Urdu (the mod says which service suits each; the last seven are new and not yet tested with real speech) |
+| Read other scripts | Japanese kana, Korean, Hindi, Bengali, Arabic, Urdu and Russian are also written in Latin letters (Arabic and Urdu without short vowels) |
+| Choose a service | Alibaba (paid is recommended for the best result), Groq, DeepSeek, OpenAI, Google Gemini, OpenRouter, Cloudflare, Deepgram, Azure Speech or AssemblyAI. For mainland China: Alibaba China, SiliconFlow, Zhipu, StepFun or Baidu. Only Alibaba is well tested; several of the others are untested in the game |
+| Dialects and slang | The translator is told to expect Cantonese, Sichuanese and other dialects, and Gen Z internet slang (results depend on the service) |
+| Reply ideas | Three replies with characters, pinyin and meaning, to say aloud or send from the word wheel (off by default) |
 | Pay only when you want | Translate while a key or mouse side button is held, switch it on and off, or always |
-| Money or quality | Save money, Balanced, or Best quality |
+| Money or quality | Save money, Balanced, or Smart |
 | Know what you spend | Usage for today and this month, with an estimated cost for Alibaba |
 | Keep it going | Put your services in your own order; the mod moves to the next when one runs out |
-| Learn from it | Word by word meaning, suggested replies, and a history you can review and export |
+| Learn from it | Word by word meaning, suggested replies, and a history you can review, correct and export with dates |
 
 Alibaba is the one tested most so far. It takes DANA from Indonesia. Do not buy its monthly Token Plan: that is for coding tools only. Free plans often fail and can be slow.
 
 - **What leaves your PC:** while it is on, other players' speech is sent to the service you choose. Tell your room, and switch it off if they object. Your own microphone is not sent.
+- **AI chat help (optional, off):** when you switch it on, messages other players type are sent to your AI service for a translation and reply ideas. In Balanced mode spoken questions are sent for reply ideas too, and in Smart mode everything heard, with the last few lines. Player names are not added, and nothing is posted to the chat unless you pick it. AI can be wrong: read a reply before you send it.
 - **Cost:** the service charges your account. The mod stops at the minutes you set for each session.
 - **Your key:** encrypted for your Windows account and kept in `%LOCALAPPDATA%\DewataLingo`, not in the mod or config folders. It is only sent to the service you chose.
 
@@ -167,7 +174,7 @@ China and Bali share the same clock (UTC+8).
 
 💬 **Prefer WhatsApp?** Chat me directly: [+62 851-7975-5016](https://wa.me/6285179755016)
 
-🟢 **WeChat / 微信:** [find it on my website](https://www.agungweida.com/zh) · 微信请看我的网站
+🟢 **WeChat / 微信:** +6285179755016 (or scan the QR code on the in-game About page) · [website](https://www.agungweida.com/zh)
 
 [Play with me](https://www.agungweida.com/en/play-english) · [Main bareng](https://www.agungweida.com/id/play-english) · [和我一起玩](https://www.agungweida.com/zh/play-english) · [Steam](https://steamcommunity.com/id/dewatatech/)
 

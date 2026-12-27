@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -15,6 +16,12 @@ public static class Heard
 	{
 		public string said = "", reading = "", meaning = "", when = "";
 
+		// The first time it was heard, the language spoken, the one translated into, and the AI used.
+		public string first = "", language = "", into = "", ai = "";
+
+		// What the player says is right, when the AI got the words or the translation wrong.
+		public string rightSaid = "", rightMeaning = "";
+
 		public int times = 1;
 	}
 
@@ -24,16 +31,17 @@ public static class Heard
 
 		public int version = 1;
 
+		// When the file was written.
+		public string exported = "";
+
 		public List<Line> lines = new List<Line>();
 	}
 
-	private const int Most = 500, MostBytes = 1024 * 1024;
+	private const int Most = 5000, MostBytes = 8 * 1024 * 1024;
 
 	private static List<Line> lines;
 
 	private static string Current => Path.Combine(UserWords.Home, "voice-history.json");
-
-	private static string Exported => Path.Combine(UserWords.Home, "voice-history-export.json");
 
 	// Newest first.
 	public static List<Line> Lines
@@ -85,11 +93,21 @@ public static class Heard
 			reading = UserWords.Clean(line.reading),
 			meaning = UserWords.Clean(line.meaning),
 			when = UserWords.Clean(line.when),
+			// Lines saved before this was noted, and heard only once, were first heard when last heard.
+			first = UserWords.Clean(line.first).Length > 0 ? UserWords.Clean(line.first) : line.times <= 1 ? UserWords.Clean(line.when) : "",
+			language = UserWords.Clean(line.language),
+			into = UserWords.Clean(line.into),
+			ai = UserWords.Clean(line.ai),
+			rightSaid = UserWords.Clean(line.rightSaid),
+			rightMeaning = UserWords.Clean(line.rightMeaning),
 			times = Mathf.Clamp(line.times, 1, 9999),
 		}).Where(line => line.said.Length > 0).Take(Most).ToList();
 	}
 
-	private static string Write() => JsonConvert.SerializeObject(new Book { lines = Lines }, Formatting.Indented);
+	private static string Write(Formatting layout = Formatting.None) => JsonConvert.SerializeObject(new Book { lines = Lines, exported = Now() }, layout);
+
+	// The same shape on every PC, whatever its calendar and date settings.
+	private static string Now() => DateTime.Now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
 
 	// Null if it was written, else what went wrong.
 	private static string Put(string path, string text)
@@ -115,7 +133,7 @@ public static class Heard
 	}
 
 	// Something heard again moves to the top and is counted: those are the ones worth learning.
-	public static void Add(string said, string reading, string meaning)
+	public static void Add(string said, string reading, string meaning, string language, string into, string ai)
 	{
 		said = UserWords.Clean(said);
 		if (said.Length == 0)
@@ -125,7 +143,7 @@ public static class Heard
 		Line line = Lines.Find(other => other.said == said);
 		if (line == null)
 		{
-			line = new Line { said = said };
+			line = new Line { said = said, first = Now() };
 		}
 		else
 		{
@@ -134,11 +152,20 @@ public static class Heard
 		}
 		line.reading = UserWords.Clean(reading);
 		line.meaning = UserWords.Clean(meaning).Length > 0 ? UserWords.Clean(meaning) : line.meaning;
-		line.when = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+		line.when = Now();
+		line.language = language.Length > 0 ? UserWords.Clean(language) : line.language;
+		// Kept as it was when nothing was translated this time.
+		if (UserWords.Clean(meaning).Length > 0)
+		{
+			line.into = UserWords.Clean(into);
+			line.ai = UserWords.Clean(ai);
+		}
 		Lines.Insert(0, line);
 		if (Lines.Count > Most)
 		{
-			Lines.RemoveRange(Most, Lines.Count - Most);
+			// The oldest goes first, but a line the player corrected is worth more than one they did not.
+			int oldest = Lines.FindLastIndex(other => other.rightSaid.Length == 0 && other.rightMeaning.Length == 0);
+			Lines.RemoveAt(oldest > 0 ? oldest : Lines.Count - 1);
 		}
 		Save();
 	}
@@ -155,13 +182,53 @@ public static class Heard
 		Save();
 	}
 
-	public static string Export(out string json)
+	public static void Correct(Line line, string said, string meaning)
 	{
-		json = Write();
-		return Put(Exported, json);
+		said = UserWords.Clean(said);
+		meaning = UserWords.Clean(meaning);
+		// Left as it was is not a correction.
+		line.rightSaid = said == line.said ? "" : said;
+		line.rightMeaning = meaning == line.meaning ? "" : meaning;
+		Save();
 	}
 
-	// Adds what is not there yet. The number added, or -1 if the text is not a history.
+	public static string Export(string name, out string json)
+	{
+		json = Write(Formatting.Indented);
+		return Put(Path.Combine(UserWords.Home, name), json);
+	}
+
+	// The same lines as a table, for a spreadsheet. Null if it was written.
+	public static string ExportTable(string name)
+	{
+		// A cell starting like a formula would be run by a spreadsheet, and other players choose these words.
+		string Cell(string text) => "\"" + (text.Length > 0 && "=+-@".IndexOf(text[0]) >= 0 ? "'" : "") + text.Replace("\"", "\"\"") + "\"";
+		var table = new StringBuilder("date first heard,date last heard,times,language,heard,pinyin,translation,translated into,AI,correct words,correct translation\r\n");
+		foreach (Line line in Lines)
+		{
+			table.Append(string.Join(",", Cell(line.first), Cell(line.when), line.times.ToString(), Cell(line.language), Cell(line.said), Cell(line.reading), Cell(line.meaning), Cell(line.into), Cell(line.ai), Cell(line.rightSaid), Cell(line.rightMeaning))).Append("\r\n");
+		}
+		return Put(Path.Combine(UserWords.Home, name), table.ToString());
+	}
+
+	// From the newest export in the folder: your own, or one a friend sent that was put there.
+	public static int ImportFile()
+	{
+		try
+		{
+			// A file copied in keeps its old changed time, so the time it arrived counts too.
+			FileInfo newest = Directory.Exists(UserWords.Home) ? new DirectoryInfo(UserWords.Home).GetFiles("voice-history-export*.json")
+				.OrderByDescending(file => file.CreationTimeUtc > file.LastWriteTimeUtc ? file.CreationTimeUtc : file.LastWriteTimeUtc).FirstOrDefault() : null;
+			return newest != null && newest.Length <= MostBytes ? Import(File.ReadAllText(newest.FullName, Encoding.UTF8)) : -1;
+		}
+		catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+		{
+			return -1;
+		}
+	}
+
+	// Adds what is not there yet, and corrections for lines that have none. The number of lines
+	// added or corrected, or -1 if the text is not a history.
 	public static int Import(string json)
 	{
 		List<Line> found = Parse(json);
@@ -169,11 +236,32 @@ public static class Heard
 		{
 			return -1;
 		}
-		var known = new HashSet<string>(Lines.Select(line => line.said));
-		var more = found.Where(line => known.Add(line.said)).Take(Most - Lines.Count).ToList();
-		Lines.AddRange(more);
+		var known = new Dictionary<string, Line>();
+		foreach (Line line in Lines)
+		{
+			known[line.said] = line;
+		}
+		int changed = 0;
+		foreach (Line line in found)
+		{
+			if (!known.TryGetValue(line.said, out Line mine))
+			{
+				if (Lines.Count < Most)
+				{
+					Lines.Add(line);
+					known[line.said] = line;
+					changed++;
+				}
+			}
+			else if (mine.rightSaid.Length == 0 && mine.rightMeaning.Length == 0 && line.rightSaid.Length + line.rightMeaning.Length > 0)
+			{
+				mine.rightSaid = line.rightSaid;
+				mine.rightMeaning = line.rightMeaning;
+				changed++;
+			}
+		}
 		Save();
-		return more.Count;
+		return changed;
 	}
 }
 
@@ -189,6 +277,11 @@ public partial class AdminPanel
 
 	private float clearAsked;
 
+	// The line being corrected, and what is in its two boxes.
+	private Heard.Line correcting;
+
+	private string draftSaid = "", draftMeaning = "";
+
 	private void DrawHeard()
 	{
 		Section("Heard in game (review)", "book");
@@ -203,9 +296,10 @@ public partial class AdminPanel
 		{
 			("Export history", () =>
 			{
-				string problem = Heard.Export(out string json);
+				string name = ExportName("voice-history-export", ".json");
+				string problem = Heard.Export(name, out string json);
 				GUIUtility.systemCopyBuffer = json;
-				heardNote = problem ?? Lang.T("Copied, and saved as voice-history-export.json.");
+				heardNote = problem ?? Lang.F("Copied, and saved as {0}.", name);
 			}),
 			("Import from clipboard", () =>
 			{
@@ -232,6 +326,20 @@ public partial class AdminPanel
 				heardFrom = 0;
 			}),
 		}, "selected.");
+		Grid(2, new (string, System.Action)[]
+		{
+			("Export as a table", () =>
+			{
+				string name = ExportName("voice-history-export", ".csv");
+				heardNote = Heard.ExportTable(name) ?? Lang.F("Saved as {0}. It opens in Excel.", name);
+			}),
+			("Import from the file", () =>
+			{
+				int added = Heard.ImportFile();
+				heardNote = added < 0 ? Lang.T("No readable voice history export was found.") : Lang.F("Lines added: {0}", added);
+			}),
+			("Open the folder", () => Application.OpenURL(new System.Uri(UserWords.Home).AbsoluteUri)),
+		}, "selected.");
 		if (heardNote.Length > 0)
 		{
 			GUILayout.Label(heardNote, muted);
@@ -246,7 +354,7 @@ public partial class AdminPanel
 		var page = (heardOften ? all.OrderByDescending(line => line.times).ToList() : all).Skip(heardFrom).Take(HeardPage).ToList();
 		foreach (Heard.Line line in page)
 		{
-			GUILayout.Label($"<color=#FFB347><b>{Lang.T("THEY SAID")}</b></color>  ×{line.times}\n{line.said}");
+			GUILayout.Label($"<color=#FFB347><b>{Lang.T("THEY SAID")}</b></color>  ×{line.times}  <color=#9AA0AE>{line.when} {line.language}</color>\n{line.said}");
 			if (line.reading.Length > 0)
 			{
 				GUILayout.Label(line.reading, muted);
@@ -255,8 +363,39 @@ public partial class AdminPanel
 			{
 				GUILayout.Label($"<color=#7FD4FF><b>{Lang.T("TRANSLATION")}</b></color>\n{line.meaning}", muted);
 			}
-			Grid(2, new (string, System.Action)[]
+			if (line.rightSaid.Length > 0)
 			{
+				GUILayout.Label($"<color=#8CE99A><b>{Lang.T("Correct words")}</b></color>  {line.rightSaid}", muted);
+			}
+			if (line.rightMeaning.Length > 0)
+			{
+				GUILayout.Label($"<color=#8CE99A><b>{Lang.T("Correct translation")}</b></color>  {line.rightMeaning}", muted);
+			}
+			if (correcting == line)
+			{
+				GUILayout.Label(Lang.T("Correct words"), muted);
+				draftSaid = GUILayout.TextField(draftSaid, 120);
+				GUILayout.Label(Lang.T("Correct translation"), muted);
+				draftMeaning = GUILayout.TextField(draftMeaning, 120);
+				Grid(2, new (string, System.Action)[]
+				{
+					("Save the correction", () =>
+					{
+						Heard.Correct(line, draftSaid, draftMeaning);
+						correcting = null;
+					}),
+					("Cancel", () => correcting = null),
+				}, "selected.");
+				continue;
+			}
+			Grid(3, new (string, System.Action)[]
+			{
+				("Wrong", () =>
+				{
+					correcting = line;
+					draftSaid = line.rightSaid.Length > 0 ? line.rightSaid : line.said;
+					draftMeaning = line.rightMeaning.Length > 0 ? line.rightMeaning : line.meaning;
+				}),
 				("Add to my words", () => Study(line)),
 				("Delete", () => Heard.Remove(line)),
 			}, "selected.");
@@ -271,8 +410,10 @@ public partial class AdminPanel
 	// Into the player's own words, so it comes up in the word wheel, the cards and the quiz.
 	private void Study(Heard.Line line)
 	{
-		bool chinese = HasChinese(line.said);
-		string zh = chinese ? line.said : line.meaning, other = chinese ? line.meaning : line.said;
+		// A corrected line is learned as corrected.
+		string said = line.rightSaid.Length > 0 ? line.rightSaid : line.said, meant = line.rightMeaning.Length > 0 ? line.rightMeaning : line.meaning;
+		bool chinese = HasChinese(said);
+		string zh = chinese ? said : meant, other = chinese ? meant : said;
 		if (!HasChinese(zh))
 		{
 			heardNote = Lang.T("This line has no Chinese to learn.");

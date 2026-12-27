@@ -372,12 +372,15 @@ public partial class AdminPanel
 		float scale = Mathf.Max(0.75f, (float)Screen.height / 1080f);
 		GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 		// At the left, under the goals: the top of the screen is where the game counts the money.
-		Rect box = new Rect(14f, 660f, 400f, 78f);
-		Box(box, new Color(0.08f, 0.09f, 0.11f, 0.82f), 12f);
 		var (top, reading, rest) = CardText(phrase);
+		// As tall as the meaning needs: two languages often take two lines.
+		GUIStyle below = new GUIStyle(meaning) { wordWrap = true, alignment = TextAnchor.UpperLeft, clipping = TextClipping.Overflow };
+		float tall = Mathf.Max(18f, below.CalcHeight(new GUIContent(rest), 372f));
+		Rect box = new Rect(14f, 660f, 400f, 68f + tall);
+		Box(box, new Color(0.08f, 0.09f, 0.11f, 0.82f), 12f);
 		Headline(new Rect(box.x + 14f, box.y + 6f, 372f, 30f), top, hanzi, phrase.English);
 		GUI.Label(new Rect(box.x + 14f, box.y + 36f, 372f, 18f), reading, pinyin);
-		GUI.Label(new Rect(box.x + 14f, box.y + 55f, 372f, 18f), rest, meaning);
+		GUI.Label(new Rect(box.x + 14f, box.y + 61f, 372f, tall), rest, below);
 		GUI.matrix = old;
 	}
 }

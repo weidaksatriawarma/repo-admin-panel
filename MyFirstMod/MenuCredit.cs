@@ -15,6 +15,11 @@ public partial class AdminPanel
 
 	private const string WhatsApp = "https://wa.me/6285179755016";
 
+	// WeChat finds people by phone number; it cannot search for an ID that starts with wxid_.
+	private const string WeChatNumber = "+6285179755016";
+
+	private bool weChatCopied;
+
 	private GameObject creditCanvas;
 
 	private RectTransform pointer;

@@ -279,6 +279,18 @@ public partial class AdminPanel
 		}
 	}
 
+	// A new name each time, with the date and time, so an earlier export is never written over.
+	private static string ExportName(string start, string end)
+	{
+		string stamp = start + "-" + System.DateTime.Now.ToString("yyyy-MM-dd_HHmmss", System.Globalization.CultureInfo.InvariantCulture);
+		string name = stamp + end;
+		for (int i = 2; System.IO.File.Exists(System.IO.Path.Combine(UserWords.Home, name)); i++)
+		{
+			name = stamp + "-" + i + end;
+		}
+		return name;
+	}
+
 	private void ExportWords()
 	{
 		var topics = UserWords.Load();
@@ -289,15 +301,16 @@ public partial class AdminPanel
 		}
 		string json = UserWords.Write(topics);
 		GUIUtility.systemCopyBuffer = json;
+		string name = ExportName("my-words-export", ".json");
 		try
 		{
-			System.IO.File.WriteAllText(System.IO.Path.Combine(UserWords.Home, "my-words-export.json"), json);
+			System.IO.File.WriteAllText(System.IO.Path.Combine(UserWords.Home, name), json);
 		}
 		catch (System.Exception error) when (error is System.IO.IOException || error is System.UnauthorizedAccessException)
 		{
 			wordsNote = error.Message;
 			return;
 		}
-		wordsNote = Lang.T("Copied, and saved as my-words-export.json. Send it to a friend.");
+		wordsNote = Lang.F("Copied, and saved as {0}. Send it to a friend.", name);
 	}
 }
