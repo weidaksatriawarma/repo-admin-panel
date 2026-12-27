@@ -41,11 +41,11 @@ public static class Settings
 
 	public static ConfigEntry<int> Colouring;
 
-	public static ConfigEntry<bool> VoiceOn;
+	public static ConfigEntry<bool> VoiceOn, VoiceFallback, VoiceHistory, WordByWord, RoundSummary, Mission;
 
-	public static ConfigEntry<int> VoiceProvider, VoiceMinutes, VoiceInto, VoiceFrom, Dictionary;
+	public static ConfigEntry<int> VoiceProvider, VoiceMinutes, VoiceInto, VoiceFrom, VoiceWhen, Dictionary, VoicePlan;
 
-	public static ConfigEntry<string> VoiceWorkspace, OpenAIListen, OpenAITranslate;
+	public static ConfigEntry<string> VoiceWorkspace, OpenAIListen, OpenAITranslate, GroqListen, GroqTranslate, DeepSeekTranslate, GeminiModel, SiliconListen, SiliconTranslate, ZhipuListen, ZhipuTranslate, StepListen, StepTranslate, VoiceOrder, AlibabaTranslate;
 
 	public static void Bind(ConfigFile file, int systemLanguage)
 	{
@@ -68,13 +68,46 @@ public static class Settings
 		ItemNames = file.Bind("Learn", "ItemNames", true, "Show the name of the valuable you look at or hold.");
 		Quiz = file.Bind("Learn", "Quiz", false, "Hide the meanings on the Learn page until you click.");
 		VoiceOn = file.Bind("Voice", "Subtitles", false, "Send other players' voices to the chosen service and show the text and a translation.");
-		VoiceProvider = file.Bind("Voice", "Provider", 0, new ConfigDescription("0 Alibaba, 1 OpenAI.", new AcceptableValueRange<int>(0, 1)));
+		VoicePlan = file.Bind("Voice", "Priority", 0, new ConfigDescription("Which services to move between: 0 paid and free, 1 paid only, 2 free plans only, 3 services in China, 4 your own order.", new AcceptableValueRange<int>(0, 4)));
+		VoiceOrder = file.Bind("Voice", "MyOrder", "", "Your own order of services, as their numbers, first one first. Set it in the panel.");
+		VoiceFallback = file.Bind("Voice", "SwitchWhenOut", true, "Move to another service with a saved key when one has no credit, refuses the key or is at its limit.");
+		WordByWord = file.Bind("Learning", "WordByWord", true, "Show each word and its meaning under a voice subtitle.");
+		RoundSummary = file.Bind("Learning", "RoundSummary", true, "After a round, show up to 5 new words that were heard, and ask them again later.");
+		Mission = file.Bind("Learning", "DailyMission", true, "Three words to use in the game chat each day.");
+		VoiceHistory = file.Bind("Voice", "SaveHistory", true, "Keep what was heard on this PC, without names, to review later.");
+		VoiceProvider = file.Bind("Voice", "Provider", 0, new ConfigDescription("0 Alibaba, 1 OpenAI, 2 Groq (has a free plan), 3 DeepSeek, 4 Google Gemini (has a free plan), 5 Alibaba China, 6 SiliconFlow, 7 Zhipu, 8 StepFun.", new AcceptableValueRange<int>(0, 8)));
 		VoiceInto = file.Bind("Voice", "TranslateInto", 0, new ConfigDescription("0 automatic (English or Chinese), 1 Russian, 2 French, 3 Chinese, 4 English, 5 Indonesian.", new AcceptableValueRange<int>(0, 5)));
 		Dictionary = file.Bind("Learn", "Dictionary", 0, new ConfigDescription("Meanings of chat messages: 0 automatic, 1 English, 2 Indonesian, 3 Russian, 4 French.", new AcceptableValueRange<int>(0, 4)));
 		VoiceFrom = file.Bind("Voice", "OthersSpeak", 0, new ConfigDescription("0 automatic, 1 Chinese, 2 English, 3 Indonesian.", new AcceptableValueRange<int>(0, 3)));
+		VoiceWhen = file.Bind("Voice", "WhenToTranslate", 0, new ConfigDescription("0 only while the key is held, 1 the key turns it on and off, 2 always (costs the most).", new AcceptableValueRange<int>(0, 2)));
 		VoiceMinutes = file.Bind("Voice", "MinutesPerSession", 30, new ConfigDescription("Most speech sent each time the game runs.", new AcceptableValueRange<int>(1, 240)));
 		VoiceWorkspace = file.Bind("Voice", "AlibabaWorkspace", "", "Workspace ID from Alibaba Model Studio. Not a key. API keys are never kept in this file.");
-		OpenAIListen = file.Bind("Voice", "OpenAITranscribeModel", "gpt-4o-mini-transcribe", "OpenAI speech to text model.");
+		OpenAIListen = file.Bind("Voice", "OpenAITranscribeModel", "gpt-transcribe", "OpenAI speech to text model.");
+		// OpenAI switches the old default off on 26 February 2027.
+		if (OpenAIListen.Value == "gpt-4o-mini-transcribe")
+		{
+			OpenAIListen.Value = "gpt-transcribe";
+		}
+		GroqListen = file.Bind("Voice", "GroqTranscribeModel", "whisper-large-v3", "Groq speech to text model.");
+		GroqTranslate = file.Bind("Voice", "GroqTranslateModel", "openai/gpt-oss-120b", "Groq translation model.");
+		// The first, faster models misheard too much Chinese.
+		if (GroqListen.Value == "whisper-large-v3-turbo")
+		{
+			GroqListen.Value = "whisper-large-v3";
+		}
+		if (GroqTranslate.Value == "openai/gpt-oss-20b")
+		{
+			GroqTranslate.Value = "openai/gpt-oss-120b";
+		}
+		SiliconListen = file.Bind("Voice", "SiliconFlowTranscribeModel", "FunAudioLLM/SenseVoiceSmall", "SiliconFlow speech to text model.");
+		SiliconTranslate = file.Bind("Voice", "SiliconFlowTranslateModel", "tencent/Hunyuan-MT-7B", "SiliconFlow translation model.");
+		ZhipuListen = file.Bind("Voice", "ZhipuTranscribeModel", "glm-asr-2512", "Zhipu speech to text model.");
+		ZhipuTranslate = file.Bind("Voice", "ZhipuTranslateModel", "glm-4.7-flash", "Zhipu translation model.");
+		StepListen = file.Bind("Voice", "StepFunTranscribeModel", "stepaudio-2.5-asr", "StepFun speech to text model.");
+		StepTranslate = file.Bind("Voice", "StepFunTranslateModel", "step-3.5-flash", "StepFun translation model.");
+		AlibabaTranslate = file.Bind("Voice", "AlibabaTranslateModel", "qwen-mt-flash", "Alibaba translation model: qwen-mt-lite (cheapest), qwen-mt-flash, or qwen-mt-plus (best, about 15 times the price of flash).");
+		DeepSeekTranslate = file.Bind("Voice", "DeepSeekTranslateModel", "deepseek-flash", "DeepSeek translation model.");
+		GeminiModel = file.Bind("Voice", "GeminiModel", "gemini-3.5-flash-lite", "Google Gemini model, for speech to text and translation.");
 		OpenAITranslate = file.Bind("Voice", "OpenAITranslateModel", "gpt-5.4-mini", "OpenAI translation model.");
 		Colouring = file.Bind("Learn", "Colouring", ByWord, new ConfigDescription("0 one colour per word, 1 one per character, 2 one for hanzi and one for pinyin, 3 none.", new AcceptableValueRange<int>(0, 3)));
 		Goals = file.Bind("Learn", "Goals", true, "Show five words to try in each level and how many you used.");

@@ -21,6 +21,9 @@ public partial class AdminPanel
 
 	private static int heardCount;
 
+	// Spoken, so the subtitle already shows it and the chat box is not needed.
+	private static bool heardByVoice;
+
 	private static Harmony studyHarmony;
 
 	private static class Listener
@@ -41,6 +44,8 @@ public partial class AdminPanel
 			{
 				heard = (Safe(__instance.playerName), Safe(_message), Time.unscaledTime);
 				heardCount++;
+				heardByVoice = false;
+				Gather(_message);
 			}
 		}
 	}
@@ -180,7 +185,7 @@ public partial class AdminPanel
 		{
 			return;
 		}
-		bool hearing = HeardLately;
+		bool hearing = HeardLately && !heardByVoice;
 		bool recap = Time.unscaledTime < recapUntil;
 		bool listing = Time.unscaledTime < goalsUntil && goals.Count > 0;
 		if (!hearing && !recap && !listing)
@@ -262,6 +267,7 @@ public partial class AdminPanel
 		if (!knew)
 		{
 			Missed.Add(word.Chinese);
+			Lessons.Add(word.Chinese, word.Pinyin, Settings.Language.Value == 1 ? word.Indonesian : word.English);
 		}
 		PlayerPrefs.SetString(MissedKey, string.Join("\n", Missed));
 		PlayerPrefs.Save();

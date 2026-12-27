@@ -58,7 +58,9 @@ public static class PlayerNames
 		{
 			under += "<color=#C9CEDA> · " + meaning + "</color>";
 		}
-		string shown = Pinyin.Spaced(text, painted, "<size=72%>" + under + "</size>");
+		string shown = Pinyin.Spaced(text, painted, "<size=72%>" + under + "</size>",
+			// A name above a head has room to breathe; a row in a list has not.
+			InList(text) ? 0.8f : 1.25f);
 		// A row in a list is small, so the whole of it shrinks until it fits.
 		if (InList(text) && !text.enableAutoSizing)
 		{
@@ -73,6 +75,18 @@ public static class PlayerNames
 	private static bool InList(TMP_Text text)
 	{
 		return text.GetComponentInParent<MenuSliderPlayerMicGain>() || text.GetComponentInParent<MenuPlayerListed>() || text.GetComponentInParent<MenuPlayerListedSteam>();
+	}
+
+	// The pinyin of a name's hanzi and what they mean, or nothing for a name without hanzi.
+	public static string Under(string name)
+	{
+		string hanzi = string.Concat(name.Where(Pinyin.IsHanzi));
+		if (hanzi.Length == 0)
+		{
+			return "";
+		}
+		string meaning = Meaning(name);
+		return Pinyin.Read(hanzi) + (meaning == null ? "" : "  ·  " + meaning);
 	}
 
 	// Null unless every character is known; half a meaning would mislead.

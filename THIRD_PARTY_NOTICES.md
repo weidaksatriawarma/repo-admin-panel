@@ -33,6 +33,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 The aksara Bali pictures in `aksara/` were drawn with Noto Sans Balinese, copyright the Noto Project
 Authors, licensed under the SIL Open Font License 1.1. The font itself is not included.
 
+## Service logos
+
+`icons/ai-*.png` are the website icons of Alibaba Cloud, OpenAI, Groq, DeepSeek and Google Gemini. They are trademarks of
+their owners, used only to mark which service is which. They are not covered by this project's licence.
+
 ## CC-CEDICT
 
 `dicts/cedict-en.gz` is made from CC-CEDICT (https://www.mdbg.net/chinese/dictionary?page=cc-cedict),

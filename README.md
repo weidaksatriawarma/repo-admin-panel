@@ -56,6 +56,12 @@ top of the panel set the language **you speak**; credits and buttons follow it.
   月相说明 is shown by the game as "Active Moons".
 - **Indonesian menu text** covers menus and settings only; other lines stay in Chinese.
 
+## 🎙️ Voice subtitles (beta)
+
+With your own API key, see what other players say and a translation. Choose Save money, Balanced or
+Best quality, and translate only while a key is held. See [the tutorial](docs/TUTORIAL-AI.md) and
+[the recommended services](docs/REKOMENDASI-API.md). Keys are encrypted on your PC and are never in this repository.
+
 ## 🌺 Balinese
 
 Pick **Balinese** (Latin letters) or **Aksara Bali** on the Learn tab. About 110 words and sentences have
@@ -158,6 +164,18 @@ welcome on [Discord](https://discord.gg/6n8pZJzQEd).
 [YouTube](https://www.youtube.com/@WeidaWebs) · [TikTok](https://www.tiktok.com/@weidaweb) · [Instagram](https://www.instagram.com/weidawebs/) · [Threads](https://www.threads.com/@weidawebs) · [X](https://x.com/WeidaWeb) · [Facebook](https://www.facebook.com/weidaksatriawarma) · [LinkedIn](https://www.linkedin.com/in/weidaksatriawarma) · [Duolingo](https://www.duolingo.com/profile/agungwei)
 
 Enjoying the mod? Share it with a friend who is learning a language, and give it a like on Thunderstore.
+
+## 🔓 Open source: fork it, and keep the credit
+
+Anyone may use, fork, change and share this code (MIT). Keep the [LICENSE](LICENSE) notice, and please show this credit:
+
+> Based on Dewata Lingo by Weida and PT DEWATA ARTIFICIAL INTELLIGENCE, Bali, Indonesia 🇮🇩
+> [dewataai.com](https://dewataai.com) · [dewatatech.com](https://dewatatech.com) · [agungweida.com](https://agungweida.com)
+
+Siapa pun boleh memakai, fork, dan mengubah kode ini. Jangan lupa cantumkan kreditnya.
+任何人都可以使用、分叉和修改本代码，请务必保留署名。
+
+The Dewata Tech name and logo are not covered: give your own version its own name and logo.
 
 ## 🙏 Credits and license
 

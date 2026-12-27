@@ -423,14 +423,14 @@ public static class Pinyin
 
 	// Two lines a fixed distance apart. The game's own line spacing is negative and would
 	// stack them, so the height they really take is measured and then corrected.
-	public static string Spaced(TMP_Text text, string top, string bottom)
+	public static string Spaced(TMP_Text text, string top, string bottom, float apart = 0.8f)
 	{
 		float em = text.fontSize * 0.68f;
 		float height = 1f;
 		string Build() => Small + "<line-height=" + height.ToString("0.00", CultureInfo.InvariantCulture) + "em>" + top + "\n" + bottom;
 		float one = text.GetPreferredValues(Small + top).y;
 		float gap = text.GetPreferredValues(Build()).y - one;
-		height += (0.8f * em - gap) / em;
+		height += (apart * em - gap) / em;
 		return Build();
 	}
 

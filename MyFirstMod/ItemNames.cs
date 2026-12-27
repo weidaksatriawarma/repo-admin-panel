@@ -431,6 +431,10 @@ public partial class AdminPanel
 		PhysGrabber grabber = PhysGrabber.instance;
 		bool gear = grabber && grabber.grabbed && (bool)grabber.grabbedPhysGrabObject && (bool)grabber.grabbedPhysGrabObject.GetComponent<ItemAttributes>();
 		Rect box = new Rect((float)Screen.width / scale / 2f - 220f, (float)Screen.height / scale - (gear ? 420f : 290f), 440f, 92f);
+		if (subtitleTop > 0f)
+		{
+			box.y = Mathf.Min(box.y, subtitleTop / scale - box.height - 10f);
+		}
 		Box(box, new Color(0f, 0f, 0f, 0.4f), 0f);
 		// A flag says which language leads.
 		int target = Settings.Target.Value;

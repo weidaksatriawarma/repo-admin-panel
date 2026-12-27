@@ -4,6 +4,7 @@ using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 namespace MyFirstMod;
 
@@ -11,15 +12,18 @@ namespace MyFirstMod;
 public static class Hotkeys
 {
 	// In the order the About page lists them.
-	public const int Panel = 0, Fly = 1, Status = 2, View = 3, Wheel = 4, Say = 5, Watch = 6, Stop = 7, Teleport = 8, Learn = 9, Hello = 10;
+	public const int Panel = 0, Fly = 1, Status = 2, View = 3, Wheel = 4, Say = 5, Watch = 6, Stop = 7, Teleport = 8, Learn = 9, Hello = 10, Listen = 11, Again = 12, StopVoice = 13;
 
 	private static readonly (string name, Key key)[] Defaults =
 	{
 		("Panel", Key.F8), ("Fly", Key.F4), ("StatusBoxes", Key.F6), ("View", Key.F7), ("WordWheel", Key.F2),
-		("SayWord", Key.F1), ("Watch", Key.F9), ("StopFollowing", Key.F10), ("Teleport", Key.F3), ("LearnLanguage", Key.F5), ("SayHello", Key.Home)
+		("SayWord", Key.F1), ("Watch", Key.F9), ("StopFollowing", Key.F10), ("Teleport", Key.F3), ("LearnLanguage", Key.F5), ("SayHello", Key.Home), ("ListenForSubtitles", Key.L), ("ReplayVoice", Key.K), ("StopAiVoice", Key.End)
 	};
 
-	private static readonly ConfigEntry<Key>[] entries = new ConfigEntry<Key>[11];
+	private static readonly ConfigEntry<Key>[] entries = new ConfigEntry<Key>[14];
+
+	// A mouse button used in place of the key: 0 none, 3 the wheel, 4 and 5 the ones on the side.
+	private static readonly ConfigEntry<int>[] mice = new ConfigEntry<int>[14];
 
 	// The one waiting for a new key, or -1.
 	public static int Waiting = -1;
@@ -43,12 +47,18 @@ public static class Hotkeys
 		for (int i = 0; i < Defaults.Length; i++)
 		{
 			entries[i] = file.Bind("Keys", Defaults[i].name, Defaults[i].key, "Shortcut key.");
+			mice[i] = file.Bind("Keys", Defaults[i].name + "Mouse", 0, new ConfigDescription("Mouse button used instead of the key: 0 none, 3 middle, 4 side back, 5 side forward.", new AcceptableValueRange<int>(0, 5)));
 		}
 		Recheck();
 	}
 
 	public static string Name(int action)
 	{
+		int button = mice[action].Value;
+		if (button > 0)
+		{
+			return button == 3 ? "Mouse 3" : "Mouse " + button;
+		}
 		return entries[action].Value.ToString().Replace("Digit", "").Replace("Numpad", "Num ");
 	}
 
@@ -64,11 +74,19 @@ public static class Hotkeys
 		return key != null && key.isPressed;
 	}
 
-	private static UnityEngine.InputSystem.Controls.KeyControl Control(int action)
+	private static ButtonControl Control(int action)
 	{
 		Keyboard keys = Keyboard.current;
 		Key key = entries[action].Value;
-		if (keys == null || key == Key.None || Waiting >= 0 || Typing || Time.frameCount == chosenFrame)
+		if (Waiting >= 0 || Typing || Time.frameCount == chosenFrame)
+		{
+			return null;
+		}
+		if (mice[action].Value > 0)
+		{
+			return MouseButton(mice[action].Value);
+		}
+		if (keys == null || key == Key.None)
 		{
 			return null;
 		}
@@ -80,13 +98,39 @@ public static class Hotkeys
 		return keys[key];
 	}
 
-	// Takes the next key pressed. True once something was chosen.
+	private static ButtonControl MouseButton(int button)
+	{
+		Mouse mouse = Mouse.current;
+		return mouse == null ? null : button == 3 ? mouse.middleButton : button == 4 ? mouse.backButton : button == 5 ? mouse.forwardButton : null;
+	}
+
+	// Takes the next key or side button pressed. True once something was chosen.
 	public static bool Capture()
 	{
 		Keyboard keys = Keyboard.current;
 		if (Waiting < 0 || keys == null)
 		{
 			return false;
+		}
+		// Left and right are needed to play and to click here, so only the other three.
+		for (int button = 3; button <= 5; button++)
+		{
+			if (MouseButton(button)?.wasPressedThisFrame != true)
+			{
+				continue;
+			}
+			for (int i = 0; i < mice.Length; i++)
+			{
+				if (mice[i].Value == button)
+				{
+					mice[i].Value = mice[Waiting].Value;
+				}
+			}
+			mice[Waiting].Value = button;
+			Recheck();
+			Waiting = -1;
+			chosenFrame = Time.frameCount;
+			return true;
 		}
 		foreach (var control in keys.allKeys)
 		{
@@ -111,6 +155,7 @@ public static class Hotkeys
 					}
 				}
 				entries[Waiting].Value = key;
+				mice[Waiting].Value = 0;
 				Recheck();
 			}
 			Waiting = -1;
@@ -125,6 +170,7 @@ public static class Hotkeys
 		for (int i = 0; i < Defaults.Length; i++)
 		{
 			entries[i].Value = Defaults[i].key;
+			mice[i].Value = 0;
 		}
 		Waiting = -1;
 		Recheck();
@@ -135,7 +181,7 @@ public static class Hotkeys
 		changed = false;
 		for (int i = 0; i < Defaults.Length; i++)
 		{
-			changed |= entries[i].Value != Defaults[i].key;
+			changed |= entries[i].Value != Defaults[i].key || mice[i].Value != 0;
 		}
 		renamed.Clear();
 	}

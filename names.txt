@@ -135,6 +135,7 @@
 虾	shrimp
 蟹	crab
 蛋	egg
+爆	boom
 奶	milk
 茶	tea
 酒	wine

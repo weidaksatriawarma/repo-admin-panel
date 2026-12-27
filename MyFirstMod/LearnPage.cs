@@ -64,11 +64,27 @@ public partial class AdminPanel
 		}
 		GUILayout.Label(Lang.T("Set the game language to Chinese: game Settings, Language, 简体中文."), muted);
 		// A button, because the game's own settings are hard to find once they are in Chinese.
-		Grid(2, new (string, System.Action)[]
+		// The game has no Indonesian of its own, so that one is the Chinese game with
+		// Indonesian written in its menus.
+		bool indonesian = Settings.GamePinyin.Value == Pinyin.IndonesianFirst;
+		int playing = GameIs("zh-CN") ? (indonesian ? 2 : 0) : GameIs("en-US") ? 1 : -1;
+		Grid(3, new (string, System.Action)[]
 		{
-			("Game in Chinese", () => GameLanguage("zh-CN")),
-			("Game in English", () => GameLanguage("en-US"))
-		}, "selected.", new[] { "flag-zh", "flag-en" });
+			("Game in Chinese", () =>
+			{
+				if (indonesian)
+				{
+					Pinyin.SetMode(Pinyin.Beside);
+				}
+				GameLanguage("zh-CN");
+			}),
+			("Game in English", () => GameLanguage("en-US")),
+			("Game in Indonesian", () =>
+			{
+				Pinyin.SetMode(Pinyin.IndonesianFirst);
+				GameLanguage("zh-CN");
+			})
+		}, "selected.", new[] { "flag-zh", "flag-en", "flag-id" }, playing);
 		Section("Learn Chinese and English", "star");
 		bool quiz = Switch("Hide meanings (quiz)", Settings.Quiz.Value);
 		if (quiz != Settings.Quiz.Value)
@@ -82,8 +98,12 @@ public partial class AdminPanel
 		GUILayout.Label(Lang.T("Hold F2 while playing for the word wheel."), muted);
 		GUILayout.Label(Lang.T("Joining a Chinese room? Press Home to say you are learning."), muted);
 		GUILayout.Space(6f);
-		DrawVoice();
-		DrawMyWords();
+		DrawLessons();
+		GUILayout.Space(6f);
+		if (!simpleMode)
+		{
+			DrawMyWords();
+		}
 		if (group >= Phrases.Groups.Length)
 		{
 			Show(0);
@@ -97,7 +117,7 @@ public partial class AdminPanel
 		{
 			GUILayout.Label(Lang.T("Click a card to see the meaning."), muted);
 		}
-		float full = window.width - 174f;
+		float full = window.width - SideWidth;
 		// A page at a time: some topics are long, and every card is drawn many times a second.
 		if (quiz && GUILayout.Button(reviewing ? Lang.T("Back to all words") : Lang.F("Review missed words: {0}", MissedWords().Length)))
 		{
@@ -296,6 +316,12 @@ public partial class AdminPanel
 		return spoken == null || string.Equals(spoken, balinese, System.StringComparison.OrdinalIgnoreCase) ? balinese : $"{balinese} · {spoken}";
 	}
 
+	private static bool GameIs(string code)
+	{
+		LocalizationManager manager = LocalizationManager.instance;
+		return (bool)manager && manager.Locales.TryGetValue(code, out LocaleAsset locale) && manager.ActiveLocale == locale;
+	}
+
 	private void GameLanguage(string code)
 	{
 		LocalizationManager manager = LocalizationManager.instance;
@@ -309,7 +335,7 @@ public partial class AdminPanel
 		}
 	}
 
-	// A new word every few seconds, at the top of the screen.
+	// A new word every few seconds, at the side of the screen.
 	// Every phrase in one list, made once instead of several times a frame.
 	private static Phrase[] everyWord;
 
@@ -345,7 +371,8 @@ public partial class AdminPanel
 		Matrix4x4 old = GUI.matrix;
 		float scale = Mathf.Max(0.75f, (float)Screen.height / 1080f);
 		GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
-		Rect box = new Rect((float)Screen.width / scale / 2f - 200f, 10f, 400f, 78f);
+		// At the left, under the goals: the top of the screen is where the game counts the money.
+		Rect box = new Rect(14f, 660f, 400f, 78f);
 		Box(box, new Color(0.08f, 0.09f, 0.11f, 0.82f), 12f);
 		var (top, reading, rest) = CardText(phrase);
 		Headline(new Rect(box.x + 14f, box.y + 6f, 372f, 30f), top, hanzi, phrase.English);

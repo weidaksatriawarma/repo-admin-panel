@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.3.1
+
+- Voice subtitles translate only when you press L (or switch it on, or always): less to pay
+- Voice subtitles: word by word meaning, suggested replies, K to hear the last sentence again
+- Heard in game: saved without names, to review, sort by most heard, export, import and clear
+- A step by step guide for setting up the API key
+- Daily mission: 3 words to use; 5 new words after each round; reviews after 1, 3, 7, 14 and 30 days
+- Voice subtitles: five services to choose from (Alibaba, Groq, DeepSeek, OpenAI, Google Gemini), with the best paid and best free marked; limits are waited out; a key is refused for the wrong service
+- OpenAI speech model is now gpt-transcribe, as the old one is being switched off
+- A popup when the service has a problem, and a Usage section with bars for what has been used
+- Keys for several services at once: the panel shows which is in use and moves to the next when one runs out
+- A sign on screen while the AI voice is on, and End stops it at once
+- Groq uses its more accurate models, and subtitles are easier to read
+- A Voice tab of its own, with the transcripts first
+- Recommended order shown for paid and free, paid only and free only; switching follows it
+- A warning that free plans often fail and can be slow
+- The words heard show at once, and the translation follows
+- The panel background opacity can be changed in About
+- A Settings tab: focus on learning or full admin, simple or advanced, the look and the shortcuts
+- Services that work in mainland China: Alibaba China, SiliconFlow, Zhipu, StepFun, and a China list
+- Choose which tabs show, with four presets; World and Guns are marked beta
+- Wider tab column, panel width and height sliders, and rows that fit a narrow panel; drag the line beside the tabs to widen them
+- Your own priority order of AI services: drag a line or use the arrows
+- One-press recommended voice settings for the language you learn
+- The panel shows who hosts the room
+- Shortcuts can use the mouse side buttons
+- Usage for this month and an estimated Alibaba cost in the panel
+- Save money, balanced or best quality: one press sets the translation model and the session limit
+- Open source note: anyone may fork it, please keep the credit
+
 ## 1.3.0
 
 - Beta label while the new layouts are still being tried out

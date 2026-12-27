@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,15 @@ public partial class AdminPanel
 	private const string WhatsApp = "https://wa.me/6285179755016";
 
 	private GameObject creditCanvas;
+
+	private RectTransform pointer;
+
+	private Texture2D pointerPicture;
+
+	// Where the game's own picture sits from the tip, once it has been copied.
+	private Vector2 pointerOffset;
+
+	private bool pointerCopied, pointerLogged;
 
 	private RectTransform creditRoot, creditBox;
 
@@ -78,6 +88,7 @@ public partial class AdminPanel
 		Vector2 corner = paused ? new Vector2(width - 490f, 40f) : new Vector2(width - 518f, 120f);
 		creditRoot.localScale = new Vector3(scale, scale, 1f);
 		creditBox.anchoredPosition = new Vector2(corner.x, -corner.y);
+		ShowPointer(new Rect(corner.x, corner.y, 460f, 530f), scale);
 		companyCode = new Rect(corner.x + 37f, corner.y + 160f, 160f, 160f);
 		profileCode = new Rect(corner.x + 263f, corner.y + 160f, 160f, 160f);
 		// The words only change with the language, so twice a second is plenty.
@@ -128,7 +139,7 @@ public partial class AdminPanel
 		}
 		creditTitle.rectTransform.sizeDelta = new Vector2(240f, 36f);
 		tagline = Words(font, 106f, 28f, 26f, "");
-		Words(font, 134f, 22f, 22f, "PT DEWATA ARTIFICIAL INTELLIGENCE");
+		Words(font, 134f, 22f, 22f, "PT DEWATA ARTIFICIAL INTELLIGENCE  ·  OPEN SOURCE");
 		// Scan with a phone to reach the company or the maker, for help and updates.
 		qr = qr ? qr : LoadCode("MyFirstMod.qr.png");
 		personalQr = personalQr ? personalQr : LoadCode("MyFirstMod.qr-personal.png");
@@ -143,7 +154,140 @@ public partial class AdminPanel
 		madeIn = Words(font, 488f, 32f, 28f, "");
 		madeIn.rectTransform.anchoredPosition = new Vector2(74f, -488f);
 		madeIn.rectTransform.sizeDelta = new Vector2(364f, 32f);
+		// Made last, so it is drawn over everything else in the box.
+		pointer = Area(creditRoot, 0f, 0f, CursorSize, CursorSize);
+		RawImage arrow = pointer.gameObject.AddComponent<RawImage>();
+		arrow.texture = pointerPicture = pointerPicture ? pointerPicture : Arrow();
+		arrow.raycastTarget = false;
+		pointerOffset = Vector2.zero;
+		pointerCopied = false;
 		return true;
+	}
+
+	// The game draws its cursor under any overlay, so over the box a copy is drawn on top.
+	private void ShowPointer(Rect box, float scale)
+	{
+		var mouse = UnityEngine.InputSystem.Mouse.current;
+		Vector2 at = Vector2.zero;
+		if (mouse != null)
+		{
+			Vector2 screen = mouse.position.ReadValue();
+			at = new Vector2(screen.x, Screen.height - screen.y) / scale;
+		}
+		bool over = mouse != null && Cursor.lockState != CursorLockMode.Locked && box.Contains(at);
+		pointer.gameObject.SetActive(over);
+		if (over)
+		{
+			CopyCursor();
+			// Only one arrow: the game's would show through the box beside the copy.
+			if (pointerCopied && MenuCursor.instance)
+			{
+				MenuCursor.instance.OverrideHide();
+			}
+			pointer.anchoredPosition = new Vector2(at.x, -at.y) + pointerOffset;
+		}
+	}
+
+	// The game's own cursor picture, at the size it is on screen. The drawn one stays if the
+	// game's cannot be read.
+	private void CopyCursor()
+	{
+		MenuCursor cursor = MenuCursor.instance;
+		// It grows from nothing when shown, and cannot be measured until it is full size.
+		if (pointerCopied || !cursor || cursor.transform.localScale.x < 0.99f)
+		{
+			return;
+		}
+		Graphic picture = cursor.GetComponentInChildren<Graphic>();
+		if (!pointerLogged)
+		{
+			pointerLogged = true;
+			Plugin.Logger.LogInfo("Menu cursor parts: " + string.Join(", ", cursor.GetComponentsInChildren<Component>(true).Select(part => $"{part.name}:{part.GetType().Name}")));
+		}
+		pointerCopied = true;
+		Texture texture = picture is Image image && image.sprite ? image.sprite.texture : picture is RawImage raw ? raw.texture : null;
+		if (!texture || !HUDCanvas.instance || !RenderTextureMain.instance)
+		{
+			return;
+		}
+		RectTransform from = picture.rectTransform;
+		// The same size as on screen: the game's menus are a picture stretched over it.
+		var corners = new Vector3[4];
+		RenderTextureMain.instance.overlayRawImage.rectTransform.GetWorldCorners(corners);
+		float k = (corners[2].y - corners[0].y) / HUDCanvas.instance.rect.rect.height / CreditScale;
+		RawImage mine = pointer.GetComponent<RawImage>();
+		mine.texture = texture;
+		mine.color = picture.color;
+		if (picture is RawImage whole)
+		{
+			mine.uvRect = whole.uvRect;
+		}
+		if (picture is Image part)
+		{
+			Rect cut = part.sprite.textureRect;
+			mine.uvRect = new Rect(cut.x / texture.width, cut.y / texture.height, cut.width / texture.width, cut.height / texture.height);
+		}
+		pointer.pivot = from.pivot;
+		// Measured from the corners, which includes any shrinking the game applies to the picture.
+		var drawn = new Vector3[4];
+		from.GetWorldCorners(drawn);
+		for (int i = 0; i < 4; i++)
+		{
+			drawn[i] = cursor.transform.InverseTransformPoint(drawn[i]);
+		}
+		pointer.sizeDelta = new Vector2(Vector3.Distance(drawn[0], drawn[3]), Vector3.Distance(drawn[0], drawn[1])) * k;
+		Plugin.Logger.LogInfo($"Menu cursor copied: rect {from.rect.size}, scale {from.localScale}, ratio {k:0.000}, shown at {pointer.sizeDelta} of 1080.");
+		pointer.localRotation = Quaternion.Inverse(cursor.transform.rotation) * from.rotation;
+		pointerOffset = (Vector2)cursor.transform.InverseTransformPoint(from.position) * k;
+	}
+
+	private const float CursorSize = 50f;
+
+	// An orange arrow like the game's, its tip in the top left corner.
+	private static Texture2D Arrow()
+	{
+		const int size = 64;
+		Vector2[] corners = { new Vector2(1f, 1f), new Vector2(63f, 27f), new Vector2(34f, 35f), new Vector2(25f, 63f) };
+		bool Inside(Vector2 p)
+		{
+			bool inside = false;
+			for (int i = 0, j = corners.Length - 1; i < corners.Length; j = i++)
+			{
+				Vector2 a = corners[i], b = corners[j];
+				if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x)
+				{
+					inside = !inside;
+				}
+			}
+			return inside;
+		}
+		float Edge(Vector2 p)
+		{
+			float nearest = float.MaxValue;
+			for (int i = 0, j = corners.Length - 1; i < corners.Length; j = i++)
+			{
+				Vector2 a = corners[i], line = corners[j] - a;
+				nearest = Mathf.Min(nearest, Vector2.Distance(p, a + line * Mathf.Clamp01(Vector2.Dot(p - a, line) / line.sqrMagnitude)));
+			}
+			return nearest;
+		}
+		var picture = new Texture2D(size, size, TextureFormat.RGBA32, mipChain: false);
+		for (int x = 0; x < size; x++)
+		{
+			for (int y = 0; y < size; y++)
+			{
+				var p = new Vector2(x + 0.5f, y + 0.5f);
+				float edge = Edge(p);
+				bool inside = Inside(p);
+				Color colour = edge < 3f ? new Color(0.62f, 0.32f, 0.02f) : new Color(1f, 0.6f, 0.08f);
+				// Softened along the outline.
+				colour.a = inside ? 1f : Mathf.Clamp01(1f - edge);
+				// A texture starts at its bottom row.
+				picture.SetPixel(x, size - 1 - y, colour);
+			}
+		}
+		picture.Apply();
+		return picture;
 	}
 
 	// A rectangle placed from its parent's top left corner.

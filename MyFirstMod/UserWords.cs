@@ -40,7 +40,7 @@ public static class UserWords
 
 	public static string Folder => Path.Combine(Home, "words");
 
-	private static string Clean(string text)
+	internal static string Clean(string text)
 	{
 		text = new string((text ?? "").Where(c => c != '<' && c != '>' && !char.IsControl(c)).ToArray()).Trim();
 		return text.Length > MostLetters ? text.Substring(0, MostLetters) : text;

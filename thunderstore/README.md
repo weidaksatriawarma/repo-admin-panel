@@ -7,6 +7,9 @@ items, furniture and the things you shout to your friends.
 
 **Install it, press F8, pick a language.** Free, every feature included. Made in Bali, Indonesia 🇮🇩 by Weida, **Dewata Tech**.
 
+💻 **Open source (MIT).** Anyone may use, fork, change and share the code on [GitHub](https://github.com/weidaksatriawarma/repo-admin-panel). **Don't forget the credit:** Weida and PT DEWATA ARTIFICIAL INTELLIGENCE, Bali, Indonesia 🇮🇩 · [dewataai.com](https://dewataai.com) · [dewatatech.com](https://dewatatech.com) · [agungweida.com](https://agungweida.com)
+开源项目，欢迎使用、分叉和修改，请务必保留署名。 · Kode terbuka: silakan pakai, fork, dan ubah. Jangan lupa cantumkan kreditnya.
+
 > **Know before you install:** this mod is in **beta**, so expect some rough layouts and translations.
 > It also has an admin panel with cheats: god mode and infinite stamina are **on** at every start.
 > Turn them off in **F8 > Player**, and use it with friends who are happy for you to.
@@ -27,7 +30,18 @@ All 192 valuables are named, and so is common furniture.
 
 ## Voice subtitles (beta)
 
-Off by default. With your own Alibaba Cloud or OpenAI API key, the mod shows what other players say and a translation. The translation can be in Simplified Chinese, English, Indonesian, Russian or French.
+Off by default. With your own API key, the mod shows what other players say: Chinese first with pinyin, then the translation (Simplified Chinese, English, Indonesian, Russian or French).
+
+| What | How |
+|---|---|
+| Choose a service | Alibaba, Groq, DeepSeek, OpenAI or Google Gemini. For mainland China: Alibaba China, SiliconFlow, Zhipu or StepFun (not yet tested in the game) |
+| Pay only when you want | Translate while a key or mouse side button is held, switch it on and off, or always |
+| Money or quality | Save money, Balanced, or Best quality |
+| Know what you spend | Usage for today and this month, with an estimated cost for Alibaba |
+| Keep it going | Put your services in your own order; the mod moves to the next when one runs out |
+| Learn from it | Word by word meaning, suggested replies, and a history you can review and export |
+
+Alibaba is the one tested most so far. It takes DANA from Indonesia. Do not buy its monthly Token Plan: that is for coding tools only. Free plans often fail and can be slow.
 
 - **What leaves your PC:** while it is on, other players' speech is sent to the service you choose. Tell your room, and switch it off if they object. Your own microphone is not sent.
 - **Cost:** the service charges your account. The mod stops at the minutes you set for each session.
@@ -125,13 +139,16 @@ Yes. Every feature is free and the code is open source (MIT) on
 | F7 | Change view |
 | F9 | Watch mode |
 | F10 | Stop following |
+| L (hold) | Translate voices |
+| K | Hear the last sentence again |
+| End | Stop the AI voice at once |
 
-These are the starting keys. Change any of them in **F8 > About**. Drag the panel's corner to resize it.
+These are the starting keys. Change any of them in **F8 > Settings** (mouse side buttons work too). Drag the panel's corner to resize it.
 
 ## 🛠️ Also in the panel
 
 Follow or ride on a friend, watch mode, third person, daylight, and host tools (faster healing,
-team, item, level and weapon controls).
+team, item, level and weapon controls; the World and Guns tabs are still beta). The panel also shows who hosts the room, and you choose which tabs to see.
 
 ## 💡 Why this mod
 

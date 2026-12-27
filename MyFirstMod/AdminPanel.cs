@@ -132,8 +132,13 @@ public partial class AdminPanel : MonoBehaviour
 
 	private const int LearnTab = 9;
 
+	// What others said, and the voice settings, one click from anywhere.
+	private const int VoiceTab = 10;
+
+	private const int SettingsTab = 11;
+
 	// One for each tab, About last.
-	private static readonly string[] TabIcons = { "person", "move", "people", "eye", "shield", "box", "globe", "crosshair", "info", "book" };
+	private static readonly string[] TabIcons = { "person", "move", "people", "eye", "shield", "box", "globe", "crosshair", "info", "book", "people", "keyboard" };
 
 	private const string Source = "https://github.com/weidaksatriawarma/repo-admin-panel";
 
@@ -226,6 +231,49 @@ public partial class AdminPanel : MonoBehaviour
 
 	private static bool IsHost => SemiFunc.IsMasterClientOrSingleplayer();
 
+	// The name, with a mark if this player runs the room.
+	private static string WithHost(PlayerAvatar player) =>
+		SemiFunc.IsMultiplayer() && (bool)player.photonView && player.photonView.Owner != null && player.photonView.Owner.IsMasterClient
+			? player.playerName + "  ★ " + Lang.T("HOST") : player.playerName;
+
+	private bool hostOnScreen = PlayerPrefs.GetInt("MyFirstMod.HostOnScreen", 1) == 1;
+
+	// Who runs the room, on screen in the lobby and the levels, so the panel need not be opened.
+	private void DrawHostBadge()
+	{
+		if (!hostOnScreen || cardsOpen || (open && Ready) || !PhotonNetwork.InRoom || !SemiFunc.IsMultiplayer() || PhotonNetwork.MasterClient == null)
+		{
+			return;
+		}
+		LearnStyles();
+		string text = "★ " + (IsHost ? Lang.T("You are the host of this room.") : Lang.F("Host of this room: {0}", PhotonNetwork.MasterClient.NickName));
+		Matrix4x4 old = GUI.matrix;
+		float scale = Mathf.Max(0.75f, (float)Screen.height / 1080f);
+		GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+		// Above the voice sign, clear of the word cards under it.
+		string under = IsHost ? "" : PlayerNames.Under(PhotonNetwork.MasterClient.NickName);
+		var content = new GUIContent(text);
+		float height = under.Length > 0 ? 52f : 30f;
+		float width = Mathf.Max(meaning.CalcSize(content).x, under.Length > 0 ? meaning.CalcSize(new GUIContent(under)).x : 0f);
+		Rect box = new Rect(14f, 620f - height, width + 24f, height);
+		Box(box, new Color(0f, 0f, 0f, 0.55f), 8f);
+		GUI.Label(new Rect(box.x + 10f, box.y + 4f, box.width - 10f, 24f), content, meaning);
+		if (under.Length > 0)
+		{
+			GUI.Label(new Rect(box.x + 10f, box.y + 28f, box.width - 10f, 22f), under, meaning);
+		}
+		GUI.matrix = old;
+	}
+
+	private void DrawHost()
+	{
+		if (SemiFunc.IsMultiplayer() && PhotonNetwork.MasterClient != null)
+		{
+			string under = IsHost ? "" : PlayerNames.Under(PhotonNetwork.MasterClient.NickName);
+			GUILayout.Label("★ " + (IsHost ? Lang.T("You are the host of this room.") : Lang.F("Host of this room: {0}", PhotonNetwork.MasterClient.NickName)) + (under.Length > 0 ? "  (" + under + ")" : ""), muted);
+		}
+	}
+
 	private bool UseThirdPerson => thirdPerson && Ready && !Me.deadSet && !MapOpen;
 
 	private static bool MapOpen => (bool)MapToolController.instance && MapToolController.instance.Active;
@@ -239,6 +287,7 @@ public partial class AdminPanel : MonoBehaviour
 		StartStudy();
 		Daylight.Load();
 		AlwaysWings.Load();
+		LateJoinHud.Load();
 		Recall();
 	}
 
@@ -246,6 +295,7 @@ public partial class AdminPanel : MonoBehaviour
 	{
 		Unmute();
 		EndBoost();
+		EndReplay();
 		WatchMode.Stop();
 		Unpin();
 		if ((bool)PlayerController.instance)
@@ -265,6 +315,7 @@ public partial class AdminPanel : MonoBehaviour
 		FreeMemory();
 		Daylight.Remove();
 		AlwaysWings.Remove(Me);
+		LateJoinHud.Remove();
 		if (god && (bool)Me)
 		{
 			Me.playerHealth.godMode = false;
@@ -319,6 +370,7 @@ public partial class AdminPanel : MonoBehaviour
 		UpdateItemName();
 		UpdateCards();
 		UpdateStudy();
+		UpdateLessons();
 		UpdateVoice();
 		if (Hotkeys.Pressed(Hotkeys.Status))
 		{
@@ -388,6 +440,10 @@ public partial class AdminPanel : MonoBehaviour
 		DrawWord();
 		DrawStudy();
 		DrawSubtitles();
+		DrawVoiceAlert();
+		DrawVoiceBadge();
+		DrawHostBadge();
+		DrawLessonBoxes();
 		DrawCards();
 		// Letting go of a text field, so the shortcuts work again.
 		Event pressed = Event.current;
@@ -418,11 +474,17 @@ public partial class AdminPanel : MonoBehaviour
 		}
 	}
 
-	private static readonly Vector2 SmallestPanel = new Vector2(620f, 580f);
+	private static readonly Vector2 SmallestPanel = new Vector2(640f, 620f);
 
 	private Vector2 panelSize = new Vector2(PlayerPrefs.GetFloat("MyFirstMod.PanelWidth", 620f), PlayerPrefs.GetFloat("MyFirstMod.PanelHeight", 580f));
 
 	private Vector2 resizeFrom, sizeFrom;
+
+	// How solid the panel's background is. Low enough to watch the game through it, and no lower,
+	// or the words cannot be read.
+	private const float Faintest = 0.4f;
+
+	private float panelOpacity = PlayerPrefs.GetFloat("MyFirstMod.PanelOpacity", 0.9f);
 
 	// The corner that is dragged to make the panel bigger or smaller.
 	private void ResizeGrip()
@@ -470,7 +532,9 @@ public partial class AdminPanel : MonoBehaviour
 
 	private void Draw(int id)
 	{
+		Box(new Rect(0f, 0f, window.width, window.height), new Color(0f, 0f, 0f, panelOpacity), 12f);
 		ResizeGrip();
+		SideGrip();
 		DrawNavbar();
 		DrawCredit();
 		if (!Ready)
@@ -479,26 +543,41 @@ public partial class AdminPanel : MonoBehaviour
 		}
 		else
 		{
-			if (!IsHost && tab >= HostTabs && tab != AboutTab && tab != LearnTab)
+			if (!IsHost && tab >= HostTabs && tab != AboutTab && tab != LearnTab && tab != VoiceTab && tab != SettingsTab)
 			{
 				tab = 0;
 			}
+			if (Hidden(tab))
+			{
+				tab = SettingsTab;
+			}
+			int shown = 0;
 			for (int i = 0; i < (IsHost ? Tabs.Length : HostTabs); i++)
 			{
-				if (GUI.Button(new Rect(12f, 62 + i * 38, 116f, 34f), Lang.T(Tabs[i]), (i == tab) ? tabOn : tabOff))
+				if (Hidden(i))
+				{
+					continue;
+				}
+				if (GUI.Button(new Rect(12f, 62 + shown * TabStep, TabWidth, TabStep - 3f), Beta(i) ? Lang.T(Tabs[i]) + " (beta)" : Lang.T(Tabs[i]), (i == tab) ? tabOn : tabOff))
 				{
 					tab = i;
 					scroll = Vector2.zero;
 				}
-				TabIcon(i, 62 + i * 38);
+				TabIcon(i, 62 + shown * TabStep);
+				shown++;
 			}
-			int shown = IsHost ? Tabs.Length : HostTabs;
-			ExtraTab(LearnTab, "Learn", 62 + shown * 38);
-			ExtraTab(AboutTab, "About", 62 + (shown + 1) * 38);
-			GUILayout.BeginArea(new Rect(142f, 64f, window.width - 156f, window.height - 112f));
+			foreach (var (index, name) in new[] { (VoiceTab, "Voice"), (LearnTab, "Learn"), (SettingsTab, "Settings"), (AboutTab, "About") })
+			{
+				if (!Hidden(index))
+				{
+					ExtraTab(index, name, 62 + shown++ * TabStep);
+				}
+			}
+			GUILayout.BeginArea(new Rect(TabWidth + 26f, 64f, window.width - TabWidth - 40f, window.height - 112f));
 			scroll = GUILayout.BeginScrollView(scroll);
 			try
 			{
+				DrawHost();
 				switch (tab)
 				{
 				case 0: DrawPlayer(); break;
@@ -507,10 +586,12 @@ public partial class AdminPanel : MonoBehaviour
 				case 3: DrawView(); break;
 				case 4: DrawTeam(); break;
 				case 5: DrawItems(); break;
-				case 6: DrawWorld(); break;
+				case 6: BetaNote(); DrawWorld(); break;
 				case AboutTab: DrawAbout(); break;
 				case LearnTab: DrawLearn(); break;
-				default: DrawGuns(); break;
+				case VoiceTab: DrawVoiceTab(); break;
+				case SettingsTab: DrawSettings(); break;
+				default: BetaNote(); DrawGuns(); break;
 				}
 			}
 			catch (Exception ex) when (!(ex is ExitGUIException))
@@ -522,7 +603,7 @@ public partial class AdminPanel : MonoBehaviour
 			// Centred over the line at the bottom of the panel.
 			TextAnchor side = muted.alignment;
 			muted.alignment = TextAnchor.MiddleCenter;
-			GUI.Label(new Rect(134f, window.height - 42f, window.width - 134f, 24f), (Time.unscaledTime < messageUntil) ? message : Lang.T("Drag the top bar to move, the corner to resize."), muted);
+			GUI.Label(new Rect(TabWidth + 18f, window.height - 42f, window.width - TabWidth - 18f, 24f), (Time.unscaledTime < messageUntil) ? message : Lang.T("Drag the top bar to move, the corner to resize."), muted);
 			muted.alignment = side;
 		}
 		DrawFooter();
@@ -588,10 +669,69 @@ public partial class AdminPanel : MonoBehaviour
 		return Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "Arial" }, 14);
 	}
 
+	// Close enough together that all twelve sit above the Donate button.
+	private const int TabStep = 34;
+
+	// Wide enough for the longest name with its icon. Pages get what is left.
+	private const float NarrowSide = 140f, WideSide = 260f;
+
+	private float chosenSide = PlayerPrefs.GetFloat("MyFirstMod.SideWidth", NarrowSide);
+
+	// Never so wide that the page beside it has no room.
+	private float TabWidth => Mathf.Clamp(chosenSide, NarrowSide, Mathf.Max(NarrowSide, Mathf.Min(WideSide, window.width - 420f)));
+
+	private float SideWidth => TabWidth + 58f;
+
+	private float sideFrom, sideGrabbed;
+
+	// The line between the tabs and the page is dragged to make the tabs wider or narrower.
+	private void SideGrip()
+	{
+		Rect grip = new Rect(TabWidth + 14f, 58f, 10f, window.height - 116f);
+		int control = GUIUtility.GetControlID(FocusType.Passive);
+		Event now = Event.current;
+		bool held = GUIUtility.hotControl == control;
+		switch (now.GetTypeForControl(control))
+		{
+		case EventType.MouseDown:
+			if (now.button == 0 && grip.Contains(now.mousePosition))
+			{
+				GUIUtility.hotControl = control;
+				sideFrom = TabWidth;
+				sideGrabbed = GUIUtility.GUIToScreenPoint(now.mousePosition).x;
+				now.Use();
+			}
+			break;
+		case EventType.MouseDrag:
+			if (held)
+			{
+				// Screen points are bigger than the panel's when it is drawn scaled up.
+				chosenSide = Mathf.Clamp(sideFrom + (GUIUtility.GUIToScreenPoint(now.mousePosition).x - sideGrabbed), NarrowSide, WideSide);
+				now.Use();
+			}
+			break;
+		case EventType.MouseUp:
+			if (held)
+			{
+				GUIUtility.hotControl = 0;
+				PlayerPrefs.SetFloat("MyFirstMod.SideWidth", chosenSide);
+				now.Use();
+			}
+			break;
+		case EventType.Repaint:
+			bool lit = held || grip.Contains(now.mousePosition);
+			Box(new Rect(grip.center.x - 1.5f, grip.center.y - 24f, 3f, 48f), lit ? Accent : new Color(1f, 1f, 1f, 0.25f), 1.5f);
+			break;
+		}
+	}
+
+	// A narrow panel takes fewer buttons to a row, so no name is cut off.
+	private int Fit(int columns) => Math.Max(1, Math.Min(columns, (int)((window.width - SideWidth) / 108f)));
+
 	// The tabs everyone has, under the others.
 	private void ExtraTab(int index, string name, float top)
 	{
-		if (GUI.Button(new Rect(12f, top, 116f, 34f), Lang.T(name), (tab == index) ? tabOn : tabOff))
+		if (GUI.Button(new Rect(12f, top, TabWidth, TabStep - 3f), Lang.T(name), (tab == index) ? tabOn : tabOff))
 		{
 			tab = index;
 			scroll = Vector2.zero;
@@ -663,7 +803,7 @@ public partial class AdminPanel : MonoBehaviour
 	{
 		const string text = "Made in Bali, Indonesia  ·  PT DEWATA ARTIFICIAL INTELLIGENCE";
 		float width = credit.CalcSize(new GUIContent(Lang.T(text))).x;
-		float x = 134f + (window.width - 134f - width) / 2f;
+		float x = TabWidth + 18f + (window.width - TabWidth - 18f - width) / 2f;
 		float y = window.height - 18f;
 		Link(new Rect(x, y, width, 14f), Lang.T(text));
 		// Indonesian flag, red over white.
@@ -676,7 +816,7 @@ public partial class AdminPanel : MonoBehaviour
 	// A button as wide as the column, with its picture on the left.
 	private void CommunityButton(float top, string label, string icon, string url)
 	{
-		Rect area = new Rect(14f, top, 112f, 26f);
+		Rect area = new Rect(14f, top, TabWidth - 4f, 26f);
 		if (communityButton == null || communityButton.normal.background != primary.normal.background)
 		{
 			communityButton = new GUIStyle(primary) { padding = new RectOffset(22, 4, 0, 0), alignment = TextAnchor.MiddleCenter, fixedHeight = 26f };
@@ -700,7 +840,7 @@ public partial class AdminPanel : MonoBehaviour
 		CommunityButton(window.height - 108f, "Discord", "people", Discord);
 		if ((bool)logo)
 		{
-			Rect mark = new Rect(14f, window.height - 66f, 112f, 112f * logo.height / logo.width);
+			Rect mark = new Rect(14f + (TabWidth - 116f) / 2f, window.height - 66f, 112f, 112f * logo.height / logo.width);
 			GUI.DrawTexture(mark, logo, ScaleMode.ScaleToFit);
 			if (GUI.Button(mark, GUIContent.none, GUIStyle.none))
 			{
@@ -708,7 +848,7 @@ public partial class AdminPanel : MonoBehaviour
 			}
 		}
 		// One line only, with room around it. The logo leads to the company.
-		Link(new Rect(8f, window.height - 24f, 126f, 14f), Lang.T("Mod made by Weida"), Personal);
+		Link(new Rect(8f, window.height - 24f, TabWidth + 10f, 14f), Lang.T("Mod made by Weida"), Personal);
 	}
 
 	private static Texture2D LoadCode(string name)
@@ -783,7 +923,7 @@ public partial class AdminPanel : MonoBehaviour
 			middleBold = new GUIStyle(rowText) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
 		}
 		// Room for the page, less the scroll bar.
-		float full = window.width - 174f;
+		float full = window.width - SideWidth;
 		float half = (full - 6f) / 2f;
 
 		GUILayout.BeginVertical(card, GUILayout.Width(full));
@@ -839,39 +979,13 @@ public partial class AdminPanel : MonoBehaviour
 		}
 		GUILayout.EndHorizontal();
 
-		Section("Keyboard shortcuts", "keyboard");
-		GUILayout.BeginVertical(card, GUILayout.Width(full));
-		GUILayout.Label(Lang.T("Click a key, then press the new one. Esc cancels."), middle);
-		string[] keys = { "Open or close panel", "Fly", "Show or hide status boxes", "Change view", "Flashcards", "Say the card", "Watch mode", "Stop following", "Teleport to where you aim", "Change learning language", "Say hello in Chinese" };
-		for (int k = 0; k < keys.Length; k += 2)
-		{
-			GUILayout.BeginHorizontal();
-			for (int column = k; column < k + 2; column++)
-			{
-				Rect cell = GUILayoutUtility.GetRect(half - 16f, 28f, GUILayout.Width(half - 16f));
-				if (column < keys.Length)
-				{
-					Rect key = new Rect(cell.x, cell.y + 3f, 56f, 22f);
-					Box(key, Hover, 6f);
-					if (GUI.Button(key, GUIContent.none, GUIStyle.none))
-					{
-						Hotkeys.Waiting = column;
-					}
-					GUI.Label(key, Hotkeys.Waiting == column ? "..." : Hotkeys.Name(column), hostBadge);
-					GUI.Label(new Rect(key.xMax + 10f, cell.y, cell.width - 66f, 28f), Lang.T(keys[column]), rowStatus);
-				}
-			}
-			GUILayout.EndHorizontal();
-		}
-		if (GUILayout.Button(Lang.T("Reset keys"), small))
-		{
-			Hotkeys.Reset();
-		}
-		GUILayout.EndVertical();
-
 		Section("Open source", "code");
 		GUILayout.BeginVertical(card, GUILayout.Width(full));
 		GUILayout.Label(Lang.T("MIT License. The Dewata Tech name and logo are not covered."), middle);
+		GUILayout.Label(Lang.T("Anyone may use, fork and change it. Keep the credit: Weida and PT DEWATA ARTIFICIAL INTELLIGENCE, Bali, Indonesia."), middle);
+		Rect flag = GUILayoutUtility.GetRect(36f, 24f, GUILayout.ExpandWidth(true));
+		GUI.DrawTexture(new Rect(flag.center.x - 18f, flag.y, 36f, 24f), IconPicture("flag-id"), ScaleMode.ScaleToFit);
+		GUILayout.Label("dewataai.com  ·  dewatatech.com  ·  agungweida.com", middle);
 		if (GUILayout.Button(Lang.T("View the source on GitHub"), primary))
 		{
 			Application.OpenURL(Source);
@@ -1060,7 +1174,7 @@ public partial class AdminPanel : MonoBehaviour
 		foreach (PlayerAvatar item in SemiFunc.PlayerGetList().ToList())
 		{
 			GUILayout.BeginHorizontal(card);
-			GUILayout.Label(item.playerName, rowText);
+			GUILayout.Label(WithHost(item), rowText);
 			GUILayout.FlexibleSpace();
 			GUILayout.Label(item.deadSet ? Lang.T("Dead") : Lang.F("{0} HP", item.playerHealth.health), rowStatus);
 			if (GUILayout.Button(Lang.T(item.deadSet ? "Revive" : "Heal"), rowButton, GUILayout.Width(80f)))
@@ -1453,7 +1567,7 @@ public partial class AdminPanel : MonoBehaviour
 			string id = SemiFunc.PlayerGetSteamID(player);
 			GUILayout.BeginHorizontal(card);
 			Icon("person", 22f);
-			GUILayout.Label(player.playerName, rowText);
+			GUILayout.Label(WithHost(player), rowText);
 			GUILayout.FlexibleSpace();
 			if (buddyId == id)
 			{
@@ -2096,7 +2210,8 @@ public partial class AdminPanel : MonoBehaviour
 			standardFont = skin.font;
 			skin.hideFlags = HideFlags.HideAndDontSave;
 			GUIStyle gUIStyle = skin.window;
-			Paint(gUIStyle, Rounded(Back), Text);
+			// Clear: the background is drawn by hand, so its strength can be changed.
+		Paint(gUIStyle, Rounded(Color.clear), Text);
 			gUIStyle.padding = new RectOffset();
 			GUIStyle button = skin.button;
 			Paint(button, Rounded(Card), Text);
@@ -2118,6 +2233,12 @@ public partial class AdminPanel : MonoBehaviour
 			tabOff = new GUIStyle(button);
 			Paint(tabOff, Rounded(Back), Dim);
 			tabOff.hover.background = Rounded(Card);
+			// Names start after the icon, so the two never touch.
+			foreach (GUIStyle side in new[] { tabOn, tabOff })
+			{
+				side.alignment = TextAnchor.MiddleLeft;
+				side.padding = new RectOffset(36, 4, side.padding.top, side.padding.bottom);
+			}
 			switchRow = new GUIStyle(button)
 			{
 				alignment = TextAnchor.MiddleLeft,
@@ -2364,17 +2485,24 @@ public partial class AdminPanel : MonoBehaviour
 		return on;
 	}
 
+	private GUIStyle picked;
+
 	private void Grid(int columns, (string name, Action run)[] buttons, string done, string[] pictures = null, int chosen = -1)
 	{
+		columns = Fit(columns);
+		if (picked == null || picked.normal.background != tabOn.normal.background)
+		{
+			picked = new GUIStyle(tabOn) { alignment = TextAnchor.MiddleCenter, padding = skin.button.padding };
+		}
 		for (int i = 0; i < buttons.Length; i += columns)
 		{
 			// Each row fills the panel, also a last row with fewer buttons in it.
 			int count = Math.Min(columns, buttons.Length - i);
-			float width = (window.width - 174f - 3f * (count - 1)) / count;
+			float width = (window.width - SideWidth - 3f * (count - 1)) / count;
 			GUILayout.BeginHorizontal();
 			for (int j = i; j < i + count; j++)
 			{
-				if (GUILayout.Button(Lang.T(buttons[j].name), j == chosen ? tabOn : skin.button, GUILayout.Width(width)))
+				if (GUILayout.Button(Lang.T(buttons[j].name), j == chosen ? picked : skin.button, GUILayout.Width(width)))
 				{
 					buttons[j].run();
 					Say(Lang.T(buttons[j].name) + " " + Lang.T(done));
@@ -2529,7 +2657,7 @@ public partial class AdminPanel : MonoBehaviour
 		}
 		foreach (PlayerAvatar item in list)
 		{
-			if (GUILayout.Button(item.playerName))
+			if (GUILayout.Button(WithHost(item)))
 			{
 				MoveTo(item.transform.position + Vector3.up * 0.2f);
 				Say(Lang.F("Went to {0}.", item.playerName));
