@@ -23,6 +23,7 @@ items, furniture and the things you shout to your friends.
 | Read Chinese | Pinyin and English on the game's own Chinese menus, one colour per word |
 | Learn the names of things | Look at or hold something: Chinese, pinyin, English and Indonesian |
 | Speak with your team | A word wheel with 1,000+ words and sentences for gaming, daily life and business. Click one to send it to the game chat |
+| Chat casually | Making friends, hobbies, playful teasing, and a Love set: light flirting, dating, romantic and making-up lines for friends who are up for it. Hide any topic on the Learn page |
 | Understand any Chinese chat | Word by word, from a built-in Chinese dictionary |
 | Get more FPS | An optional switch in Performance: no shadows, fewer lights, smaller textures (off by default) |
 | Practise | A Learn page with quiz mode and a word on screen |
@@ -87,7 +88,7 @@ Open the Learn page and find **My own words**. Copy text in this format and pres
 }
 ```
 
-`wheel` is `Game`, `Life`, `Business` or `Rude`. Only `zh` is required.
+`wheel` is `Game`, `Life`, `Business`, `Love` or `Rude`. Only `zh` is required.
 
 ## 🚀 Start in 3 steps
 

@@ -23,7 +23,7 @@ public readonly struct Phrase
 public static class Phrases
 {
 	// The word wheel and the Learn tab show one of these sets of topics at a time.
-	public static readonly string[] Wheels = { "Game", "Life", "Business", "Rude" };
+	public static readonly string[] Wheels = { "Game", "Life", "Business", "Love", "Rude" };
 
 	private static readonly string[] BuiltInGroups =
 	{
@@ -293,6 +293,21 @@ public static class Phrases
 			}
 		}
 		var known = new HashSet<string>(words.SelectMany(list => list).Select(word => word.Chinese));
+		// The casual topics come with the mod, as a word file inside it.
+		using (Stream stream = typeof(Phrases).Assembly.GetManifestResourceStream("MyFirstMod.pack.flirt.json"))
+		using (var reader = new StreamReader(stream, Encoding.UTF8))
+		{
+			foreach (var topic in UserWords.Parse(reader.ReadToEnd()))
+			{
+				if (!names.Contains(topic.topic))
+				{
+					names.Add(topic.topic);
+					words.Add(new List<Phrase>());
+					wheels[topic.topic] = topic.wheel;
+				}
+				words[names.IndexOf(topic.topic)].AddRange(topic.phrases.Where(word => known.Add(word.zh)).Select(word => new Phrase(word.zh, word.pinyin, word.en, word.id)));
+			}
+		}
 		int own = 0;
 		foreach (var topic in UserWords.Load())
 		{
@@ -316,6 +331,8 @@ public static class Phrases
 		All = words.Select(list => list.ToArray()).ToArray();
 		// A topic the file does not name, such as the panel's own words, goes with daily life.
 		WheelOf = names.Select(name => wheels.TryGetValue(name, out string wheel) ? System.Array.IndexOf(Wheels, wheel) : 1).ToArray();
+		// Says in the log that every set has something in it.
+		Plugin.Logger?.LogInfo("Word topics per set: " + string.Join(", ", Wheels.Select((name, i) => name + " " + Topics(i).Length)));
 	}
 
 	// For joining a room of strangers. The first line has a shortcut key of its own.

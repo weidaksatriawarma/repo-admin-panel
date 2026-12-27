@@ -1,6 +1,6 @@
 {
     "name": "Dewata_Lingo",
-    "version_number": "1.3.3",
+    "version_number": "1.3.4",
     "website_url": "https://github.com/weidaksatriawarma/repo-admin-panel",
     "description": "Live voice transcript & translation, AI chat translation and reply ideas (your own AI key). Pinyin menus, word wheel. Learn Chinese, English, Indonesian. 实时语音和聊天翻译. Terjemahan suara & chat. Free beta, includes cheats (god mode starts ON).",
     "dependencies": [

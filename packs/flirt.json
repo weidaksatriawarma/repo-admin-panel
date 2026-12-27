@@ -1,0 +1,504 @@
+{
+ "format": "dewata-lingo-words",
+ "version": 1,
+ "topics": [
+  {
+   "topic": "Flirty lines: guys",
+   "wheel": "Love",
+   "phrases": [
+    {
+     "zh": "你掉了东西，是我的心",
+     "pinyin": "nǐ diào le dōngxi, shì wǒ de xīn",
+     "en": "You dropped something: my heart",
+     "id": "Eh ada yg jatuh, hati gw"
+    },
+    {
+     "zh": "小姐姐，带带我",
+     "pinyin": "xiǎo jiějie, dàidai wǒ",
+     "en": "Carry me, big sis",
+     "id": "Kak, gendong gw dong"
+    },
+    {
+     "zh": "你声音好好听",
+     "pinyin": "nǐ shēngyīn hǎo hǎotīng",
+     "en": "Your voice is really nice",
+     "id": "Suara lu enak bgt sih"
+    },
+    {
+     "zh": "怪物不可怕，没有你才可怕",
+     "pinyin": "guàiwu bù kěpà, méiyǒu nǐ cái kěpà",
+     "en": "Monsters aren't scary, playing without you is",
+     "id": "Monster mah santai, gak ada lu baru serem"
+    },
+    {
+     "zh": "我保护你，虽然我先跑",
+     "pinyin": "wǒ bǎohù nǐ, suīrán wǒ xiān pǎo",
+     "en": "I'll protect you, though I run first",
+     "id": "Gw jagain, walau gw kabur duluan wkwk"
+    },
+    {
+     "zh": "你比战利品还值钱",
+     "pinyin": "nǐ bǐ zhànlìpǐn hái zhíqián",
+     "en": "You're worth more than the loot",
+     "id": "Lu lebih mahal dari loot"
+    },
+    {
+     "zh": "今天也想和你组队",
+     "pinyin": "jīntiān yě xiǎng hé nǐ zǔduì",
+     "en": "I want to team up with you again today",
+     "id": "Hari ini pengen setim lagi sama lu"
+    },
+    {
+     "zh": "你笑起来，我都忘了搬东西",
+     "pinyin": "nǐ xiào qǐlái, wǒ dōu wàng le bān dōngxi",
+     "en": "When you laugh I forget to carry the loot",
+     "id": "Lu ketawa, gw lupa angkat barang"
+    }
+   ]
+  },
+  {
+   "topic": "Flirty lines: girls",
+   "wheel": "Love",
+   "phrases": [
+    {
+     "zh": "哥哥，救救我嘛",
+     "pinyin": "gēge, jiùjiu wǒ ma",
+     "en": "Save me pleease, bro",
+     "id": "Kak tolongin dong plisss"
+    },
+    {
+     "zh": "你好厉害哦",
+     "pinyin": "nǐ hǎo lìhai o",
+     "en": "Ooh, you're so good",
+     "id": "Ih jago bgt sih"
+    },
+    {
+     "zh": "没有你我怎么办呀",
+     "pinyin": "méiyǒu nǐ wǒ zěnme bàn ya",
+     "en": "What would I do without you",
+     "id": "Gak ada lu gw gimana dong"
+    },
+    {
+     "zh": "你背我，我陪你聊天",
+     "pinyin": "nǐ bēi wǒ, wǒ péi nǐ liáotiān",
+     "en": "Carry me and I'll keep you company",
+     "id": "Gendong gw, ntar gw temenin ngobrol"
+    },
+    {
+     "zh": "哼，才不是想你呢",
+     "pinyin": "hēng, cái bú shì xiǎng nǐ ne",
+     "en": "Hmph, it's not like I missed you",
+     "id": "Hmph, siapa juga yg kangen"
+    },
+    {
+     "zh": "今天的你有点帅哦",
+     "pinyin": "jīntiān de nǐ yǒudiǎn shuài o",
+     "en": "You're kinda handsome today",
+     "id": "Hari ini lu agak cakep ya"
+    },
+    {
+     "zh": "你只能救我一个",
+     "pinyin": "nǐ zhǐ néng jiù wǒ yí ge",
+     "en": "You may only rescue me",
+     "id": "Lu cuma boleh nolongin gw"
+    },
+    {
+     "zh": "带我回家，不对，回车",
+     "pinyin": "dài wǒ huí jiā, bú duì, huí chē",
+     "en": "Take me home... I mean, to the truck",
+     "id": "Bawa aku pulang... eh, ke truk"
+    }
+   ]
+  },
+  {
+   "topic": "Flirty replies",
+   "wheel": "Love",
+   "phrases": [
+    {
+     "zh": "你嘴好甜啊",
+     "pinyin": "nǐ zuǐ hǎo tián a",
+     "en": "You're such a sweet talker",
+     "id": "Manis bgt mulut lu"
+    },
+    {
+     "zh": "少来这套",
+     "pinyin": "shǎo lái zhè tào",
+     "en": "Don't try that on me",
+     "id": "Halah gombal"
+    },
+    {
+     "zh": "我害羞了",
+     "pinyin": "wǒ hàixiū le",
+     "en": "Now I'm shy",
+     "id": "Ih jadi salting"
+    },
+    {
+     "zh": "笑死，好土的情话",
+     "pinyin": "xiàosǐ, hǎo tǔ de qínghuà",
+     "en": "LOL, that line is so cringe",
+     "id": "Wkwk norak bgt gombalannya"
+    },
+    {
+     "zh": "那你先把东西搬完",
+     "pinyin": "nà nǐ xiān bǎ dōngxi bān wán",
+     "en": "Finish carrying the loot first then",
+     "id": "Angkut dulu tuh barangnya"
+    },
+    {
+     "zh": "我们只是队友啦",
+     "pinyin": "wǒmen zhǐshì duìyǒu la",
+     "en": "We're just teammates",
+     "id": "Kita cuma temen setim kok"
+    },
+    {
+     "zh": "可以，再说一句",
+     "pinyin": "kěyǐ, zài shuō yí jù",
+     "en": "Not bad, say one more",
+     "id": "Boleh jg, sekali lagi dong"
+    },
+    {
+     "zh": "开玩笑的，别当真",
+     "pinyin": "kāi wánxiào de, bié dàngzhēn",
+     "en": "Just kidding, don't take it seriously",
+     "id": "Canda ya, jgn baper"
+    }
+   ]
+  },
+  {
+   "topic": "Getting close and dating",
+   "wheel": "Love",
+   "phrases": [
+    {
+     "zh": "你有对象吗",
+     "pinyin": "nǐ yǒu duìxiàng ma",
+     "en": "Are you taken?",
+     "id": "Lu udah punya pacar blm?"
+    },
+    {
+     "zh": "单身吗？我帮你问的",
+     "pinyin": "dānshēn ma? wǒ bāng nǐ wèn de",
+     "en": "Single? Asking for a friend",
+     "id": "Jomblo gak? Nanya doang kok"
+    },
+    {
+     "zh": "加个微信呗",
+     "pinyin": "jiā ge Wēixìn bei",
+     "en": "Add me on WeChat?",
+     "id": "Bagi WeChat dong"
+    },
+    {
+     "zh": "下次还一起玩吗",
+     "pinyin": "xià cì hái yìqǐ wán ma",
+     "en": "Play together again next time?",
+     "id": "Besok mabar lagi gak?"
+    },
+    {
+     "zh": "你平时喜欢干嘛",
+     "pinyin": "nǐ píngshí xǐhuan gàn má",
+     "en": "What do you do for fun?",
+     "id": "Biasanya lu suka ngapain?"
+    },
+    {
+     "zh": "有点上头了",
+     "pinyin": "yǒudiǎn shàngtóu le",
+     "en": "I'm kinda hooked on you",
+     "id": "Gw mulai baper nih"
+    },
+    {
+     "zh": "你是我的菜",
+     "pinyin": "nǐ shì wǒ de cài",
+     "en": "You're my type",
+     "id": "Lu tipe gw bgt"
+    },
+    {
+     "zh": "我们算暧昧吗",
+     "pinyin": "wǒmen suàn àimèi ma",
+     "en": "Are we a situationship?",
+     "id": "Kita ini HTS ya?"
+    },
+    {
+     "zh": "磕到了",
+     "pinyin": "kē dào le",
+     "en": "I ship it",
+     "id": "Gw ship kalian"
+    },
+    {
+     "zh": "秀恩爱的走开",
+     "pinyin": "xiù ēn'ài de zǒukāi",
+     "en": "Lovebirds, get a room",
+     "id": "Yg bucin minggir dulu"
+    }
+   ]
+  },
+  {
+   "topic": "Romantic lines",
+   "wheel": "Love",
+   "phrases": [
+    {
+     "zh": "有你在就很开心",
+     "pinyin": "yǒu nǐ zài jiù hěn kāixīn",
+     "en": "I'm happy just having you here",
+     "id": "Ada lu aja udah seneng"
+    },
+    {
+     "zh": "我有点想你了",
+     "pinyin": "wǒ yǒudiǎn xiǎng nǐ le",
+     "en": "I kinda missed you",
+     "id": "Gw agak kangen nih"
+    },
+    {
+     "zh": "晚安，梦里见",
+     "pinyin": "wǎn'ān, mèng lǐ jiàn",
+     "en": "Night, see you in my dreams",
+     "id": "Met bobo, ketemu di mimpi ya"
+    },
+    {
+     "zh": "今天过得怎么样",
+     "pinyin": "jīntiān guò de zěnmeyàng",
+     "en": "How was your day?",
+     "id": "Hari lu gimana?"
+    },
+    {
+     "zh": "别熬夜了，早点睡",
+     "pinyin": "bié áoyè le, zǎodiǎn shuì",
+     "en": "Don't stay up, sleep early",
+     "id": "Jgn begadang, tidur sana"
+    },
+    {
+     "zh": "记得吃饭哦",
+     "pinyin": "jìde chīfàn o",
+     "en": "Remember to eat",
+     "id": "Jgn lupa makan ya"
+    },
+    {
+     "zh": "我喜欢你",
+     "pinyin": "wǒ xǐhuan nǐ",
+     "en": "I like you",
+     "id": "Gw suka sama lu"
+    },
+    {
+     "zh": "慢慢来，我等你",
+     "pinyin": "mànmàn lái, wǒ děng nǐ",
+     "en": "Take your time, I'll wait",
+     "id": "Santai aja, gw tungguin"
+    }
+   ]
+  },
+  {
+   "topic": "Jealous and making up",
+   "wheel": "Love",
+   "phrases": [
+    {
+     "zh": "你刚刚救别人不救我",
+     "pinyin": "nǐ gānggāng jiù biérén bú jiù wǒ",
+     "en": "You saved them and not me",
+     "id": "Lu nolong dia, gw kagak"
+    },
+    {
+     "zh": "我吃醋了",
+     "pinyin": "wǒ chīcù le",
+     "en": "I'm jealous",
+     "id": "Gw cemburu nih"
+    },
+    {
+     "zh": "别生气嘛",
+     "pinyin": "bié shēngqì ma",
+     "en": "Don't be mad",
+     "id": "Jgn ngambek dong"
+    },
+    {
+     "zh": "我错了还不行吗",
+     "pinyin": "wǒ cuò le hái bù xíng ma",
+     "en": "My bad, okay?",
+     "id": "Iya deh gw salah"
+    },
+    {
+     "zh": "原谅我好不好",
+     "pinyin": "yuánliàng wǒ hǎo bu hǎo",
+     "en": "Forgive me, pretty please",
+     "id": "Maafin ya plis"
+    },
+    {
+     "zh": "哄哄我",
+     "pinyin": "hǒnghong wǒ",
+     "en": "Cheer me up",
+     "id": "Bujuk gw dong"
+    },
+    {
+     "zh": "好啦不气了",
+     "pinyin": "hǎo la bú qì le",
+     "en": "Fine, I'm not mad anymore",
+     "id": "Yaudah gak marah lagi"
+    },
+    {
+     "zh": "算了，不跟你计较",
+     "pinyin": "suànle, bù gēn nǐ jìjiào",
+     "en": "Whatever, I'll let it go",
+     "id": "Yaudah lah, gw maafin"
+    }
+   ]
+  },
+  {
+   "topic": "Making friends",
+   "wheel": "Life",
+   "phrases": [
+    {
+     "zh": "能加个好友吗",
+     "pinyin": "néng jiā ge hǎoyǒu ma",
+     "en": "Can I add you as a friend?",
+     "id": "Add friend boleh gak?"
+    },
+    {
+     "zh": "你是哪里人",
+     "pinyin": "nǐ shì nǎlǐ rén",
+     "en": "Where are you from?",
+     "id": "Lu orang mana?"
+    },
+    {
+     "zh": "怎么称呼你",
+     "pinyin": "zěnme chēnghu nǐ",
+     "en": "What should I call you?",
+     "id": "Panggil lu apa nih?"
+    },
+    {
+     "zh": "跟你玩很开心",
+     "pinyin": "gēn nǐ wán hěn kāixīn",
+     "en": "It's fun playing with you",
+     "id": "Seru main sama lu"
+    },
+    {
+     "zh": "我是印尼人",
+     "pinyin": "wǒ shì Yìnní rén",
+     "en": "I'm Indonesian",
+     "id": "Gw orang Indo"
+    },
+    {
+     "zh": "我教你印尼语，你教我中文",
+     "pinyin": "wǒ jiāo nǐ Yìnní yǔ, nǐ jiāo wǒ Zhōngwén",
+     "en": "I teach you Indonesian, you teach me Chinese",
+     "id": "Gw ajarin Indo, lu ajarin Mandarin"
+    },
+    {
+     "zh": "下次叫上我",
+     "pinyin": "xià cì jiào shàng wǒ",
+     "en": "Invite me next time",
+     "id": "Next ajak gw ya"
+    },
+    {
+     "zh": "你们认识很久了吗",
+     "pinyin": "nǐmen rènshi hěn jiǔ le ma",
+     "en": "Have you known each other long?",
+     "id": "Kalian udah lama kenal?"
+    }
+   ]
+  },
+  {
+   "topic": "Hobbies and games",
+   "wheel": "Life",
+   "phrases": [
+    {
+     "zh": "你还玩什么游戏",
+     "pinyin": "nǐ hái wán shénme yóuxì",
+     "en": "What other games do you play?",
+     "id": "Lu main game apa lagi?"
+    },
+    {
+     "zh": "最近在追什么剧",
+     "pinyin": "zuìjìn zài zhuī shénme jù",
+     "en": "What are you watching lately?",
+     "id": "Lagi nonton series apa?"
+    },
+    {
+     "zh": "喜欢听什么歌",
+     "pinyin": "xǐhuan tīng shénme gē",
+     "en": "What music do you like?",
+     "id": "Suka dengerin lagu apa?"
+    },
+    {
+     "zh": "我也喜欢",
+     "pinyin": "wǒ yě xǐhuan",
+     "en": "I like it too",
+     "id": "Gw jg suka"
+    },
+    {
+     "zh": "推荐一下呗",
+     "pinyin": "tuījiàn yíxià bei",
+     "en": "Recommend me something",
+     "id": "Rekomendasiin dong"
+    },
+    {
+     "zh": "这个超好玩",
+     "pinyin": "zhège chāo hǎowán",
+     "en": "This is super fun",
+     "id": "Ini seru parah"
+    },
+    {
+     "zh": "我是新手，多多关照",
+     "pinyin": "wǒ shì xīnshǒu, duōduō guānzhào",
+     "en": "I'm new, go easy on me",
+     "id": "Gw newbie, mohon maklum"
+    },
+    {
+     "zh": "周末一般干嘛",
+     "pinyin": "zhōumò yìbān gàn má",
+     "en": "What do you do on weekends?",
+     "id": "Weekend biasanya ngapain?"
+    }
+   ]
+  },
+  {
+   "topic": "Teasing friends",
+   "wheel": "Life",
+   "phrases": [
+    {
+     "zh": "你好菜啊",
+     "pinyin": "nǐ hǎo cài a",
+     "en": "You're so bad at this",
+     "id": "Cupu bgt sih lu"
+    },
+    {
+     "zh": "带不动，真的带不动",
+     "pinyin": "dài bu dòng, zhēn de dài bu dòng",
+     "en": "I can't carry you, I really can't",
+     "id": "Gak kuat gendongnya sumpah"
+    },
+    {
+     "zh": "笑死我了",
+     "pinyin": "xiàosǐ wǒ le",
+     "en": "I'm dying laughing",
+     "id": "Ngakak parah"
+    },
+    {
+     "zh": "又是你",
+     "pinyin": "yòu shì nǐ",
+     "en": "You again",
+     "id": "Lu lagi lu lagi"
+    },
+    {
+     "zh": "手残党",
+     "pinyin": "shǒucán dǎng",
+     "en": "Butterfingers",
+     "id": "Tangan lu licin ya"
+    },
+    {
+     "zh": "别装了",
+     "pinyin": "bié zhuāng le",
+     "en": "Stop pretending",
+     "id": "Gak usah sok dah"
+    },
+    {
+     "zh": "下次注意哦",
+     "pinyin": "xià cì zhùyì o",
+     "en": "Careful next time",
+     "id": "Lain kali ati-ati ya"
+    },
+    {
+     "zh": "开玩笑啦",
+     "pinyin": "kāi wánxiào la",
+     "en": "Just kidding",
+     "id": "Canda doang"
+    }
+   ]
+  }
+ ]
+}

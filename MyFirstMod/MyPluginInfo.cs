@@ -6,5 +6,5 @@ public static class MyPluginInfo
 
 	public const string PLUGIN_NAME = "Dewata Lingo";
 
-	public const string PLUGIN_VERSION = "1.3.3";
+	public const string PLUGIN_VERSION = "1.3.4";
 }

@@ -112,6 +112,12 @@ public partial class AdminPanel
 		GUILayout.Space(6f);
 		int[] topics = Phrases.Topics(Phrases.WheelOf[group]);
 		Grid(3, topics.Select(i => (Phrases.Groups[i], (System.Action)(() => Show(i)))).ToArray(), "selected.", topics.Select(TopicIcon).ToArray(), System.Array.IndexOf(topics, group));
+		bool wanted = !HiddenTopics.Contains(Phrases.Groups[group]);
+		bool show = Switch("Show this topic in the word wheel", wanted);
+		if (show != wanted)
+		{
+			ShowInWheel(Phrases.Groups[group], show);
+		}
 		GUILayout.Space(6f);
 		if (quiz)
 		{

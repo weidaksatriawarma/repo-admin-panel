@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.4
+
+- New Love set in the word wheel: casual flirting, dating, romantic and making-up lines, with comebacks
+- New Life topics: making friends, hobbies and games, teasing friends
+- Hide the topics you do not want from the word wheel, on the Learn page
+
 ## 1.3.3
 
 - Each AI service in the list has its own company logo

@@ -21,7 +21,30 @@ public partial class AdminPanel
 	private static readonly string[] TopicIcons = { "people", "backpack", "shield", "up", "crosshair", "eye", "person", "heart", "box", "info", "pin", "book", "keyboard", "globe", "code",
 		"save", "heart", "eye", "info", "crosshair", "people", "globe", "code", "save", "up", "keyboard", "box", "eye", "up", "eye", "book", "people", "person", "flag-zh", "shield", "globe", "heart", "eye", "shield", "book", "crosshair", "up", "heart" };
 
-	private static readonly string[] WheelIcons = { "crosshair", "heart", "backpack", "shield" };
+	private static readonly string[] WheelIcons = { "crosshair", "people", "backpack", "heart", "shield" };
+
+	// Topics the player does not want in the wheel. They stay on the Learn page.
+	private const string HiddenKey = "MyFirstMod.HiddenTopics";
+
+	private HashSet<string> hiddenTopics;
+
+	private HashSet<string> HiddenTopics => hiddenTopics ??= new HashSet<string>(PlayerPrefs.GetString(HiddenKey, "").Split('\n').Where(name => name.Length > 0));
+
+	private void ShowInWheel(string topic, bool show)
+	{
+		if (show ? HiddenTopics.Remove(topic) : HiddenTopics.Add(topic))
+		{
+			PlayerPrefs.SetString(HiddenKey, string.Join("\n", HiddenTopics));
+		}
+	}
+
+	// A set with every topic hidden still shows them all, so the wheel is never empty.
+	private int[] WheelTopics(int set)
+	{
+		int[] all = Phrases.Topics(set);
+		int[] wanted = all.Where(topic => !HiddenTopics.Contains(Phrases.Groups[topic])).ToArray();
+		return wanted.Length > 0 ? wanted : all;
+	}
 
 	// Cards on one page of the Learn tab.
 	private const int PageSize = 20;
@@ -300,18 +323,21 @@ public partial class AdminPanel
 			Box(tab, on ? Accent : tab.Contains(mouse) ? lit : idle, 0f);
 			string label = starred ? $"{Lang.T("Favorites")} {favorites.Count}" : Lang.T(Phrases.Wheels[set]);
 			GUIStyle style = on ? wheelTabOn : wheelDetail;
-			GUI.Label(tab, label, style);
-			// Just left of the centred name.
+			// The picture and the name are centred as one, and shrink together to stay inside the tab.
 			Texture2D picture = IconPicture(starred ? "star" : WheelIcons[set]);
+			float icon = picture ? 20f : 0f, space = picture ? 6f : 0f;
+			GUIStyle fitted = Fit(style, label, tab.width - icon - space - 12f);
+			float text = Mathf.Min(fitted.CalcSize(new GUIContent(label)).x, tab.width - icon - space - 12f);
+			float left = tab.center.x - (icon + space + text) / 2f;
 			if (picture)
 			{
-				float left = tab.center.x - style.CalcSize(new GUIContent(label)).x / 2f - 30f;
-				GUI.DrawTexture(new Rect(left, tab.center.y - 11f, 22f, 22f), picture, ScaleMode.ScaleToFit);
+				GUI.DrawTexture(new Rect(left, tab.center.y - icon / 2f, icon, icon), picture, ScaleMode.ScaleToFit);
 			}
-			if (GUI.Button(tab, GUIContent.none, GUIStyle.none))
+			GUI.Label(new Rect(left + icon + space, tab.y, text + 2f, tab.height), label, fitted);
+			if (GUI.Button(tab, GUIContent.none, GUIStyle.none) && (starred || WheelTopics(set).Length > 0))
 			{
 				wheelSet = starred ? wheelSet : set;
-				cardGroup = starred ? Favorites : Phrases.Topics(set)[0];
+				cardGroup = starred ? Favorites : WheelTopics(set)[0];
 			}
 		}
 
@@ -320,7 +346,7 @@ public partial class AdminPanel
 		{
 			cardGroup = HelloTopic;
 		}
-		int[] topics = Phrases.Topics(wheelSet);
+		int[] topics = WheelTopics(wheelSet);
 		if (cardGroup >= 0 && Phrases.WheelOf[cardGroup] != wheelSet)
 		{
 			cardGroup = topics[0];
