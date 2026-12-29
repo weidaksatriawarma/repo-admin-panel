@@ -282,6 +282,7 @@ public partial class AdminPanel : MonoBehaviour
 	{
 		NoKnockback.Load();
 		HealLock.Load();
+		CoachMic.Load();
 		Pinyin.Load();
 		LoadItemNames();
 		StartStudy();
@@ -306,6 +307,7 @@ public partial class AdminPanel : MonoBehaviour
 		RestoreMovement();
 		NoKnockback.Remove();
 		HealLock.Remove();
+		CoachMic.Remove();
 		Pinyin.Remove();
 		RemoveAksara();
 		RemoveItemNames();
@@ -328,6 +330,7 @@ public partial class AdminPanel : MonoBehaviour
 	{
 		// Only the panel needs Unity's layout pass, which costs memory every frame.
 		useGUILayout = open;
+		CoachTalkers.Tick();
 		if (!open)
 		{
 			Hotkeys.Waiting = -1;

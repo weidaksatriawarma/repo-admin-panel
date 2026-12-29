@@ -2,6 +2,12 @@
 
 ## 1.3.4
 
+- Voice subtitles: what a dead player says is labelled [Dead], or [Dead, in the truck]. Not tested in the game yet.
+- Voice subtitles: with Alibaba you can choose the speech model. "More dialects" uses qwen-audio-3.1-asr-flash. Not tested in the game yet.
+- Voice subtitles: Tencent is a new service, with a speech engine for Chinese dialects and, with a TokenHub key, its own translation. Not tested in the game yet.
+- Voice subtitles: while you learn Chinese, speech is now heard as Chinese, so dialects are no longer taken for English or another language.
+
+- English under what players type above their heads, and under Chinese nicknames: rough, word for word, from the built-in dictionary
 - New Love set in the word wheel: casual flirting, dating, romantic and making-up lines, with comebacks
 - New Life topics: making friends, hobbies and games, teasing friends
 - Hide the topics you do not want from the word wheel, on the Learn page

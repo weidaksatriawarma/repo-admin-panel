@@ -43,6 +43,8 @@ public static class Settings
 
 	public static ConfigEntry<bool> VoiceOn, VoiceFallback, VoiceHistory, WordByWord, RoundSummary, Mission;
 
+	public static ConfigEntry<bool> ChineseFirst;
+	public static ConfigEntry<string> TencentListen, TencentTranslate, AlibabaListen;
 	public static ConfigEntry<int> Mode, VoiceProvider, VoiceMinutes, VoiceInto, VoiceFrom, VoiceWhen, Dictionary, VoicePlan;
 
 	public static ConfigEntry<string> VoiceWorkspace, CloudflareAccount, CloudflareTranslate, AzureRegion, AlibabaChat, AlibabaSmart, OpenRouterListen, OpenRouterTranslate, OpenAIListen, OpenAITranslate, GroqListen, GroqTranslate, DeepSeekTranslate, GeminiModel, SiliconListen, SiliconTranslate, ZhipuListen, ZhipuTranslate, StepListen, StepTranslate, VoiceOrder, AlibabaTranslate;
@@ -75,9 +77,13 @@ public static class Settings
 		RoundSummary = file.Bind("Learning", "RoundSummary", true, "After a round, show up to 5 new words that were heard, and ask them again later.");
 		Mission = file.Bind("Learning", "DailyMission", true, "Three words to use in the game chat each day.");
 		VoiceHistory = file.Bind("Voice", "SaveHistory", true, "Keep what was heard on this PC, without names, to review later.");
-		VoiceProvider = file.Bind("Voice", "Provider", 0, new ConfigDescription("0 Alibaba, 1 OpenAI, 2 Groq (has a free plan), 3 DeepSeek, 4 Google Gemini (has a free plan), 5 Alibaba China, 6 SiliconFlow, 7 Zhipu, 8 StepFun, 9 OpenRouter, 10 Cloudflare, 11 Deepgram, 12 Azure, 13 AssemblyAI, 14 Baidu.", new AcceptableValueRange<int>(0, 14)));
+		VoiceProvider = file.Bind("Voice", "Provider", 0, new ConfigDescription("0 Alibaba, 1 OpenAI, 2 Groq (has a free plan), 3 DeepSeek, 4 Google Gemini (has a free plan), 5 Alibaba China, 6 SiliconFlow, 7 Zhipu, 8 StepFun, 9 OpenRouter, 10 Cloudflare, 11 Deepgram, 12 Azure, 13 AssemblyAI, 14 Baidu, 15 Tencent.", new AcceptableValueRange<int>(0, 15)));
 		VoiceInto = file.Bind("Voice", "TranslateInto", 0, new ConfigDescription("0 automatic (English or Chinese), 1 Russian, 2 French, 3 Chinese, 4 English, 5 Indonesian.", new AcceptableValueRange<int>(0, 5)));
 		Dictionary = file.Bind("Learn", "Dictionary", 0, new ConfigDescription("Meanings of chat messages: 0 automatic, 1 English, 2 Indonesian, 3 Russian, 4 French.", new AcceptableValueRange<int>(0, 4)));
+		TencentListen = file.Bind("Voice", "TencentSpeechEngine", "16k_zh_dialect", "Tencent engine for Chinese: 16k_zh_dialect for dialects, 16k_zh for Mandarin, 16k_zh-PY for Mandarin, Cantonese and English.");
+		TencentTranslate = file.Bind("Voice", "TencentTranslateModel", "hy-mt2-plus", "Tencent TokenHub translation model.");
+		AlibabaListen = file.Bind("Voice", "AlibabaSpeechModel", "qwen3-asr-flash", "Alibaba speech to text: qwen3-asr-flash, or qwen-audio-3.1-asr-flash for many more Chinese dialects.");
+		ChineseFirst = file.Bind("Voice", "AlwaysHearChinese", true, "While learning Chinese with OthersSpeak automatic, tell the service the speech is Chinese, so dialects are not taken for English.");
 		VoiceFrom = file.Bind("Voice", "OthersSpeak", 0, new ConfigDescription("0 automatic, 1 Chinese, 2 English, 3 Indonesian, 4 Japanese, 5 Korean, 6 Hindi, 7 Arabic, 8 Russian, 9 Bengali, 10 Urdu.", new AcceptableValueRange<int>(0, 10)));
 		VoiceWhen = file.Bind("Voice", "WhenToTranslate", 0, new ConfigDescription("0 only while the key is held, 1 the key turns it on and off, 2 always (costs the most).", new AcceptableValueRange<int>(0, 2)));
 		VoiceMinutes = file.Bind("Voice", "MinutesPerSession", 30, new ConfigDescription("Most speech sent each time the game runs.", new AcceptableValueRange<int>(1, 240)));

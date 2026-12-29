@@ -391,6 +391,11 @@ public static class Pinyin
 			string hanzi = string.Concat(value.Where(IsHanzi).Select(c => c.ToString()).ToArray());
 			shown = string.Join("\n", value.Split('\n').Select(line => Line(line, mode, font, rich, found)).ToArray());
 			string said = Settings.GameEnglish.Value ? English.Find(value) : null;
+			// What players type floats above their heads, and the game has no English for that.
+			if (said == null && Settings.GameEnglish.Value && __instance.GetComponent<WorldSpaceUITTS>())
+			{
+				said = PlayerNames.Literal(value);
+			}
 			if (said != null)
 			{
 				// The game's own two texts, noted so missing colour matches can be added to Glossary.

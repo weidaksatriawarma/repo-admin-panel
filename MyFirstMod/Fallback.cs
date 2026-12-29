@@ -13,8 +13,8 @@ public partial class AdminPanel
 
 	private static readonly int[][] Plans =
 	{
-		new[] { Alibaba, Groq, DeepSeek, OpenAI, Google, AlibabaCn, SiliconFlow, Zhipu, StepFun, OpenRouter, Cloudflare, Deepgram, Azure, Assembly, Baidu },
-		new[] { Alibaba, DeepSeek, OpenAI, AlibabaCn, StepFun, OpenRouter },
+		new[] { Tencent, Alibaba, Groq, DeepSeek, OpenAI, Google, AlibabaCn, SiliconFlow, Zhipu, StepFun, OpenRouter, Cloudflare, Deepgram, Azure, Assembly, Baidu },
+		new[] { Tencent, Alibaba, DeepSeek, OpenAI, AlibabaCn, StepFun, OpenRouter },
 		new[] { Groq, Google, SiliconFlow, Cloudflare, Azure },
 		// Reachable from mainland China without a VPN.
 		new[] { AlibabaCn, DeepSeek, SiliconFlow, Zhipu, StepFun, Baidu },
@@ -38,6 +38,7 @@ public partial class AdminPanel
 		"Free hours each month. Speech only. Not tested in the game yet.",
 		"Free starting credit, then paid. Speech only. Not tested in the game yet.",
 		"China. Speech only, Mandarin or English. Needs two keys. Not tested in the game yet.",
+		"Made for Chinese dialects. Free calls each month. Not tested in the game yet.",
 	};
 
 	private const int MyPlan = 4;
@@ -236,6 +237,11 @@ public partial class AdminPanel
 	private void RemoveKey(int provider)
 	{
 		ApiKeys.Remove(KeyNames[provider]);
+		if (provider == Tencent)
+		{
+			ApiKeys.Remove(TencentHubName);
+			tencentHub = null;
+		}
 		keys.Clear();
 		keyOf = -1;
 		blocked.Remove(provider);

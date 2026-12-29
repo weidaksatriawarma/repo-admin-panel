@@ -55,7 +55,7 @@ public static class PlayerNames
 		// A Japanese or Korean name gets its sound; the pinyin of its kanji would be the wrong language.
 		bool other = Romaji.Needed(name);
 		string under = other ? Romaji.Read(safe) : Pinyin.Read(hanzi, colours);
-		string meaning = other ? null : Meaning(name);
+		string meaning = other ? null : Meaning(name) ?? Literal(name);
 		if (meaning != null)
 		{
 			under += "<color=#C9CEDA> · " + meaning + "</color>";
@@ -91,8 +91,48 @@ public static class PlayerNames
 		{
 			return "";
 		}
-		string meaning = Meaning(name);
+		string meaning = Meaning(name) ?? Literal(name);
 		return Pinyin.Read(hanzi) + (meaning == null ? "" : "  ·  " + meaning);
+	}
+
+	// Slang that a dictionary reads word by word and gets wrong.
+	private static readonly (string said, string means)[] Slang = { ("林北", "I (cocky)"), ("恁爸", "I (cocky)"), ("老子", "I (cocky)"), ("老娘", "I (cocky, a woman)") };
+
+	// What a line of Chinese roughly says: a sentence from the mod's own lists, or else each word's
+	// first meaning in the dictionary, marked as rough. Null when there is nothing to explain.
+	public static string Literal(string chinese)
+	{
+		static string Bare(string text) => new string(text.Where(char.IsLetterOrDigit).ToArray());
+		string bare = Bare(chinese);
+		foreach (Phrase phrase in Phrases.All.SelectMany(list => list))
+		{
+			if (Bare(phrase.Chinese) == bare)
+			{
+				return phrase.English;
+			}
+		}
+		var words = new List<string>();
+		string rest = chinese;
+		foreach (var (said, means) in Slang)
+		{
+			if (rest.Contains(said))
+			{
+				words.Add(means);
+				rest = rest.Replace(said, " ");
+			}
+		}
+		foreach (string entry in Cedict.Gloss(rest, 6))
+		{
+			// "word pinyin: first meaning; second meaning (a note)"
+			int colon = entry.IndexOf(": ", System.StringComparison.Ordinal);
+			string first = entry.Substring(colon + 2).Split(';', '/').Select(sense => sense.Split('(')[0].Trim())
+				.FirstOrDefault(sense => sense.Length > 0 && !sense.StartsWith("surname "));
+			if (colon >= 0 && first != null)
+			{
+				words.Add(first.Length > 24 ? first.Substring(0, 24) : first);
+			}
+		}
+		return words.Count == 0 ? null : "≈ " + string.Join(" · ", words).Replace('<', '\u2039');
 	}
 
 	// Null unless every character is known; half a meaning would mislead.
