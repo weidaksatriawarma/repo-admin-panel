@@ -23,3 +23,6 @@ obj/
 *.zip
 my-words-export.json
 __pycache__/
+
+# Crash dumps
+*.stackdump
